@@ -207,12 +207,12 @@ def run_find(a) -> int:
 CARD_PROMPT = """역할: 당신은 외국인에게 한국어 유행 표현을 가르치는 인스타그램 카드뉴스 작가입니다.
 
 들어오는 것 1(고른 표현): {expr}
-들어오는 것 2(근거: 유튜브 풀이 영상 제목·설명·주소): {evidence}
+들어오는 것 2(근거: 유튜브 풀이 영상 제목·설명·주소, 또는 사람이 사전·기사에서 확인해 넣은 뜻 자료): {evidence}
 
 하는 일: 근거에서 뜻을 정리하고, 영어 카드 7장 문구와 캡션·해시태그를 써 주세요.
 
 지킬 규칙:
-- 뜻·쓰임은 근거 영상 제목·설명에 있는 내용으로만 쓴다. 근거가 서로 다르거나 부족하면 meaning_confidence 를 "확인 필요"로 둔다.
+- 뜻·쓰임은 근거(영상 제목·설명 또는 사람이 넣은 뜻 자료)에 있는 내용으로만 쓴다. 근거가 서로 다르거나 부족하면 meaning_confidence 를 "확인 필요"로 둔다.
 - facts 의 각 항목에는 그 내용을 뒷받침하는 영상 주소를 그대로 붙인다.
 - 카드 문구는 영어로 쓰되, 표현 자체는 한글 그대로 쓰고 괄호에 로마자를 붙인다. 예: 줴줴이야 (jwe-jwe-iya)
 - title 은 40자 이내. quotes 는 정확히 6개, 각 20~100자(띄어쓰기 포함): 1 오늘의 표현 소개, 2 뜻, 3 어떻게 생겨났나(근거 없으면 쓰임), 4 예문(한글+영어), 5 비슷한 상황 하나, 6 저장·공유 권유.
@@ -259,9 +259,16 @@ def run_make(a) -> int:
     pick = next((c for c in items if yt.nospace(c["expression"]) == yt.nospace(a.choose)), None)
     if pick is None:
         pick = verify([{"expression": a.choose, "source": "사람 입력", "evidence": ""}], env["YOUTUBE_API_KEY"], a.days)[0]
-    if not pick["top_videos"]:
-        sys.exit(f"「{a.choose}」의 유튜브 풀이 영상이 없어 근거가 없다. 다른 표현을 고르거나 뜻 자료를 직접 넣는다.")
-    evidence = [{"title": v["title"], "description": v["description"], "url": v["url"]} for v in pick["top_videos"]]
+    manual = (getattr(a, "meaning", None) or "").strip()
+    if pick["top_videos"]:
+        evidence = [{"title": v["title"], "description": v["description"], "url": v["url"]} for v in pick["top_videos"]]
+        evidence_source = "유튜브 풀이 영상"
+    elif manual:  # 유튜브 근거가 없으면 사람이 사전·기사에서 확인해 넣은 뜻을 근거로 쓴다(사람 확인)
+        evidence = [{"title": "사람이 확인한 뜻 자료", "description": manual, "url": (getattr(a, "source", None) or "").strip()}]
+        evidence_source = "사람 확인"
+    else:
+        sys.exit(f"「{a.choose}」의 유튜브 풀이 영상이 없어 AI가 뜻을 확인하지 못했다. "
+                 "사전·기사에서 직접 확인한 뜻을 넣으면(--meaning, 화면에서는 뜻 입력 칸) 그 자료로 카드를 만든다.")
     card, model = gemini(CARD_PROMPT.format(expr=a.choose, evidence=json.dumps(evidence, ensure_ascii=False), forbidden=FORBIDDEN), env["GEMINI_API_KEY"])
     history = [{"try": 0, "model": model, "problems": check(card)}]
     for i in range(1, 3):  # 넘은 부분만 최대 2번 다시 쓰기
@@ -270,7 +277,7 @@ def run_make(a) -> int:
         card, model = gemini(FIX_PROMPT.format(card=json.dumps(card, ensure_ascii=False), problems="; ".join(history[-1]["problems"])), env["GEMINI_API_KEY"])
         history.append({"try": i, "model": model, "problems": check(card)})
     status = "검사 통과" if not history[-1]["problems"] else "확인 필요(2번 고쳐도 기준 밖)"
-    out = {"expression": a.choose, "status": status, "checks": history, "evidence": evidence, "card": card,
+    out = {"expression": a.choose, "status": status, "checks": history, "evidence": evidence, "evidence_source": evidence_source, "card": card,
            "human_todo": ["뜻을 우리말샘·사전과 대조", "금지 주제 다시 확인", "승인 후 카드 PNG 만들고 Blotato 예약"]}
     save(run_dir / "04_카드문구.json", out)
     print(f"[{status}] {a.choose} ({card.get('romanization','')}) – 뜻 신뢰: {card.get('meaning_confidence','')}")
@@ -293,6 +300,7 @@ def main() -> int:
     sub = ap.add_subparsers(dest="mode", required=True)
     f = sub.add_parser("find"); f.add_argument("--max", type=int, default=12); f.add_argument("--days", type=int, default=30); f.add_argument("--user")
     m = sub.add_parser("make"); m.add_argument("--choose", required=True); m.add_argument("--run"); m.add_argument("--days", type=int, default=30); m.add_argument("--no-render", action="store_true"); m.add_argument("--user", help="사용자 id(기본 owner)")
+    m.add_argument("--meaning", help="유튜브 근거가 없을 때 사람이 확인한 뜻"); m.add_argument("--source", help="그 뜻의 출처 주소")
     a = ap.parse_args()
     try:
         return run_find(a) if a.mode == "find" else run_make(a)

@@ -211,17 +211,26 @@ if run_dir and (run_dir / "03_AI검수.json").exists():
     if not options:
         st.warning("고를 수 있는 새 표현이 없습니다. 내일 다시 찾거나 ① 버튼으로 새로 찾으세요.")
     st.caption("「사람 확인」 표현은 근거 영상을 직접 보고 고릅니다.")
+    picked = next((c for c in items if (c.get("clean") or c["expression"]) == choice), None)
+    meaning, source = "", ""
+    need_meaning = bool(picked) and not picked.get("top_videos")
+    if need_meaning:  # 유튜브 풀이 영상이 없으면 AI가 뜻을 확인할 수 없으므로 사람이 확인한 뜻을 근거로 받는다
+        st.warning(f"「{choice}」는 유튜브 풀이 영상이 없어 AI가 뜻을 확인하지 못했습니다. "
+                   "사전·기사에서 직접 확인한 뜻을 적으면 그 내용을 근거로 카드를 만듭니다.")
+        meaning = st.text_area("내가 확인한 뜻과 쓰임 (예: 어떤 상황에서 쓰는 말인지, 예문)")
+        source = st.text_input("출처 주소 (우리말샘·기사 등, 선택)")
     if not my_handle:
         st.warning("왼쪽에 내 인스타 계정을 먼저 넣으세요(카드 배지에 들어갑니다).")
     card_dir = run_dir if demo else DATA / "users" / uid / run_dir.name  # 카드는 사람마다 따로
-    if st.button("🎨 카드 만들기", disabled=demo or left <= 0 or not choice or not my_handle):
+    if st.button("🎨 카드 만들기", disabled=demo or left <= 0 or not choice or not my_handle or (need_meaning and not meaning.strip())):
         import run_pipeline as rp
         with st.spinner("Gemini 가 문구와 디자인을 만들고, 코드가 검사하는 중… (2~5분)"):
             try:
                 card_dir = user_copy(run_dir, uid)
                 for f in ("04_카드문구.json", "05_카드디자인.json", "06_예약.json"):
                     (card_dir / f).unlink(missing_ok=True)
-                rp.run_make(SimpleNamespace(choose=choice, run=str(card_dir.relative_to(BASE)), days=30, no_render=False, user=uid))
+                rp.run_make(SimpleNamespace(choose=choice, run=str(card_dir.relative_to(BASE)), days=30, no_render=False, user=uid,
+                                            meaning=meaning, source=source))
                 add_use(uid)
                 st.success("카드를 만들었습니다.")
             except SystemExit as e:
@@ -233,7 +242,8 @@ if run_dir and (run_dir / "03_AI검수.json").exists():
         data = load(card_dir / "04_카드문구.json")
         card = data["card"]
         dsg = load(card_dir / "05_카드디자인.json") if (card_dir / "05_카드디자인.json").exists() else {}
-        st.markdown(f"**{data['expression']}** ({card.get('romanization','')}) · 뜻 신뢰: {card.get('meaning_confidence','')} · "
+        st.markdown(f"**{data['expression']}** ({card.get('romanization','')}) · 근거: {data.get('evidence_source', '유튜브 풀이 영상')} · "
+                    f"뜻 신뢰: {card.get('meaning_confidence','')} · "
                     f"문구 {data['status']} · 디자인 {dsg.get('status','')} · 테마: {dsg.get('theme','')} · Today's Korean #{dsg.get('series_no','')}")
         cols = st.columns(4)
         for i in range(1, 8):
