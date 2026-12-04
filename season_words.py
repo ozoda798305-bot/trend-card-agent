@@ -23,10 +23,29 @@ CALENDAR: dict[int, list[str]] = {
     12: ["크리스마스", "연말", "송년회", "동지", "팥죽"],
 }
 SOURCE = "시기 단어(달력)"
+TREND_PER_SEED, TREND_MAX = 2, 6  # 달력 단어 하나당 2개, 전체 6개까지만(유튜브 할당량 보호)
+# 행사와 관련은 있어도 표현이 아닌 검색어(일정·가격·쇼핑·만들기·시험 답 등)는 뺀다
+NOT_WORD = ("언제", "날짜", "일정", "시간", "몇", "예약", "가격", "할인", "등급컷", "답지", "정답", "시험지", "배송", "이벤트", "운세", "날씨",
+            "현수막", "만들기", "만드는", "레시피", "칼로리", "영어", "엽서", "도안", "그리기", "추천", "선물", "맛집", "메뉴", "가사",
+            "노래", "위치", "주차", "결산", "다이소", "스타벅스", "본죽", "유튜브", "스포티")
+EXTRA_MAX = 4  # 행사 이름에 붙는 말은 4글자까지만(「수능 도시락」은 되고 「크리스마스 트러플 치즈 버거」는 안 됨)
 
 
 def for_month(day: dt.date | None = None) -> list[str]:
     return CALENDAR.get((day or dt.date.today()).month, [])
+
+
+def is_season_source(source: str) -> bool:
+    return (source or "").startswith("시기 단어")
+
+
+def trend_source(seed: str) -> str:
+    return f"시기 단어(트렌드: {seed})"
+
+
+def seed_of(source: str) -> str:
+    """「시기 단어(트렌드: 수능)」 → 「수능」, 달력 단어면 빈 문자열."""
+    return source.split("트렌드:", 1)[1].rstrip(")").strip() if "트렌드:" in (source or "") else ""
 
 
 def is_season(word: str) -> bool:

@@ -117,7 +117,7 @@ def verify(cands: list[dict], key: str, days: int, plain_query: bool = False) ->
     res = []
     for c in cands:
         e = c["expression"]
-        season = c.get("source") == season_words.SOURCE
+        season = season_words.is_season_source(c.get("source"))
         vids = {v["video_id"]: v for v in yt.search(f"{e} 뜻", key, days)}
         if plain_query or season:  # 카드 만들 때 근거가 없거나 시기 단어면 「뜻」을 빼고 한 번 더 찾는다
             vids.update({v["video_id"]: v for v in yt.search(e, key, days)})
@@ -154,9 +154,9 @@ SCREEN_PROMPT = """역할: 당신은 외국인 대상 한국어 교육 인스타
 - 근거(유튜브 풀이 영상 제목·설명, 검색어)에 있는 내용으로만 판단한다. 근거 없이 추측하지 않는다.
 - decision 은 넷 중 하나:
   "통과"(실제로 쓰이는 유행 표현) /
-  "시기 단어"(유행어는 아니지만 지금 시기에 한국에서 화제인 문화·행사 단어. 예: 수능, 김장, 빼빼로데이, 추석. source 가 "시기 단어(달력)"이고 근거 영상이 있으면 여기에 둔다) /
+  "시기 단어"(유행어는 아니지만 지금 시기에 한국에서 화제인 문화·행사 단어. 예: 수능, 김장, 빼빼로데이, 추석. source 가 "시기 단어"로 시작하고 지금 화제라는 근거 영상이 있으면 여기에 둔다. 행사 이름이 아니라 그 행사와 관련된 말(예: 수능 도시락)도 포함) /
   "사람 확인"(애매하거나 근거 부족, 숨은 뜻이 있을 수 있음, 또는 사건·사고에서 나온 화제어) /
-  "빼기"(확실한 경우만: 욕설·비하·혐오 표현, 성적 표현, 정치, 연예인 사생활이거나, 유행어도 시기 화제도 아닌 일반 단어·외국어·사람·작품 이름).
+  "빼기"(확실한 경우만: 욕설·비하·혐오 표현, 성적 표현, 정치, 연예인 사생활이거나, 유행어도 시기 화제도 아닌 일반 단어·외국어·사람·작품 이름, 브랜드·상품·게임·가게 이름이 들어간 말).
 - 사건·사고에서 나온 표현이라도 지금 실제로 화제이면 빼지 말고 "사람 확인"으로 두고, reason 앞에 "사건 관련 – 금지 주제(사건사고)에 해당할 수 있음."을 붙인다. 고를지 말지는 사람이 정한다.
 - 특정 정치인 발언에서 나온 표현은 "빼기".
 - clean 에는 띄어쓰기를 바로잡은 표현을 적는다(예: "줴줴 이야" → "줴줴이야"). 뜻을 지어내지 않는다.
@@ -174,6 +174,33 @@ def screen(verified: list[dict], key: str) -> tuple[list[dict], str]:
         out = next((v for v in out.values() if isinstance(v, list)), [])
     by = {o.get("expression"): o for o in out}
     return [{**c, **{k: by.get(c["expression"], {}).get(k, "") for k in ("clean", "decision", "topic", "reason")}} for c in verified], model
+
+
+def season_trend_candidates(seeds: list[str], skip: set[str], log: list[str]) -> list[dict]:
+    """달력 단어마다 구글 트렌드(대한민국·지난 30일) 급상승 관련 검색어에서 그 행사와 관련된 단어를 찾는다."""
+    if not seeds:
+        return []
+    try:
+        time.sleep(30)  # 앞의 유행어 트렌드 요청과 붙어서 막히지(429) 않게 쉰다
+        rows = fc.fetch(seeds, "today 1-m")
+    except Exception as e:  # 막히면 달력 단어만으로 계속한다
+        log.append(f"시기 단어 트렌드 실패({str(e)[:60]}) → 달력 단어만 사용")
+        return []
+    out, per = [], {}
+    for r in rows:  # rising 은 많이 오른 순서
+        seed, q = r["seed"], r["query"].strip()
+        for _ in range(2):
+            q = fc.TAIL.sub("", q).strip()
+        k = yt.nospace(q)
+        if yt.nospace(seed) not in k or k == yt.nospace(seed) or k in skip or any(w in q for w in season_words.NOT_WORD) \
+                or len(k) - len(yt.nospace(seed)) > season_words.EXTRA_MAX:
+            continue
+        if not fc.shape_ok(q)[0] or per.get(seed, 0) >= season_words.TREND_PER_SEED or len(out) >= season_words.TREND_MAX:
+            continue
+        skip.add(k); per[seed] = per.get(seed, 0) + 1
+        out.append({"expression": q, "source": season_words.trend_source(seed), "evidence": r["query"]})
+    log.append(f"시기 단어 트렌드 {len(out)}개 추가")
+    return out
 
 
 def run_find(a) -> int:
@@ -197,6 +224,8 @@ def run_find(a) -> int:
               for w in season_words.for_month() if used_store.norm(w) not in used and used_store.norm(w) not in have]
     merged += season
     log.append(f"이번 달 시기 단어 {len(season)}개 추가")
+    skip = have | {used_store.norm(c["expression"]) for c in season} | set(used)
+    merged += season_trend_candidates(season_words.for_month(), {yt.nospace(x) for x in skip}, log)
     if already:
         log.append(f"이미 쓴 표현 {len(already)}개 제외")
     save(run_dir / "01_후보.json", {"log": log, "candidates": merged, "explainer_videos": vids})
@@ -241,6 +270,7 @@ CARD_PROMPT = """역할: 당신은 외국인에게 한국어 유행 표현을 �
 
 들어오는 것 1(고른 표현): {expr}
 들어오는 것 2(근거: 유튜브 풀이 영상 제목·설명·주소, 또는 사람이 사전·기사에서 확인해 넣은 뜻 자료): {evidence}
+들어오는 것 3(관련 시기·행사, 없으면 빈칸): {season}
 
 하는 일: 근거에서 뜻을 정리하고, 영어 카드 7장 문구와 캡션·해시태그를 써 주세요.
 
@@ -307,9 +337,10 @@ def run_make(a) -> int:
     screened = run_dir / "03_AI검수.json"
     decided = next((c.get("decision") for c in (json.loads(screened.read_text(encoding="utf-8"))["items"] if screened.exists() else [])
                     if yt.nospace(c.get("clean") or c["expression"]) == yt.nospace(a.choose)), "")
-    kind = "시기 단어" if decided == "시기 단어" or pick.get("source") == season_words.SOURCE or season_words.is_season(a.choose) else "유행어"
+    kind = "시기 단어" if decided == "시기 단어" or season_words.is_season_source(pick.get("source")) or season_words.is_season(a.choose) else "유행어"
+    season_ctx = season_words.seed_of(pick.get("source", "")) or (a.choose if kind == "시기 단어" else "")
     card, model = gemini(CARD_PROMPT.format(expr=a.choose, evidence=json.dumps(evidence, ensure_ascii=False), forbidden=FORBIDDEN,
-                                            structure=STRUCTURE[kind]), env["GEMINI_API_KEY"])
+                                            structure=STRUCTURE[kind], season=season_ctx), env["GEMINI_API_KEY"])
     history = [{"try": 0, "model": model, "problems": check(card)}]
     for i in range(1, 3):  # 넘은 부분만 최대 2번 다시 쓰기
         if not history[-1]["problems"]:
