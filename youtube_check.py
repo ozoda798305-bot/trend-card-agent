@@ -12,7 +12,7 @@ B. 수집  python3 youtube_check.py explainers
 판정(A): 풀이 영상 5개 이상 → 사용 확인 / 1~4개 → 약함(사람 판단) / 0개 → 쓰임 없음. 기준은 돌려 보고 조정한다.
 """
 from __future__ import annotations
-import argparse, csv, datetime as dt, json, re, sys
+import argparse, csv, datetime as dt, html, json, re, sys
 from pathlib import Path
 from naver_datalab import load_env
 
@@ -47,17 +47,19 @@ def search(q: str, key: str, days: int, max_results: int = 25) -> list[dict]:
     ids = [it["id"]["videoId"] for it in items]
     stats = {}
     if ids:
-        v = requests.get(VIDEOS, params={"part": "statistics,contentDetails", "id": ",".join(ids), "key": key}, timeout=15)
+        # snippet 을 같이 받으면 검색 결과에서 잘린 설명란 전체가 온다(같은 1단위)
+        v = requests.get(VIDEOS, params={"part": "snippet,statistics,contentDetails", "id": ",".join(ids), "key": key}, timeout=15)
         if v.status_code != 200:
             raise RuntimeError(f"videos HTTP {v.status_code}: {v.text[:200]}")
         for it in v.json().get("items", []):
-            stats[it["id"]] = (int(it.get("statistics", {}).get("viewCount", 0)), seconds(it["contentDetails"].get("duration", "")))
+            stats[it["id"]] = (int(it.get("statistics", {}).get("viewCount", 0)), seconds(it["contentDetails"].get("duration", "")),
+                               it.get("snippet", {}).get("description", ""))
     out = []
     for it in items:
         vid, sn = it["id"]["videoId"], it["snippet"]
-        views, secs = stats.get(vid, (0, 0))
-        out.append({"video_id": vid, "url": f"https://www.youtube.com/watch?v={vid}", "title": sn.get("title", ""),
-                    "description": sn.get("description", ""), "channel": sn.get("channelTitle", ""),
+        views, secs, full_desc = stats.get(vid, (0, 0, ""))
+        out.append({"video_id": vid, "url": f"https://www.youtube.com/watch?v={vid}", "title": html.unescape(sn.get("title", "")),
+                    "description": html.unescape(full_desc or sn.get("description", "")), "channel": sn.get("channelTitle", ""),
                     "published": sn.get("publishedAt", "")[:10], "views": views, "seconds": secs,
                     "short": 0 < secs <= 180})
     return out

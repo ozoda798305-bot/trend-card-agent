@@ -215,14 +215,14 @@ if run_dir and (run_dir / "03_AI검수.json").exists():
     meaning, source = "", ""
     need_meaning = bool(picked) and not picked.get("top_videos")
     if need_meaning:  # 유튜브 풀이 영상이 없으면 AI가 뜻을 확인할 수 없으므로 사람이 확인한 뜻을 근거로 받는다
-        st.warning(f"「{choice}」는 유튜브 풀이 영상이 없어 AI가 뜻을 확인하지 못했습니다. "
-                   "사전·기사에서 직접 확인한 뜻을 적으면 그 내용을 근거로 카드를 만듭니다.")
-        meaning = st.text_area("내가 확인한 뜻과 쓰임 (예: 어떤 상황에서 쓰는 말인지, 예문)")
-        source = st.text_input("출처 주소 (우리말샘·기사 등, 선택)")
+        st.warning(f"「{choice}」는 후보 표에 유튜브 근거 영상이 없습니다. 카드 만들기를 누르면 지난 1년 영상의 제목·설명란까지 다시 찾고, "
+                   "거기서도 없으면 아래에 적은 뜻을 근거로 씁니다.")
+        meaning = st.text_area("내가 확인한 뜻과 쓰임 (유튜브에서 못 찾을 때 씀. 예: 어떤 상황에서 쓰는 말인지, 예문)")
+        source = st.text_input("출처 주소 (기사·블로그 등, 선택)")
     if not my_handle:
         st.warning("왼쪽에 내 인스타 계정을 먼저 넣으세요(카드 배지에 들어갑니다).")
     card_dir = run_dir if demo else DATA / "users" / uid / run_dir.name  # 카드는 사람마다 따로
-    if st.button("🎨 카드 만들기", disabled=demo or left <= 0 or not choice or not my_handle or (need_meaning and not meaning.strip())):
+    if st.button("🎨 카드 만들기", disabled=demo or left <= 0 or not choice or not my_handle):
         import run_pipeline as rp
         with st.spinner("Gemini 가 문구와 디자인을 만들고, 코드가 검사하는 중… (2~5분)"):
             try:

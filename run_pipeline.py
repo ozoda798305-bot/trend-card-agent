@@ -111,17 +111,25 @@ def youtube_title_candidates(key: str, days: int, log: list[str]) -> tuple[list[
     return out, list(vids.values())
 
 
-def verify(cands: list[dict], key: str, days: int) -> list[dict]:
+def verify(cands: list[dict], key: str, days: int, plain_query: bool = False) -> list[dict]:
+    """「풀이 영상」(제목에 표현+풀이어)만 판정에 센다. 제목에는 없어도 설명란에 표현과 풀이어가 있으면 뜻 근거로만 쓴다."""
     res = []
     for c in cands:
         e = c["expression"]
-        vids = yt.search(f"{e} 뜻", key, days)
+        vids = {v["video_id"]: v for v in yt.search(f"{e} 뜻", key, days)}
+        if plain_query:  # 카드 만들 때 근거가 없으면 「뜻」을 빼고 한 번 더 찾는다
+            vids.update({v["video_id"]: v for v in yt.search(e, key, days)})
+        vids = list(vids.values())
         hits = [v for v in vids if yt.nospace(e) in yt.nospace(v["title"]) and any(w in v["title"] for w in yt.EXPLAIN_WORDS)]
+        desc_hits = [v for v in vids if v not in hits and yt.nospace(e) in yt.nospace(v["title"] + v["description"])
+                     and any(w in v["description"] for w in yt.EXPLAIN_WORDS)]
         n = len(hits)
-        res.append({**c, "explainer_videos": n, "views_total": sum(v["views"] for v in hits),
+        top = [{**v, "match": "제목"} for v in sorted(hits, key=lambda v: -v["views"])[:3]] or \
+              [{**v, "match": "설명란"} for v in sorted(desc_hits, key=lambda v: -v["views"])[:3]]
+        res.append({**c, "explainer_videos": n, "desc_videos": len(desc_hits), "views_total": sum(v["views"] for v in hits),
                     "verdict": "사용 확인" if n >= 5 else ("약함" if n >= 1 else "쓰임 없음"),
-                    "top_videos": [{"title": v["title"], "url": v["url"], "description": v["description"][:300], "views": v["views"]}
-                                   for v in sorted(hits, key=lambda v: -v["views"])[:3]]})
+                    "top_videos": [{"title": v["title"], "url": v["url"], "description": v["description"][:600], "views": v["views"],
+                                    "match": v["match"]} for v in top]})
     return res
 
 
@@ -259,15 +267,17 @@ def run_make(a) -> int:
     pick = next((c for c in items if yt.nospace(c["expression"]) == yt.nospace(a.choose)), None)
     if pick is None:
         pick = verify([{"expression": a.choose, "source": "사람 입력", "evidence": ""}], env["YOUTUBE_API_KEY"], a.days)[0]
+    if not pick["top_videos"]:  # 후보 표에 근거가 없으면 지난 1년·「뜻」 없는 검색까지 넓혀 설명란도 다시 본다
+        pick = verify([{"expression": a.choose, "source": "카드 만들 때 다시 검색", "evidence": ""}], env["YOUTUBE_API_KEY"], 365, plain_query=True)[0]
     manual = (getattr(a, "meaning", None) or "").strip()
+    human = [{"title": "사람이 확인한 뜻 자료", "description": manual, "url": (getattr(a, "source", None) or "").strip()}] if manual else []
     if pick["top_videos"]:
-        evidence = [{"title": v["title"], "description": v["description"], "url": v["url"]} for v in pick["top_videos"]]
-        evidence_source = "유튜브 풀이 영상"
-    elif manual:  # 유튜브 근거가 없으면 사람이 사전·기사에서 확인해 넣은 뜻을 근거로 쓴다(사람 확인)
-        evidence = [{"title": "사람이 확인한 뜻 자료", "description": manual, "url": (getattr(a, "source", None) or "").strip()}]
-        evidence_source = "사람 확인"
+        evidence = [{"title": v["title"], "description": v["description"], "url": v["url"]} for v in pick["top_videos"]] + human
+        evidence_source = "유튜브 " + ("풀이 영상" if pick["top_videos"][0].get("match", "제목") == "제목" else "영상 설명란") + (" + 사람 확인" if human else "")
+    elif human:  # 유튜브 근거가 끝내 없으면 사람이 사전·기사에서 확인해 넣은 뜻을 근거로 쓴다(사람 확인)
+        evidence, evidence_source = human, "사람 확인"
     else:
-        sys.exit(f"「{a.choose}」의 유튜브 풀이 영상이 없어 AI가 뜻을 확인하지 못했다. "
+        sys.exit(f"「{a.choose}」은 유튜브 영상 제목·설명란에서도 뜻 근거를 찾지 못했다. "
                  "사전·기사에서 직접 확인한 뜻을 넣으면(--meaning, 화면에서는 뜻 입력 칸) 그 자료로 카드를 만든다.")
     card, model = gemini(CARD_PROMPT.format(expr=a.choose, evidence=json.dumps(evidence, ensure_ascii=False), forbidden=FORBIDDEN), env["GEMINI_API_KEY"])
     history = [{"try": 0, "model": model, "problems": check(card)}]
