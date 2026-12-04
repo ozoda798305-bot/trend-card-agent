@@ -93,7 +93,7 @@ def load(p: Path):
 
 def candidates_table(run_dir: Path) -> list[dict]:
     items = load(run_dir / "03_AI검수.json")["items"]
-    order = {"통과": 0, "사람 확인": 1, "빼기": 2, "이미 씀": 3}
+    order = {"통과": 0, "시기 단어": 1, "사람 확인": 2, "빼기": 3, "이미 씀": 4}
     items.sort(key=lambda c: (order.get(c.get("decision"), 3), -c.get("explainer_videos", 0), -c.get("views_total", 0)))
     return items
 
@@ -199,17 +199,25 @@ if run_dir and (run_dir / "03_AI검수.json").exists():
         if u:
             c["decision"], c["reason"] = "이미 씀", f"{u['date']} Today's Korean #{u['series_no']}에서 이미 씀"
     st.caption(f"결과 폴더: {run_dir.name}" + (" (데모 예시)" if demo else " (월요일 아침 8시 자동 실행)" if run_dir.parent == DAILY else ""))
-    st.dataframe([{"표현": c.get("clean") or c["expression"], "유튜브 풀이 영상": c["explainer_videos"],
-                   "조회수": f'{c["views_total"]:,}', "검증": c["verdict"], "AI 검수": c.get("decision", ""),
-                   "이유": c.get("reason", "")} for c in items], use_container_width=True, hide_index=True)
+    def rows(cs):
+        return [{"표현": c.get("clean") or c["expression"], "출처": c.get("source", ""), "유튜브 풀이 영상": c["explainer_videos"],
+                 "조회수": f'{c["views_total"]:,}', "검증": c["verdict"], "AI 검수": c.get("decision", ""),
+                 "이유": c.get("reason", "")} for c in cs]
+    dropped = [c for c in items if c.get("decision") == "빼기"]
+    st.dataframe(rows([c for c in items if c.get("decision") != "빼기"]), use_container_width=True, hide_index=True)
+    revive = False
+    if dropped:  # AI가 뺀 표현도 접어서 보여 주고, 사람이 되살려 고를 수 있게 한다
+        with st.expander(f"AI가 「빼기」로 판정한 표현 {len(dropped)}개 보기"):
+            st.dataframe(rows(dropped), use_container_width=True, hide_index=True)
+            revive = st.checkbox("이 표현들도 아래 목록에서 고를 수 있게 하기 (사람이 직접 판단)")
 
     # ② 카드
     st.subheader("② 표현 골라 카드 만들기")
-    options = [c.get("clean") or c["expression"] for c in items if c.get("decision") not in ("빼기", "이미 씀")
-               and used_store.norm(c.get("clean") or c["expression"]) not in used]
-    choice = st.selectbox("표현 (「빼기」·「이미 씀」은 목록에서 제외)", options) if options else None
+    options = [c.get("clean") or c["expression"] for c in items if c.get("decision") != "이미 씀"
+               and (revive or c.get("decision") != "빼기") and used_store.norm(c.get("clean") or c["expression"]) not in used]
+    choice = st.selectbox("표현 (「이미 씀」은 제외, 「빼기」는 위에서 되살렸을 때만)", options) if options else None
     if not options:
-        st.warning("고를 수 있는 새 표현이 없습니다. 내일 다시 찾거나 ① 버튼으로 새로 찾으세요.")
+        st.warning("고를 수 있는 새 표현이 없습니다. 위의 「빼기」 목록에서 되살리거나 ① 버튼으로 새로 찾으세요.")
     st.caption("「사람 확인」 표현은 근거 영상을 직접 보고 고릅니다.")
     picked = next((c for c in items if (c.get("clean") or c["expression"]) == choice), None)
     meaning, source = "", ""
