@@ -1,0 +1,1035 @@
+{
+ "log": [
+  "구글 트렌드 실시간 수집",
+  "유튜브 풀이 영상 82개에서 표현 59개(Gemini)",
+  "최근 4주에 「빼기」였던 표현 11개 제외",
+  "이번 달 시기 단어 5개 추가",
+  "시기 단어 트렌드 6개 추가"
+ ],
+ "candidates": [
+  {
+   "expression": "현타",
+   "source": "유튜브 풀이 영상 제목",
+   "evidence": "효연에게 신조어 알려주다 현타 온 해원ㅋㅋ"
+  },
+  {
+   "expression": "애빼시",
+   "source": "유튜브 풀이 영상 제목",
+   "evidence": "\"애빼시\"가 뭔데요?ㅋㅋ 뜻도 모르고 정답 맞혀버린 방탄 진 (신조어 퀴즈)"
+  },
+  {
+   "expression": "엄미새",
+   "source": "유튜브 풀이 영상 제목",
+   "evidence": "요즘 신조어 9개, 몇 개나 알아?#신조어 #MZ신조어 #요즘말 #신조어퀴즈 #유행어 #엄미새 #책없쾌 #꿀이슈존"
+  },
+  {
+   "expression": "책없쾌",
+   "source": "유튜브 풀이 영상 제목",
+   "evidence": "요즘 신조어 9개, 몇 개나 알아?#신조어 #MZ신조어 #요즘말 #신조어퀴즈 #유행어 #엄미새 #책없쾌 #꿀이슈존"
+  },
+  {
+   "expression": "아할점",
+   "source": "유튜브 풀이 영상 제목",
+   "evidence": "신조어 자신 있다던 신민아, '아할점' 뜻 맞혀 보라니 내놓은 답ㅋㅋ (살롱드립)"
+  },
+  {
+   "expression": "뇌정지",
+   "source": "유튜브 풀이 영상 제목",
+   "evidence": "신조어 퀴즈 앞에서 뇌정지 온 아이돌들 모음 🤯"
+  },
+  {
+   "expression": "밤티",
+   "source": "유튜브 풀이 영상 제목",
+   "evidence": "언니크크의 진짜 밤티 날리는 신조어 퀴즈..😅 #채정안 #신조어 #영크크 #늙크크"
+  },
+  {
+   "expression": "종류",
+   "source": "구글 트렌드",
+   "evidence": "신조어 종류",
+   "seed": "신조어"
+  },
+  {
+   "expression": "요즘",
+   "source": "구글 트렌드",
+   "evidence": "요즘 신조어",
+   "seed": "신조어"
+  },
+  {
+   "expression": "젠슨 황",
+   "source": "구글 트렌드",
+   "evidence": "젠슨 황 밈",
+   "seed": "밈"
+  },
+  {
+   "expression": "츄 츄츄",
+   "source": "구글 트렌드",
+   "evidence": "츄 츄츄 밈",
+   "seed": "밈"
+  },
+  {
+   "expression": "이진우",
+   "source": "구글 트렌드",
+   "evidence": "이진우 밈",
+   "seed": "밈"
+  },
+  {
+   "expression": "크리스마스",
+   "source": "시기 단어(달력)",
+   "evidence": "12월 달력"
+  },
+  {
+   "expression": "연말",
+   "source": "시기 단어(달력)",
+   "evidence": "12월 달력"
+  },
+  {
+   "expression": "송년회",
+   "source": "시기 단어(달력)",
+   "evidence": "12월 달력"
+  },
+  {
+   "expression": "동지",
+   "source": "시기 단어(달력)",
+   "evidence": "12월 달력"
+  },
+  {
+   "expression": "팥죽",
+   "source": "시기 단어(달력)",
+   "evidence": "12월 달력"
+  },
+  {
+   "expression": "니케 크리스마스",
+   "source": "시기 단어(트렌드: 크리스마스)",
+   "evidence": "니케 크리스마스"
+  },
+  {
+   "expression": "크리스마스 포토존",
+   "source": "시기 단어(트렌드: 크리스마스)",
+   "evidence": "크리스마스 포토존"
+  },
+  {
+   "expression": "연말 영화",
+   "source": "시기 단어(트렌드: 연말)",
+   "evidence": "연말 영화"
+  },
+  {
+   "expression": "연말 모임",
+   "source": "시기 단어(트렌드: 연말)",
+   "evidence": "연말 모임"
+  },
+  {
+   "expression": "팥죽 사진",
+   "source": "시기 단어(트렌드: 팥죽)",
+   "evidence": "팥죽 사진"
+  },
+  {
+   "expression": "팥죽 일러스트",
+   "source": "시기 단어(트렌드: 팥죽)",
+   "evidence": "팥죽 일러스트"
+  }
+ ],
+ "explainer_videos": [
+  {
+   "video_id": "KImZSjX_COk",
+   "url": "https://www.youtube.com/watch?v=KImZSjX_COk",
+   "title": "요즘 신조어 몇 개나 아시나요? 😂 #신조어 #2026신조어 #요즘유행어",
+   "description": "요즘 젊은 사람들이 쓰는 말, 도대체 무슨 뜻일까요? 🤔\n\n밤티? 늙크크? 영크크? 난리자베스?\n\n분명 한글인데 무슨 뜻인지 도무지 알 수 없는 신조어들이 쏟아지고 있습니다.\n\n이번 영상에서는 2026년 SNS, 유튜브, 온라인 커뮤니티에서 화제가 된 신조어 10가지를 한눈에 정리했습니다.\n\n🔥 요즘 알아두면 좋은 신조어 10가지\n\n① 밤티 – 촌스럽거나 세련되지 못한 느낌\n② 늙크크 – 최신 유행을 잘 모르는 사람\n③ 영크크 – 젊고 유행에 민감한 감각을 표현하는 말\n④ 느좋 – 느낌 좋다, 분위기가 좋다\n⑤ 야르 – 신나거나 기분 좋을 때 쓰는 감탄사\n⑥ 난리자베스 – 좋든 나쁘든 난리가 난 상황\n⑦ 책없쾌 – 책임 없는 쾌락\n⑧ 젬민이 – AI에 사소한 결정까지 맡기는 사람\n⑨ 테무인간 – 열심히 하지만 결과물이 아쉬운 사람\n⑩ 회크닉 – 회를 포장해 야외에서 즐기는 피크닉\n\n여러분은 이 중 몇 개나 알고 계셨나요?\n\n10개 모두 안다면 신조어 고수!\n5개 이상 안다면 요즘 유행에 밝은 편!\n하나도 몰랐다면 이번 기회에 알아두세요!\n\n여러분이 알고 있는 재미있는 신조어도 댓글로 알려주세요!\n\n※ 최근 유행하는 표현을 중심으로 정리했으며, 일부는 과거에 등장했다가 다시 유행한 말입니다. 신조어는 사용하는 사람과 상황에 따라 의미가 달라질 수 있습니다.\n\n📚 출처\n\n* 연합뉴스 (2026.10.6), 「밤티·늙크크…기성세대는 어려운 신조어 세계」\n* TV조선 (2026.10.9), 「한글날 100돌…‘느좋’·‘늙크크’ 쏟아지는 신조어」\n* TV조선 (2026.7.24), 젠지어 관련 보도\n* 연합뉴스 (2026.9.30), 「20년 만에 돌아와 세대 잇는 ‘야르’」\n* 한글도구함, 2026년 가을 신조어 정리\n\n기준일 : 2026년 11월 18일\n\n#2026신조어 #최신신조어 #요즘신조어 #신조어뜻 #요즘유행어 #MZ세대 #Z세대 #젊은세대 #밤티 #늙크크 #영크크 #느좋 #난리자베스 #책없쾌 #젬민이 #테무인간 #회크닉 #신조어퀴즈 #세대차이 #생활정보 #하루세번지식쌓기",
+   "channel": "하루세번지식쌓기",
+   "published": "2026-11-19",
+   "views": 42840,
+   "seconds": 6,
+   "short": true
+  },
+  {
+   "video_id": "8KIok2rKQiQ",
+   "url": "https://www.youtube.com/watch?v=8KIok2rKQiQ",
+   "title": "16년생이 쓰는 신조어",
+   "description": "",
+   "channel": "유병재",
+   "published": "2026-11-08",
+   "views": 2551880,
+   "seconds": 39,
+   "short": true
+  },
+  {
+   "video_id": "GiMwda0PwbU",
+   "url": "https://www.youtube.com/watch?v=GiMwda0PwbU",
+   "title": "요즘 자주 쓰이는 신조어 뜻과 뉘앙스를 7가지로 딱 정리해 드렸으니 몇 개나 맞히는지 확인해 보세요. ​#요즘신조어 #세대차이 #트렌드용어 #일상공감 #재밌는상식",
+   "description": "",
+   "channel": "건물주부",
+   "published": "2026-12-03",
+   "views": 2426,
+   "seconds": 6,
+   "short": true
+  },
+  {
+   "video_id": "VHn2fjWEaug",
+   "url": "https://www.youtube.com/watch?v=VHn2fjWEaug",
+   "title": "초등학생이 알려준 요즘 신조어 뜻 #유병재 #신조어 #예능",
+   "description": "서울 삼일초등학교 4학년이 알려준 요즘 신조어. 오디세이, 빼난지원금은 무슨 뜻일까?\n\n📺 원본 : 유병재 「16년생이 쓰는 신조어」\nhttps://www.youtube.com/shorts/8KIok2rKQiQ\n\n풀영상은 유병재 채널에서 시청하세요 🫶\n\n#유병재 #고독한팬미팅 #신조어 #초등학생 #예능 #웃긴영상 #예능칩",
+   "channel": "예능칩",
+   "published": "2026-11-09",
+   "views": 3585,
+   "seconds": 35,
+   "short": true
+  },
+  {
+   "video_id": "WOQct6Oc8gw",
+   "url": "https://www.youtube.com/watch?v=WOQct6Oc8gw",
+   "title": "써먹으려면 끝나는 요즘 세대 신조어 ㄷㄷ #유병재 #아일릿 #신조어 #유행어 #아이돌 #팬미팅",
+   "description": "써먹으려면 끝나는 요즘 세대 신조어 ㄷㄷ\n\n영상이 재미있으셨다면 원본 영상인 \n\n유튜브 유병재 영상시청을 추천드립니다!",
+   "channel": "zirja82-지르자파티",
+   "published": "2026-11-09",
+   "views": 2581,
+   "seconds": 46,
+   "short": true
+  },
+  {
+   "video_id": "4O4DlLm_4ik",
+   "url": "https://www.youtube.com/watch?v=4O4DlLm_4ik",
+   "title": "요즘 학생들이 쓰는 말, 선생님은 얼마나 알까?",
+   "description": "요즘 유행어, 여러분은 몇 개나 알고 있나요? 👀\n\n💬 줴줴이야\n💬 L을 가져가\n💬 밥플릭스\n💬 장원영 사과\n\n분명 들어본 것 같은데...\n막상 뜻을 물어보면 헷갈리는 요즘 신조어! 😂\n\n자신감 넘치게 도전한 유행어 퀴즈!\n과연 몇 문제나 맞혔을까요?\n\n여러분도 영상을 보면서 함께 맞혀보세요! 🎯\n\n👇 4문제 중 몇 개 맞혔는지 댓글로 알려주세요!\n\n이 영상은 The-K 크리에이터분이 제작했습니다.\n\n*The-K 크리에이터란?\n한국교직원공제회의 \"The-K 크리에이터\"는\n교육가족 여러분과 가까이 소통하며\n한국교직원공제회의 다양한 소식과 제도, 각종 혜택,\n교육 업무 현장과 관련된 알찬 소식들을\n글로, 사진으로, 영상으로 보기 쉽게 제작해 알려주실\n한국교직원공제회 회원님들로 구성되었습니다.\n특별한 열정과 아이디어를 통해\n회원님들이 직접 전해주는 생생한 현장 속으로 빠져보는 건 어떨까요?\n\n#한국교직원공제회 #TheK크리에이터 #요즘유행어 #신조어 #유행어퀴즈 #밈퀴즈 #MZ유행어 #학교생활",
+   "channel": "The-K한국교직원공제회",
+   "published": "2026-11-06",
+   "views": 1292,
+   "seconds": 66,
+   "short": true
+  },
+  {
+   "video_id": "uPLbyU3VodE",
+   "url": "https://www.youtube.com/watch?v=uPLbyU3VodE",
+   "title": "요즘 알고는 있어야 하는 최신 신조어 10개 #요즘핫한 #유행 #신조어",
+   "description": "",
+   "channel": "숏원",
+   "published": "2026-11-19",
+   "views": 3499,
+   "seconds": 5,
+   "short": true
+  },
+  {
+   "video_id": "1_X5wZfGtTM",
+   "url": "https://www.youtube.com/watch?v=1_X5wZfGtTM",
+   "title": "중국 SNS에서 난리 난 신조어, 그 뜻은? A New Chinese Expression Taking by Storm! What Does It Mean? #chinese #genz",
+   "description": "요즘 중국 SNS에서 정말 자주 보이는 표현, ‘大结果(따지에궈)’!\n\n콘서트에서 최애와 손을 잡았을 때부터 오랫동안 준비한 시험에 합격하고, 꿈에 그리던 회사에서 취업 오퍼를 받았을 때까지!\n\n중국 MZ들은 이런 순간을 어떻게 표현할까요? \n\n요즘 중국 젊은 세대 사이에서 유행하는 인터넷 표현‘大结果’의 뜻과 실제 사용법을 다양한 예문으로 소개합니다.\n\n중국 유행어, 중국 신조어, 요즘 중국 트렌드가 궁금하다면 이번 영상도 놓치지 마세요!\n\n\n\nHave you heard of “大结果” (Dà jiéguǒ)?\n\nIt's a popular expression trending on Chinese social media. From holding your favorite idol's hand at a concert to passing an important exam or landing your dream job, what do young people in China call these big achievements?\n\nIn this video, we'll break down what “大结果” means and show you how it's used in everyday situations!\n\nCurious about Chinese internet trends, popular expressions, and Gen Z culture? Watch till the end!\n\n#중국유행어 #중국신조어 #중국MZ #중국SNS #중국트렌드 #ChineseTrends #Chinese #GenZ #TrendingNow #Chinese #MZ #엠지 #sns #유행어 #중국어 #한국어 #중국어회화",
+   "channel": "창타르시스",
+   "published": "2026-11-04",
+   "views": 1341,
+   "seconds": 61,
+   "short": true
+  },
+  {
+   "video_id": "UniKu1P5iS0",
+   "url": "https://www.youtube.com/watch?v=UniKu1P5iS0",
+   "title": "요즘 Z세대 아들이 쓰는 신조어 뜻 물어봤다가 기겁한 엄마ㅋㅋ #shorts",
+   "description": "요즘 미국 Z세대 신조어를 아들에게 하나씩 배우다가 마지막에 직접 써먹는 엄마ㅋㅋ\n원본 출처: @SheenaMelwani\n\n#shorts #쇼츠 #웃긴영상 #해외반응 #신조어 #영어 #가족 #레전드",
+   "channel": "월드픽 WORLD PICK",
+   "published": "2026-12-03",
+   "views": 1422,
+   "seconds": 64,
+   "short": true
+  },
+  {
+   "video_id": "c1e4HllZAoE",
+   "url": "https://www.youtube.com/watch?v=c1e4HllZAoE",
+   "title": "MZ세대가 쓰는 이 말, 무슨 뜻일까? 요즘 줄임말 7가지",
+   "description": "갓생, 중꺾마, 핵꿀맛… MZ세대가 자주 쓰는 요즘 줄임말 7가지의 뜻을 정리했습니다. 알아 두면 젊은 세대와 대화가 훨씬 쉬워집니다.\n출처: 브라보마이라이프 [요즘말 사전](2026.2~6, 갓생·별다줄·낄끼빠빠·꾸안꾸·핵꿀맛·중꺾마), 데일리안 「신조어 '숨듣명'‧'알잘딱깔센'을 아시나요?」(2020.9.4)\n도움 되셨다면 가족·친구 단톡방에 공유해 주세요 🙏\n#골드다방 #Shorts #신조어 #줄임말 #요즘말 #MZ세대 #세대공감",
+   "channel": "골드다방",
+   "published": "2026-12-02",
+   "views": 1189,
+   "seconds": 22,
+   "short": true
+  },
+  {
+   "video_id": "661oTyRPj5Y",
+   "url": "https://www.youtube.com/watch?v=661oTyRPj5Y",
+   "title": "요즘 말 물었는데 엉뚱한 뜻풀이 TOP 5 #신조어 #예능 #반전쏙",
+   "description": "유행어를 물었더니 엉뚱한 뜻풀이가 돌아옵니다. 서로 다른 오답과 그 뒤에 터진 반응을 5장면으로 모았습니다. 반전쏙의 주관적 순위입니다.\n\n#신조어 #예능 #반전쏙",
+   "channel": "반전쏙",
+   "published": "2026-11-30",
+   "views": 1282,
+   "seconds": 59,
+   "short": true
+  },
+  {
+   "video_id": "-iKH_0Oke7k",
+   "url": "https://www.youtube.com/watch?v=-iKH_0Oke7k",
+   "title": "\"럭키비키 뜻 모르면 유죄!\" 요즘 필수 인싸 신조어 테스트 #신조어  #쇼츠",
+   "description": "요즘 자주 쓰이는 신조어 5문제를 준비했습니다! 다 맞히셨다면 당신은 완벽한 트렌드세터! ✨ 댓글로 몇 개나 맞혔는지 당당하게 자랑해 보세요! 👇\n#신조어 #인싸테스트 #상식퀴즈 #오늘의퀴즈 #숏츠퀴즈",
+   "channel": "오늘의퀴즈",
+   "published": "2026-11-22",
+   "views": 1286,
+   "seconds": 51,
+   "short": true
+  },
+  {
+   "video_id": "A1qDMKEgIxE",
+   "url": "https://www.youtube.com/watch?v=A1qDMKEgIxE",
+   "title": "요즘 애들이 입에 달고 사는 '느좋' 진짜 뜻은? (주의: 발음 조심ㅋㅋ)",
+   "description": "요즘 쇼츠와 릴스, 예능에서 가장 핫한 신조어 '느좋'과 반대말 '느앰'의 뜻과 유래를 30초 만에 정리해 드립니다! #느좋 #신조어 #최신밈 #트렌드 #느좋남 #느좋카페\n\n#느좋 #느좋뜻 #신조어 #최신밈 #느앰 #느좋남 #느좋카페 #유행어\n\n💬 오늘의 질문: 처음 '느좋' 들었을 때 솔직히 이상한 단어로 오해했던 사람 손🙋‍♂️ㅋㅋ 여러분이 요즘 제일 좋아하는 '느좋' 아이템이나 장소는 어디인가요?",
+   "channel": "소율의 짤서랍",
+   "published": "2026-11-29",
+   "views": 1079,
+   "seconds": 46,
+   "short": true
+  },
+  {
+   "video_id": "xM9jXhbIloQ",
+   "url": "https://www.youtube.com/watch?v=xM9jXhbIloQ",
+   "title": "영포티 vs 늙ㅋㅋ, 요즘 2030이 쓰는 말 무슨 뜻일까? #Shorts",
+   "description": "영포티와 늙ㅋㅋ, 이름은 비슷한데 뜻은 정반대예요.\n\n영포티는 원래 '젊은 감각으로 사는 멋진 마흔 살'이라는 긍정적인 말이었어요. 그런데 요즘은 유행템 풀착장하고 \"나 아직 스무 살 같지?\" 하는 쪽으로도 쓰입니다. 센스 있으면 멋이고, 과하면 '스윗 영포티'라는 농담이 붙죠.\n\n늙ㅋㅋ(늙크크)는 아이돌 코르티스의 '영크크(영 크리에이터 크루)'에서 나온 반대말로, 올해 퍼진 신조어예요. 유행어를 몰라 \"그게 뭔데?\" 하다가 \"에이, 나 이제 늙ㅋㅋ인가 봐\" 하고 쿨하게 인정하는 태도입니다.\n\n억지로 따라가다 영포티 소리 듣느니, 모르면 쿨하게 웃어넘기는 쪽이 더 멋지지 않나요? 여러분은 어느 쪽인가요?\n#Shorts #영포티 #늙ㅋㅋ #늘크크 #신조어 #요즘유행어 #2030",
+   "channel": "오리나무",
+   "published": "2026-11-27",
+   "views": 1294,
+   "seconds": 32,
+   "short": true
+  },
+  {
+   "video_id": "yNCpSqaN-CQ",
+   "url": "https://www.youtube.com/watch?v=yNCpSqaN-CQ",
+   "title": "신조어 모르면 생기는 일ㅋㅋ",
+   "description": "자만추 뜻을 묻자 「이게 방송이 돼요?」, PD가 낸 문제판 「알잘깔딱센」에 막내의 「땡!」, 고딩으로 위장한 서른 살의 「완소 훈녀」와 「저쩔 티비」 전자제품 배틀까지ㅋㅋ 신조어 모르면 생기는 일 3단계\n출처: tvN 신서유기8(tvN D ENT) · tvN 뿅뿅 지구오락실(샾잉 #ing) · 쿠팡플레이 SNL 코리아 시즌2\n끝 숫자: 엘림넷 나우앤서베이 2026년 10월 전국 성인 1,002명 조사(제시한 신조어 20개 중 안다고 답한 개수 · 데일리안 보도)\n\n#신조어 #줄임말 #세대차이 #예능 #쇼츠",
+   "channel": "밈박스",
+   "published": "2026-11-20",
+   "views": 15177,
+   "seconds": 49,
+   "short": true
+  },
+  {
+   "video_id": "pptkYUFGQlQ",
+   "url": "https://www.youtube.com/watch?v=pptkYUFGQlQ",
+   "title": "아이돌 신조어 아궁빵 진짜 뜻과 활용법 #Shorts",
+   "description": "요즘 아이돌 사이에서 자주 보이는 귀여운 신조어 아궁빵의 뜻을 소개해 드립니다.\n일상의 소소한 유익함과 따뜻함을 전달하는 캄모니 채널입니다.\n오늘 하루도 유쾌하고 따뜻한 순간이 가득하시길 바랍니다.\n\n요즘 이 말 다들 쓰던데 무슨 뜻일까요\n바로 아이돌 유행어 아궁빵입니다\n아기 궁둥이 같은 볼을 뜻하는 말이죠\n양 볼을 집어 하트를 만드는 포즈예요\n정말 사랑스러운 사람에게 쓰면 딱입니다\n보기만 해도 미소가 절로 나지 않나요\n직접 써보셨는지 댓글로 남겨주세요\n\n#Shorts #캄모니 #요즘유행 #유행어 #아궁빵 #신조어",
+   "channel": "캄모니",
+   "published": "2026-11-30",
+   "views": 976,
+   "seconds": 23,
+   "short": true
+  },
+  {
+   "video_id": "0sb0D8qzpw4",
+   "url": "https://www.youtube.com/watch?v=0sb0D8qzpw4",
+   "title": "오디세이 뜻? 오늘 디저트 세 개 이상 먹었다는 신조어",
+   "description": "오디세이 뜻은 '오늘 디저트 세 개 이상 먹음'이에요. 영화 얘기가 아니라 요즘 도는 줄임말이 어디서 나왔고 어떻게 쓰는지 짧게 풀었어요.\n\n이 영상은 보도를 소개하는 영상이며 협찬을 받지 않았습니다. 영상·기사 화면의 권리는 각 제작사·언론사·게시자에게 있습니다.\n\n화면 출처\n- 유니버설 픽쳐스 공식 유튜브 '[Odyssey] Final Trailer' 영상 구간 https://www.youtube.com/watch?v=zz2ZH13NOi8\n- 유병재 공식 유튜브 '웃으면 안되는 아일릿 팬미팅' (2026-11-06 게시, 2026-11-13 화면) https://www.youtube.com/watch?v=qjn-LOlGmDk\n- 머니투데이 2026-11-10 화면 https://www.mt.co.kr/amp/society/2026/11/10/2026111007574324321\n\n사진·클립 출처\n- 한국관광공사 포토코리아 '쇼트케이크_컵케이크' 김지호 (KOGL 제1유형) https://tong.visitkorea.or.kr/cms2/website/59/1079059.jpg\n- 한국관광공사 포토코리아 '타임스퀘어' 박성근 (KOGL 제1유형) https://tong.visitkorea.or.kr/cms2/website/21/1105921.jpg\n- Natures_Embrace (Pixabay) https://pixabay.com/videos/id-202987/\n- Pexels (Pixabay) https://pixabay.com/photos/drink-coffee-cafe-cake-cappuccino-1839134/\n- WikimediaImages (Pixabay) https://pixabay.com/photos/chocolate-candy-sugar-sweet-2202102/\n- JawadAliKhan (Pixabay) https://pixabay.com/videos/id-143884/\n- Kmeel_com (Pixabay) https://pixabay.com/videos/id-153818/\n- Omnix (Pixabay) https://pixabay.com/videos/id-51212/\n- Buzzimilian (Pixabay) https://pixabay.com/videos/id-29472/\n- Pexels (Pixabay) https://pixabay.com/photos/doughnuts-desserts-pastries-treats-1868573/\n\n참고 자료 출처\n- 국제뉴스 2026-11-08 https://www.gukjenews.com/news/articleViewAmp.html?idxno=3745325\n- 위키트리 2026-11-11 https://www.wikitree.co.kr/articles/1173571\n\n화면의 만화 그림은 AI로 만들었고, 내레이션은 AI 합성 음성입니다.\n이 원고는 AI의 도움을 받아 작성하였습니다.\n\n#오디세이 #신조어 #디저트 #밈",
+   "channel": "이런 생각 해봤니?",
+   "published": "2026-11-16",
+   "views": 1267,
+   "seconds": 44,
+   "short": true
+  },
+  {
+   "video_id": "giE4Ma0U_Vo",
+   "url": "https://www.youtube.com/watch?v=giE4Ma0U_Vo",
+   "title": "빼난지원금, 무슨 뜻일까? 요즘 초등학생 신조어의 뜻과 유래 #shorts",
+   "description": "요즘 초등학생 신조어로 화제가 된 '빼난지원금'. 뉴스로 확인되는 범위에서 뜻과 유래를 정리했습니다.\n\n- 뜻: 빼빼로데이에 빼빼로를 못 받은 사람에게 주는 빼빼로\n- 구성: '빼빼로' + '재난지원금'\n- 유래: 이달 초 방송인 유병재의 유튜브 채널 영상에서, 요즘 신조어를 알려 달라는 질문에 한 초등학생이 소개한 말입니다.\n- 반응: \"지원금 신청은 어디서 하면 되느냐\", \"지금은 나도 필요하다\"\n\n확인한 범위\n- 영상 원본과 X 글은 직접 인용하지 않았고, 기사에 실린 내용만 썼습니다. 이 말을 그 학생이 만들었는지, 얼마나 널리 쓰이는지는 확인하지 못했습니다.\n- 사용 예시 문장은 뜻에 맞춰 직접 만든 것이고, 화면의 과자와 사람 모형은 직접 만든 3D 예시 모형입니다.\n\n출처\n- 연합뉴스TV https://www.yonhapnewstv.co.kr/news/AKR20261110173936oEF\n- TV조선 https://news.tvchosun.com/site/data/html_dir/2026/11/11/2026111190149.html\n- 이데일리 https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=06323846645644736\n- 파이낸셜뉴스 https://www.fnnews.com/news/202611111620523928\n\n#빼난지원금 #신조어 #유행어 #오늘의키워드",
+   "channel": "오늘의 키워드",
+   "published": "2026-11-13",
+   "views": 37,
+   "seconds": 30,
+   "short": true
+  },
+  {
+   "video_id": "G4uzFbi5T6A",
+   "url": "https://www.youtube.com/watch?v=G4uzFbi5T6A",
+   "title": "조카가 날 늙크크래, 요즘 신조어 몇 개 알아? #shorts",
+   "description": "조카한테 '삼촌 완전 늙크크다'라는 말을 들었어요. 칭찬인 줄 알았는데 아니더라고요. 2026년에 실제로 쓰이는 신조어 네 개, 뜻을 하나씩 맞혀 봤어요.\n\n1. 늙크크: 늙은 크리에이터 크루. 요즘 유행을 잘 모르는 사람을 장난스럽게 부르는 말이에요. 반대말은 영크크.\n2. 책없쾌: 책임 없는 쾌락. 조카랑 놀아 주며 귀여움만 누리는 이모, 삼촌한테서 나온 말이에요. 요즘은 응원팀 아닌 야구 경기를 편하게 볼 때도 써요.\n3. 라을라: 하품 소리. 사무실에서 하품하다 '라을라' 소리가 났다는 글이 퍼지면서 생겼어요.\n4. 오디세이: 오늘 디저트 세 개 이상 먹음. 이번 달 초 유튜브 영상에서 한 초등학생이 소개한 말이에요.\n\n몇 개 맞혔는지 댓글로 알려 주세요.\n\n출처: 조선일보 '영크크 모르면 당신은 늙크크'(2026. 6. 5.), 스포츠경향 '늙크크 굴욕'(2026. 7. 16.), 캐릿 '책없쾌, 오살힘, 사보필 뜻은?'(2026. 7. 8.), 주간경향 '책없쾌의 시대'(2026. 8. 1.), 트렌드어워드 #539(2026. 5. 12.), 2026 신조어 테스트 정답지(2026. 9. 30.), #653(2026. 11. 10.), #655(2026. 11. 12.)\n배경음악: Envato Elements, Fun (StockSounds)\n\n#신조어 #MZ #늙크크 #책없쾌 #울삼촌",
+   "channel": "울삼촌의 지식충전소",
+   "published": "2026-11-19",
+   "views": 1001,
+   "seconds": 58,
+   "short": true
+  },
+  {
+   "video_id": "G80tVXn9cqU",
+   "url": "https://www.youtube.com/watch?v=G80tVXn9cqU",
+   "title": "요즘 사람들이 쓰는 신조어 20가지, 이 뜻은 알고 계셨나요?",
+   "description": "대화 속에서 자주 들리지만 뜻을 정확히 알기 어려운 신조어들!\n\n요즘 세대가 사용하는 표현 20가지를 한눈에 정리했습니다. 여러분은 몇 개나 알고 계셨나요?\n\n#신조어 #요즘말 #세대공감 #생활상식 #우리말 #언어상식 #쉬운세상이야기",
+   "channel": "쉬운 세상 이야기",
+   "published": "2026-11-14",
+   "views": 13,
+   "seconds": 6,
+   "short": true
+  },
+  {
+   "video_id": "M1Ofsp-lMAc",
+   "url": "https://www.youtube.com/watch?v=M1Ofsp-lMAc",
+   "title": "'전여친 감자칼' 무슨 뜻인지 알아? #요즘말 #신조어",
+   "description": "전여친 감자칼 — 헤어진 연인이 몇 년 만에 연락해 꼭 보내 달라고 부탁할 만큼 튼튼하다고 알려진 국산 감자칼을 가리키는 말이에요. 좋은 물건을 사고 싶을 때 농담처럼 써요.\n\n이렇게 써요\nA: 감자칼 새로 사야 하는데 뭐가 좋아?\nB: 요즘 전여친 감자칼이 유명하대.\n\n유래: 2026년 10월 해외에 사는 전 연인이 싼 국산 감자칼을 보내 달라고 했다는 사연이 스레드와 X에서 퍼졌어요. 실제 구매 후기가 이어지며 감자칼 공구 붐이 일었고, 예전 전남친 토스트의 뒤를 잇는 밈으로 소개돼요.\n\n뜻풀이와 예문은 요즘말 사전이 직접 썼어요.\n\n#shorts #요즘말 #신조어 #밈 #요즘말사전",
+   "channel": "보통의 지식",
+   "published": "2026-11-28",
+   "views": 239,
+   "seconds": 18,
+   "short": true
+  },
+  {
+   "video_id": "0F9N3WtUOjw",
+   "url": "https://www.youtube.com/watch?v=0F9N3WtUOjw",
+   "title": "할머니도 아는 요즘 유행어 갓생 뜻 #Shorts",
+   "description": "할머니 앞에서 갓생 산다고 했다가 오해받은 적 있으신가요?\n부지런하고 알찬 하루를 뜻하는 신조어 갓생의 의미를 퀴즈로 함께 알아보세요!\n\n요즘 이 말 정말 자주 쓰는데 무슨 뜻일까요?\n할머니도 웃게 만든 신조어 갓생을 맞혀 보세요.\n요즘 대세 유행어 갓생은 무슨 뜻일까요, 1번 갓 잡은 생선, 2번 부지런하고 알찬 삶, 3번 신이 축복해 준 삶 중에 뭘까요?\n딱 3초!\n정답은, 2번 부지런하고 알찬 삶!\n신을 뜻하는 갓과 인생이 합쳐져 부지런하고 보람찬 삶을 뜻합니다.\n몇 번을 고르셨는지 댓글로 남겨 주세요.\n\n#Shorts #캄모니 #요즘유행 #유행어 #갓생 #유행어퀴즈 #신조어",
+   "channel": "캄모니",
+   "published": "2026-11-28",
+   "views": 491,
+   "seconds": 35,
+   "short": true
+  },
+  {
+   "video_id": "-VT-2S96srg",
+   "url": "https://www.youtube.com/watch?v=-VT-2S96srg",
+   "title": "'스불재'는 스스로 불러온 재앙, 요즘 신조어 10개 뜻 #신조어",
+   "description": "국립국어원 우리말샘에 전문가 감수 뜻풀이가 올라 있는 신조어 10개예요. 스불재는 스스로 불러온 재앙, 킹받다는 몹시 화가 나다('열받다'의 '열'을 '킹'으로 바꾼 말), 갓생은 시간을 허투루 쓰지 않고 부지런하며 모범적인 삶, 점메추는 점심 메뉴 추천이에요. 알잘딱깔센은 알아서 잘 딱 깔끔하고 센스 있게, 얼죽아는 얼어 죽어도 아이스, 내돈내산은 내 돈 주고 내가 산 것, 빼박캔트는 빼도 박도 못하는 처지, 소확행은 작지만 확실한 행복, 혼밥은 혼자서 먹는 밥이에요.\n\n출처: 국립국어원 우리말샘(전문가 감수 뜻풀이)\n\n#신조어 #줄임말 #우리말 #국립국어원 #우리말샘 #요즘말",
+   "channel": "한장백과",
+   "published": "2026-11-23",
+   "views": 1060,
+   "seconds": 28,
+   "short": true
+  },
+  {
+   "video_id": "xJk4zrgLcG8",
+   "url": "https://www.youtube.com/watch?v=xJk4zrgLcG8",
+   "title": "낄끼빠빠 = 낄 때 끼고 빠질 때 빠져라, 뜻 #신조어 #mz용어 #신조어테스트",
+   "description": "낄끼빠빠: '낄 때 끼고 빠질 때 빠져라'의 줄임말로, 대화나 상황에 나설 때와 물러날 때를 잘 구분하라는 뜻의 신조어예요. '낄낄 빠빠'로도 쓰여요.\n카페에서 둘이 얘기하는 자리에 신나게 끼어든 사람과, 쟁반을 들고 미소 지으며 돌아서는 사람으로 풀어 봤어요. 예문: \"지금은 우리끼리 이야기하는 중이니까 낄끼빠빠 해줘.\"\n※ 영상 속 장면은 AI로 만든 연출이며 실제 인물이 아닙니다.\n#낄끼빠빠 #신조어 #눈치 #쇼츠 #Shorts",
+   "channel": "요즘말",
+   "published": "2026-11-09",
+   "views": 36,
+   "seconds": 16,
+   "short": true
+  },
+  {
+   "video_id": "g8WPnkrcErI",
+   "url": "https://www.youtube.com/watch?v=g8WPnkrcErI",
+   "title": "킹받네 무슨 뜻? 요즘 신조어 7가지 #shorts",
+   "description": "손주가 쓰는 말, 무슨 뜻인지 궁금하셨죠? 요즘 자주 쓰는 신조어 7가지예요.\n\n1. 갓생: 부지런하고 알차게 사는 삶이에요. \"나 요즘 갓생 살아.\"\n2. 킹받네: '열받네'를 더 강조한 말이에요. 정말 화가 날 때 써요.\n3. 알잘딱깔센: '알아서 잘 딱 깔끔하고 센스 있게'의 줄임말이에요.\n4. 중꺾마: '중요한 건 꺾이지 않는 마음'이에요. 포기하지 말자는 뜻이에요.\n5. 점메추: '점심 메뉴 추천'의 줄임말이에요.\n6. 스불재: '스스로 불러온 재앙'이에요. 내가 자초한 일을 웃으며 말할 때 써요.\n7. 럭키비키: 안 좋은 일도 행운으로 바꿔 생각하는 긍정의 말이에요.\n\n오늘 손주에게 한번 써 보세요. 깜짝 놀랄 거예요!\n\n#신조어 #요즘말 #손주 #시니어상식 #shorts",
+   "channel": "시니어정보과장",
+   "published": "2026-11-09",
+   "views": 200,
+   "seconds": 31,
+   "short": true
+  },
+  {
+   "video_id": "Ox6qNnv7Kwo",
+   "url": "https://www.youtube.com/watch?v=Ox6qNnv7Kwo",
+   "title": "꾸안꾸 뜻, '꾸민 듯 안 꾸민 듯'의 줄임말 #shorts #신조어 #mz용어 #신조어테스트",
+   "description": "꾸안꾸 = '꾸민 듯 안 꾸민 듯'의 줄임말.\n옷이나 화장을 대충 한 것처럼 수수해 보이지만, 사실은 핏이나 디테일에 꽤 신경을 써서 센스 있게 연출한 자연스러운 멋을 말해요.\n패션에서는 미니멀룩이나 놈코어룩, 뷰티에서는 내추럴 메이크업과 비슷한 맥락으로 쓰여요.\n예) 맨투맨, 후드티, 기본 티셔츠, 청바지, 깔끔한 스니커즈 등을 무심하게 걸치되 핏이 좋은 경우를 '꾸안꾸 룩'이라고 불러요.\n※ 영상 속 장면은 AI로 만든 연출이며 실제 인물이 아닙니다.\n\n#꾸안꾸 #꾸안꾸룩 #신조어 #신조어뜻 #데일리룩 #미니멀룩 #쇼츠",
+   "channel": "요즘말",
+   "published": "2026-11-07",
+   "views": 127,
+   "seconds": 16,
+   "short": true
+  },
+  {
+   "video_id": "topsMNp2YvY",
+   "url": "https://www.youtube.com/watch?v=topsMNp2YvY",
+   "title": "young + forty = 영포티, 원래 뜻 알고 쓰세요 #shortsfeed  #신조어 #mz용어 #신조어테스트",
+   "description": "영포티 = young + forty.\n2015년 11월쯤 마케팅 분야에서 나온 말로, 1990년대에 엑스세대로 자란 1970년대생이 40대가 되면서 패션과 문화생활에 적극적이고 구매력 있는 새 소비층으로 주목받을 때 쓰였어요.\n요즘은 젊은 세대의 유행이나 말투를 무리하게 따라 하면서 권위는 지키려는 중년을 비꼬는 표현으로도 쓰여요. 그래서 사람을 직접 가리킬 땐 조심하는 게 좋아요.\n※ 영상 속 장면은 이해를 돕기 위한 AI 연출이며 실제 인물이 아닙니다.\n#영포티 #신조어 #신조어뜻 #요즘말 #세대차이 #쇼츠",
+   "channel": "요즘말",
+   "published": "2026-11-04",
+   "views": 37,
+   "seconds": 16,
+   "short": true
+  },
+  {
+   "video_id": "KhJRNV5-hSo",
+   "url": "https://www.youtube.com/watch?v=KhJRNV5-hSo",
+   "title": "TMI 정확히 무슨 뜻일까? 1분만에 정리 #상식 #신조어 #mz세대 #생활정보",
+   "description": "TMI 정확히 무슨 뜻일까? \nMZ세대가 자주 쓰는 말 TMI의 정확한 뜻을 1분만에 정리 \n#상식 #신조어 #mz세대 #생활정보 #단어퀴즈 #단어",
+   "channel": "H정보채널",
+   "published": "2026-11-11",
+   "views": 30,
+   "seconds": 73,
+   "short": true
+  },
+  {
+   "video_id": "G3oSXBOzSgY",
+   "url": "https://www.youtube.com/watch?v=G3oSXBOzSgY",
+   "title": "현직 초등학생의 mz어에 충격먹은 아일릿",
+   "description": "#아일릿",
+   "channel": "캐치캐치냥",
+   "published": "2026-11-10",
+   "views": 1641807,
+   "seconds": 17,
+   "short": true
+  },
+  {
+   "video_id": "K-9vxdthcOM",
+   "url": "https://www.youtube.com/watch?v=K-9vxdthcOM",
+   "title": "극혐 뜻, '극도로 혐오함'의 줄임말 #shorts #신조어 #mz용어 #신조어테스트 #신조어",
+   "description": "극혐 = '극도로 혐오함' 또는 '극도로 혐오스러움'의 줄임말.\n지극할 극(極)과 미워할·싫어할 혐(嫌)이 합쳐진 단어로, 몹시 역겹거나 보기 싫거나 도저히 참을 수 없을 정도로 싫은 사람·물건·상황에 대한 강한 거부감을 나타내는 신조어이자 속어예요.\n곤충이나 징그러운 사진처럼 가벼운 농담 수준에서부터, 불쾌한 행동이나 상황에 대한 진지한 비판까지 폭넓게 쓰여요.\n예) \"벌레 사진 극혐이니까 올리지 마.\" / \"나 벌레 극혐해.\" / \"그 사람이 한 행동 진짜 극혐이었어.\"\n강한 표현이라 사람에게 직접 쓰면 상처가 될 수 있어요.\n※ 영상 속 장면은 AI로 만든 연출이며 실제 인물이 아닙니다.\n\n#극혐 #신조어 #신조어뜻 #요즘말 #줄임말 #바퀴벌레 #쇼츠",
+   "channel": "요즘말",
+   "published": "2026-11-07",
+   "views": 225,
+   "seconds": 16,
+   "short": true
+  },
+  {
+   "video_id": "eA0I87PSYQ8",
+   "url": "https://www.youtube.com/watch?v=eA0I87PSYQ8",
+   "title": "'꿀팁' 무슨 뜻인지 아는 사람? #신조어 #mbti #mz용어",
+   "description": "꿀팁: 알아두면 아주 유용하고 도움이 되는 좋은 요령이나 정보\n'꿀'이 '매우 좋은'이라는 뜻으로 확장돼 '팁(Tip)'과 합쳐진 말이에요. 시간, 돈, 수고를 아껴 주는 사소하지만 확실한 생활 속 노하우를 가리키고, 영어의 life hack이나 pro tip과 비슷해요.\n예문: \"이거 진짜 꿀팁인데 알아둬.\"\n※ 영상 속 장면은 AI로 만든 연출이며 실제 인물이 아닙니다.\n#꿀팁 #신조어 #신조어뜻 #생활꿀팁 #Shorts",
+   "channel": "요즘말",
+   "published": "2026-11-10",
+   "views": 92,
+   "seconds": 16,
+   "short": true
+  },
+  {
+   "video_id": "aIVCOUPGY2k",
+   "url": "https://www.youtube.com/watch?v=aIVCOUPGY2k",
+   "title": "요즘 신조어 9개, 몇 개나 알아?#신조어 #MZ신조어 #요즘말 #신조어퀴즈 #유행어 #엄미새 #책없쾌 #꿀이슈존",
+   "description": "제목: No.16 요즘 신조어 9개, 몇 개나 알아?\n\n\"요즘 신조어 9개, 몇 개나 알아요? 😆\"\n1️⃣ 아자스 2️⃣ 야르 3️⃣ 밤티 4️⃣ 샤갈 5️⃣ 엄미새 6️⃣ 책없쾌 7️⃣ 라을라 8️⃣ 엔믹스하다 9️⃣ 억텐\n💡 언론·트렌드 매체 설명을 요약한 것이고, 예시 문장은 이해를 돕는 예입니다. 뜻과 쓰임은 시기·상황에 따라 다를 수 있어요.\n몇 개 알았는지 친구에게 보내서 테스트해 보세요! 저장해 두면 대화할 때 꺼내 보기 좋아요.\n\n#신조어 #MZ신조어 #요즘말 #신조어퀴즈 #유행어 #엄미새 #책없쾌 #꿀이슈존",
+   "channel": "꿀이슈존",
+   "published": "2026-11-28",
+   "views": 5716,
+   "seconds": 16,
+   "short": true
+  },
+  {
+   "video_id": "F97UbH7vxk8",
+   "url": "https://www.youtube.com/watch?v=F97UbH7vxk8",
+   "title": "칼퇴 = 칼같이 퇴근, 정각에 바로 일어나는 사람 #신조어 #mz용어 #신조어테스트 #칼퇴",
+   "description": "매일 신조어 1개 | 구독하고 내일 단어도 받아 보세요.\n칼퇴 = 칼같이 퇴근하는 것\n정각에 맞춰 바로 퇴근한다는 뜻으로 쓰여요.\n예문: 오늘은 진짜 칼퇴한다\n※ 영상 속 장면은 AI로 만든 연출이며 실제 인물이 아닙니다.\n#신조어 #mz용어 #신조어테스트 #칼퇴",
+   "channel": "요즘말",
+   "published": "2026-11-26",
+   "views": 11,
+   "seconds": 16,
+   "short": true
+  },
+  {
+   "video_id": "Oa8nwjSczow",
+   "url": "https://www.youtube.com/watch?v=Oa8nwjSczow",
+   "title": "갓생 뜻, God + 生이 합쳐진 말이라고? #shorts  #신조어 #mz용어 #신조어테스트",
+   "description": "갓생 = 신을 뜻하는 영어 ‘God(갓)’ + 삶을 뜻하는 한자 '생(生)'.\n신처럼 부지런하고 모범적이며 계획적으로 살아가는 생산적인 삶을 뜻해요. 하루를 허투루 쓰지 않고 아침 기상, 운동, 공부, 독서 같은 루틴을 성실히 실천하는 삶이에요.\n예) 아침 일찍 일어나기(미라클 모닝) / 매일 30분 걷기 / 공부·독서 시간 정해 두기 / 물 마시기, 일기 쓰기\n유래: 아이돌 팬 문화에서 좋아하는 일에 몰두하던 것에서 비롯돼, 코로나19 이후 MZ세대를 중심으로 자기 관리와 성취감을 중시하는 라이프스타일 밈으로 크게 유행했어요.\n※ 영상 속 장면은 AI로 만든 연출이며 실제 인물이 아닙니다.\n#갓생 #신조어 #신조어뜻 #미라클모닝 #루틴 #쇼츠",
+   "channel": "요즘말",
+   "published": "2026-11-04",
+   "views": 245,
+   "seconds": 16,
+   "short": true
+  },
+  {
+   "video_id": "WDqHDwTDTvs",
+   "url": "https://www.youtube.com/watch?v=WDqHDwTDTvs",
+   "title": "카페에서 친구가 폰을 번쩍, 'MZ샷' 무슨 뜻? #신조어 #mz용어 #신조어테스트 #MZ샷 #shortsfeed",
+   "description": "MZ샷 = 평범하지 않은 각도로 찍은 사진, 폰 번쩍 든 카페 셀카\n평범하지 않은 구도나 각도로 찍은 사진·셀카를 가리키는 말이에요. 출처마다 가리키는 구도가 조금씩 달라요. 위·아래에서 찍는 하이앵글·로우앵글 사진, 팔을 뻗어 위에서 찍는 항공 셀카, 카메라를 눈 앞까지 들이대는 눈 근접 셀카가 모두 이 이름으로 소개됐어요. 영상 속 높이 든 폰은 그중 한 예일 뿐, 한 가지 구도로 정해진 말은 아니에요.\n유래는 확인된 자료가 없어 적지 않았어요.\n예문: 팔을 위로 쭉 뻗어서 MZ샷 시도했는데 정수리만 나왔다.\n'MZ'라는 세대 구분이 놀림 투로 쓰이기도 해서, 사람이나 세대에게 직접 붙여 말할 땐 조심하세요.\n※ 영상 속 장면은 AI로 만든 연출이며 실제 인물이 아닙니다.\n신조어 매일 하나, 구독하면 내일도 알려 드려요\n출처: 한국경제, 다음뉴스, 나무위키",
+   "channel": "요즘말",
+   "published": "2026-11-22",
+   "views": 130,
+   "seconds": 16,
+   "short": true
+  },
+  {
+   "video_id": "uk6rRXtVBw8",
+   "url": "https://www.youtube.com/watch?v=uk6rRXtVBw8",
+   "title": "어쩔티비 = 어쩌라고 날리기, 말장난 신조어 #신조어 #mz용어 #신조어테스트 #어쩔티비",
+   "description": "매일 신조어 1개 | 구독하고 내일 단어도 받아 보세요.\n어쩔티비 = 상대 말에 어쩌라고 하며 날리는 말장난\n상대의 말이나 자랑을 장난처럼 한 번에 넘길 때 쓰는 말이에요.\n예문: 자랑해도 어쩔티비\n※ 영상 속 장면은 AI로 만든 연출이며 실제 인물이 아닙니다.\n#신조어 #mz용어 #신조어테스트 #어쩔티비",
+   "channel": "요즘말",
+   "published": "2026-11-23",
+   "views": 553,
+   "seconds": 16,
+   "short": true
+  },
+  {
+   "video_id": "QB65KYpclOU",
+   "url": "https://www.youtube.com/watch?v=QB65KYpclOU",
+   "title": "이 단어 모르면 빼박 꼰대?! 🕶️ 3초 MZ 신조어 테스트! 당신의 트렌드 등급은? #Shorts #신조어퀴즈",
+   "description": "당신은 트렌드를 이끄는 요즘 사람인가요, 아니면 빼박 꼰대인가요? 🕶️\n3초 안에 MZ 신조어 3문제의 뜻을 맞히고 당신의 트렌드 등급을 확인해 보세요!\n\n⏱️ 타임라인 (Timeline):\n00:00 3초 꼰대 판독기 & 신조어 능력평가 시작!\n00:06 1단계: '중꺾마'의 진짜 뜻은? (대중성 100%)\n00:14 2단계: '알잘딱깔센'의 진짜 뜻은? (직장인 센스 테스트)\n00:23 3단계: [FINAL BOSS] '분조카'의 진짜 뜻은? (2026 MZ 트렌드)\n00:31 👑 당신의 트렌드 등급표 & 댓글 남기기\n\n✨ 3개 다 맞히셨다면 상위 1% VVIP 트렌드 세터!\n여러분은 몇 개나 맞히셨는지 지금 바로 댓글로 남겨보세요! 💬\n\n매일 재미있는 퀴즈로 뇌 건강과 트렌드를 챙기고 싶다면?\n👉 [구독]과 [좋아요]를 누르고 매일 두뇌를 깨우세요! 🔔\n\n#두뇌캐치 #신조어 #꼰대테스트 #MZ세대 #알잘딱깔센 #중꺾마 #분조카 #트렌드퀴즈 #Shorts #퀴즈 #한국어퀴즈 #상식퀴즈",
+   "channel": "두뇌캐치",
+   "published": "2026-11-25",
+   "views": 49,
+   "seconds": 41,
+   "short": true
+  },
+  {
+   "video_id": "IhMZ6RAeR9w",
+   "url": "https://www.youtube.com/watch?v=IhMZ6RAeR9w",
+   "title": "No.18 신조어 9개 더! 몇 개나 알아?#신조어 #MZ신조어 #요즘말 #신조어퀴즈 #유행어 #난리자베스 #커터칼퇴 #꿀이슈존",
+   "description": "No.18 신조어 9개 더! 몇 개나 알아?\n\n\"올해 나온 신조어 9개 더! 몇 개나 알아요? 😆\"\n1️⃣ 난리자베스 2️⃣ 동엽이 3️⃣ 엠비스찬 4️⃣ 막나귀 5️⃣ 커터칼퇴 6️⃣ 기카노보 7️⃣ 기대컨 8️⃣ 핑프증후군 9️⃣ 스루력\n💡 블로그 정리 내용을 요약한 것이고, 예시 문장은 이해를 돕는 예입니다. 뜻과 쓰임은 시기·상황에 따라 다를 수 있어요.\n몇 개 알았는지 댓글로 알려주세요! 친구에게 보내서 테스트해 봐도 좋아요. 저장해 두면 대화할 때 꺼내 보기 좋아요.\n\n#신조어 #MZ신조어 #요즘말 #신조어퀴즈 #유행어 #난리자베스 #커터칼퇴 #꿀이슈존",
+   "channel": "꿀이슈존",
+   "published": "2026-11-28",
+   "views": 1057,
+   "seconds": 16,
+   "short": true
+  },
+  {
+   "video_id": "WAuP1ReKcik",
+   "url": "https://www.youtube.com/watch?v=WAuP1ReKcik",
+   "title": "킹받네 = 진짜 열받네, 눈앞에서 버스가 떠날 때 #신조어 #mz용어 #신조어테스트 #킹받네",
+   "description": "매일 신조어 1개 | 구독하고 내일 단어도 받아 보세요.\n킹받네: 진짜 열받네.\n눈앞에서 버스가 떠나면 나오는 그 말, 그게 바로 킹받네.\n※ 영상 속 장면은 AI로 만든 연출이며 실제 인물이 아닙니다.\n#신조어 #mz용어 #신조어테스트 #킹받네",
+   "channel": "요즘말",
+   "published": "2026-12-01",
+   "views": 4,
+   "seconds": 16,
+   "short": true
+  },
+  {
+   "video_id": "wlreEYke2I4",
+   "url": "https://www.youtube.com/watch?v=wlreEYke2I4",
+   "title": "홍이모 0점 놀리던 이효리, 신조어 '격쿨' 뜻 맞혀 보라니 나온 대답ㅋㅋ",
+   "description": "신조어 퀴즈에서 한 문제도 못 맞힌 홍이모를 놀리던 이효리, 다음 문제는 '격쿨'이었다.\n화보 촬영 전 메이크업 대기실에서 스태프가 낸 MZ 신조어 퀴즈 장면.\n진지하게 손짓까지 하며 풀이하는 이효리와 점점 정답에서 멀어지는 홍이모가 관전 포인트.\n여러분은 '격쿨'이 무슨 뜻인지 바로 아셨나요?\n\n#이효리 #홍이모 #신조어 #신조어퀴즈 #격쿨 #메이크업 #대기실 #브이로그 #예능 #쇼츠",
+   "channel": "자막 없는 예능",
+   "published": "2026-11-19",
+   "views": 3487,
+   "seconds": 17,
+   "short": true
+  },
+  {
+   "video_id": "9RezL52atFg",
+   "url": "https://www.youtube.com/watch?v=9RezL52atFg",
+   "title": "소확행 = 소소하지만 확실한 행복, 뜻과 유래 #신조어 #mz용어 #신조어테스트 #쇼츠 #요즘말",
+   "description": "소확행: '소소하지만 확실한 행복'의 줄임말로, 큰돈이나 노력 없이도 일상의 작은 즐거움에서 느끼는 분명한 만족을 뜻해요.\n일본 작가의 수필집에서 소개된 말이 한국에 들어와 퍼졌고, 한국에서는 2018년 무렵 크게 쓰였어요. 갓 구운 빵을 찢는 순간, 퇴근 후 폭신한 이불에 안기는 순간으로 풀어 봤어요. 예문: \"퇴근길에 편의점에서 좋아하는 아이스크림 하나 사 먹는 게 요즘 내 소확행이야.\"\n※ 영상 속 장면은 AI로 만든 연출이며 실제 인물이 아닙니다.\n#소확행 #신조어 #일상 #쇼츠 #Shorts",
+   "channel": "요즘말",
+   "published": "2026-11-09",
+   "views": 145,
+   "seconds": 16,
+   "short": true
+  },
+  {
+   "video_id": "MfWIQyIgXWI",
+   "url": "https://www.youtube.com/watch?v=MfWIQyIgXWI",
+   "title": "카페 문 열자마자 '분좋카', 무슨 뜻? #신조어 #mz용어 #신조어테스트 #분좋카 #shortsvideo",
+   "description": "분좋카 = 분위기 좋은 카페, 줄임말\n'분위기 좋은 카페'를 줄인 말이에요. 발음하기 편하게 '분조카'로도 써요. SNS에서 분위기 좋은 카페를 찾고 공유하는 문화와 함께 퍼졌고, 요즘은 '예카'(예쁜 카페) 같은 말로 바뀌는 중이라는 설명도 있어요.\n예문: 이번 주말에 분좋카 가서 사진 찍을까?\n유래는 확인된 이야기가 없어 적지 않았어요.\n※ 영상 속 장면은 AI로 만든 연출이며 실제 인물이 아닙니다.\n신조어 매일 하나, 구독하면 내일도 알려 드려요\n출처: 다음뉴스, 메일리 Trend A Word, 유가위키\n#신조어 #mz용어 #신조어테스트 #분좋카 #shortsvideo",
+   "channel": "요즘말",
+   "published": "2026-11-22",
+   "views": 4,
+   "seconds": 16,
+   "short": true
+  },
+  {
+   "video_id": "QggSuvOi-eI",
+   "url": "https://www.youtube.com/watch?v=QggSuvOi-eI",
+   "title": "손절 = 사람과의 관계를 끊어 냄, 채팅에서 #신조어 #mz용어 #신조어테스트 #손절",
+   "description": "매일 신조어 1개 | 구독하고 내일 단어도 받아 보세요.\n손절 = 사람과의 관계를 끊어 냄\n더 이상 이어가기 어려운 관계를 끊어 버릴 때 쓰는 말이에요.\n예문: 그 관계는 손절하기로 했어\n※ 영상 속 장면은 AI로 만든 연출이며 실제 인물이 아닙니다.\n#신조어 #mz용어 #신조어테스트 #손절",
+   "channel": "요즘말",
+   "published": "2026-11-28",
+   "views": 6,
+   "seconds": 16,
+   "short": true
+  },
+  {
+   "video_id": "TCtv2XGZMXA",
+   "url": "https://www.youtube.com/watch?v=TCtv2XGZMXA",
+   "title": "스불재 = 스스로 불러온 재앙, 자업자득을 놀리는 말 #신조어 #mz용어 #mz용어 #신조어테스트 #요즘말 #shortsfeed #신조어뜻 #쇼츠",
+   "description": "스불재: '스스로 불러온 재앙'의 줄임말로, 자기가 한 행동 때문에 스스로 곤란을 겪는 상황, 또는 그런 일을 두고 자조하거나 놀리며 하는 말이에요.\n뷔페에서 접시를 세 번째로 채워 먹고 배를 부여잡은 상황으로 풀어 봤어요. 예문: \"접시 세 번 채워 먹고 배 아프다고? 스불재네.\"\n※ 놀리는 뉘앙스가 있어서, 힘든 일을 겪은 사람에게 직접 쓰면 비꼬는 말로 들릴 수 있어요. 조심해서 써요.\n※ 영상 속 장면은 AI로 만든 연출이며 실제 인물이 아닙니다.\n#스불재 #신조어 #자업자득 #쇼츠 #Shorts",
+   "channel": "요즘말",
+   "published": "2026-11-08",
+   "views": 662,
+   "seconds": 16,
+   "short": true
+  },
+  {
+   "video_id": "4MAXzZw9FBk",
+   "url": "https://www.youtube.com/watch?v=4MAXzZw9FBk",
+   "title": "신조어 퀴즈 앞에서 뇌정지 온 아이돌들 모음 🤯",
+   "description": "신조어 알긴 아는데… 막상 뜻이나 상황을 맞히려고 하면 머릿속이 하얘지는 순간, 다들 한 번쯤 있으시죠? 😅\n\n사바사, 요아정, 그럼가, 우리엄마, 알잘딱깔센까지! 익숙한 줄 알았던 단어 앞에서 당황하고, 엉뚱한 추측을 쏟아내다 결국 빵 터지는 아이돌들의 리얼한 반응을 모아봤어요.\n\n여러분은 이 중에서 몇 개나 단번에 맞히셨나요? 댓글로 내 신조어 레벨을 남겨주세요! 👇\n#쇼츠 #유튜브쇼츠 #신조어퀴즈 #아이돌예능 #예능레전드 #사바사 #요아정 #알잘딱깔센 #신조어 #케이팝 #아이돌모음 #웃긴영상 #공감영상 #재밌는영상 #퀴즈예능",
+   "channel": "숏선생",
+   "published": "2026-12-03",
+   "views": 5129,
+   "seconds": 41,
+   "short": true
+  },
+  {
+   "video_id": "YLnMwFqjObI",
+   "url": "https://www.youtube.com/watch?v=YLnMwFqjObI",
+   "title": "레게노? 얼죽아? 신조어,줄임말 [퀴즈]",
+   "description": "같이 맞춰보세요!",
+   "channel": "ChoQuiz",
+   "published": "2026-11-18",
+   "views": 1242,
+   "seconds": 42,
+   "short": true
+  },
+  {
+   "video_id": "EYlawAA-u0M",
+   "url": "https://www.youtube.com/watch?v=EYlawAA-u0M",
+   "title": "\"애빼시\"가 뭔데요?ㅋㅋ 뜻도 모르고 정답 맞혀버린 방탄 진 (신조어 퀴즈)",
+   "description": "#진 #애빼시 #신조어퀴즈 #방탄소년단 #BTS #쇼츠 #연준 #곽튜브 #김동현",
+   "channel": "방탄아카이브",
+   "published": "2026-11-05",
+   "views": 53186,
+   "seconds": 35,
+   "short": true
+  },
+  {
+   "video_id": "kv2vCG5_FWg",
+   "url": "https://www.youtube.com/watch?v=kv2vCG5_FWg",
+   "title": "난리자베스다 완전~ [신조어 퀴즈] #신조어 #퀴즈",
+   "description": "2026년 신조어에요! 같이 맞춰보세요!",
+   "channel": "ChoQuiz",
+   "published": "2026-11-22",
+   "views": 1202,
+   "seconds": 36,
+   "short": true
+  },
+  {
+   "video_id": "1lU7RWWT1fM",
+   "url": "https://www.youtube.com/watch?v=1lU7RWWT1fM",
+   "title": "[신조어 퀴즈 4탄] 요즘 아이들 유행어 20문제! 스불재·동엽이·취뽀하겠어, 몇 개나 알아들을까요? (3초 카운트다운 퀴즈)",
+   "description": "[쿠팡 파트너스] 오늘의 생활 아이템 · https://link.coupang.com/a/iDAUuY505k\n이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n\n요즘 아이들 유행어·신조어 퀴즈 4탄! 스불재, 추구미, 무물보, 주불, 동엽이, 드렁슨, 감다살, 김풍스럽다, 멘헤라, 중티, 할렐야루, 저메추, 말아주다, 취뽀하겠어, 오구오구, K등산, 갑차기스러운데, 니가 좋아, 필코노미, 장항준적 사고까지 — 2026년 초등학생과 10대가 실제로 쓰는 신조어·유행 밈 20문제를 3지선다로 모았습니다. 매 문제 3·2·1 초고속 카운트다운 후 바로 정답 공개! 16문제가 넘으면 신조어 고수 인정!\n\n■ 챕터\n00:00 인트로\n00:12 Q1\n00:33 Q2\n00:53 Q3\n01:12 Q4\n01:31 Q5\n01:52 Q6\n02:09 Q7\n02:28 Q8\n02:48 Q9\n03:09 Q10\n03:29 Q11\n03:46 Q12\n04:05 Q13\n04:24 Q14\n04:45 Q15\n05:07 Q16\n05:29 Q17\n05:49 Q18\n06:08 Q19\n06:30 Q20\n06:53 아웃트로 · 점수 확인\n\n■ 요즘 신조어 퀴즈 시리즈\n1탄 유행어·밈 ▶ https://youtu.be/sbElB6SCXbE\n2탄 유행어·밈 ▶ https://youtu.be/RG3uMu4B65E\n3탄 유행어·밈 ▶ https://youtu.be/N9Zyl4aqXSk\n4탄 유행어·밈 (이 영상)\n\n■ 함께 보면 좋은 영상\n포켓몬 퀴즈 8탄 전설·챔피언편 ▶ https://youtu.be/HAgJdhZaqjY\n\n#신조어퀴즈 #유행어 #스불재 #동엽이 #취뽀하겠어 #김풍스럽다 #오구오구 #필코노미 #초등학생신조어 #퀴즈 #3초퀴즈 #상식퀴즈",
+   "channel": "Shorts Picnic",
+   "published": "2026-12-04",
+   "views": 3,
+   "seconds": 421,
+   "short": false
+  },
+  {
+   "video_id": "XDWOS_BddXM",
+   "url": "https://www.youtube.com/watch?v=XDWOS_BddXM",
+   "title": "신조어 퀴즈 풀다 김지원이 발끈한 진짜 이유",
+   "description": "신조어 퀴즈 맞히고도 제작진에 이의 제기하는 김지원 ㅋㅋㅋ 🤣💥\n\n신조어 퀴즈를 풀던 김지원이 문제를 맞히자마자 \"아 이거 신조어라고 하기 조금 오래된 단어 아닌가요?\"라며 당당하게 판정에 의의를 제기합니다 ㅋㅋㅋ 🔥\n\n이어서 '자강두천' 문제가 나오자 \"아 이거 신조어 아니지 않나요? 자존심 강한 두 천재의 대결\"이라며 뜻을 완벽하게 맞히면서도 옛날 단어 아니냐고 따지는 모습이 너무 귀엽습니다 ㅋㅋㅋ ✨\n\n제작진의 문제 출제에 하나하나 솔직하게 팩트 폭격을 날리며 주고받는 티키타카가 보는 내내 빵 터지게 만듭니다.\n\n재미있으셨다면 좋아요와 댓글 부탁드립니다! 👇👇\n\n#김지원 #신조어퀴즈 #예능명장면 #웃긴영상 #티키타카",
+   "channel": "발로까",
+   "published": "2026-11-20",
+   "views": 10744,
+   "seconds": 16,
+   "short": true
+  },
+  {
+   "video_id": "LM3m33Woe38",
+   "url": "https://www.youtube.com/watch?v=LM3m33Woe38",
+   "title": "무슨 말 하는거지? [신조어], [줄임말] 퀴즈 4개! 같이 맞춰보세요!",
+   "description": "재미로 봐주세요 감사합니다!",
+   "channel": "ChoQuiz",
+   "published": "2026-11-16",
+   "views": 1132,
+   "seconds": 45,
+   "short": true
+  },
+  {
+   "video_id": "AYXGp-41wJg",
+   "url": "https://www.youtube.com/watch?v=AYXGp-41wJg",
+   "title": "2026 신조어 고사 10문제, 몇 개 맞힐 수 있나요? 🤔 #신조어 #퀴즈 #shorts",
+   "description": "",
+   "channel": "일류스카이",
+   "published": "2026-11-23",
+   "views": 567,
+   "seconds": 51,
+   "short": true
+  },
+  {
+   "video_id": "9qIghvMfL18",
+   "url": "https://www.youtube.com/watch?v=9qIghvMfL18",
+   "title": "할아버지가 신조어 풀이하다 손녀 표정 굳음 ㅋㅋ 신조어 50문제 [아재개그 퀴즈쇼 3화 신조어 특집]",
+   "description": "🤣 아재박사 할아버지 vs MZ 손녀! 신조어 특집이 왔습니다. 할아버지의 엉뚱한 '아재 풀이'를 듣고, 3초 안에 진짜 뜻을 맞혀보세요!\n\n✅ 이렇게 즐기세요\n\n신조어가 나오면 3초 안에 뜻을 외치세요\n맞힌 개수를 손가락으로 세어보세요\n마지막 점수표로 나의 '신조어 등급'을 확인하세요\n댓글에 \"3화 ○개 맞힘!\" 남겨주시면 고정댓글 인증 갑니다 👑\n\n📌 목차 00:00 오프닝 00:08 1라운드 초급 (1~20번) — 얼죽아, 킹받네, 갑분싸 03:16 2라운드 중급 (21~35번) — 스불재, 할많하않, 오저치고 05:39 3라운드 고급 (36~50번) — 알잘딱깔센, 중꺾마, 롬곡옾눞 08:01 점수표 공개\n\n🏆 등급 0~15개 아재 새싹 / 16~30개 아재 인턴 / 31~45개 정식 아재(사실은 MZ?) / 46~50개 신조어 마스터\n\n👨‍👩‍👧 손주랑 같이 보면 대화가 두 배! 가족 단톡방에 공유해서 누가 더 MZ인지 대결해 보세요. 부모님 두뇌 회전, 치매예방용 웃음 퀴즈로도 딱입니다 😊\n\n🔔 구독과 좋아요는 4화 제작에 큰 힘이 됩니다! 👉 1화·2화 아재개그 퀴즈도 채널에서 확인하세요!\n\n#신조어 #신조어퀴즈 #MZ신조어 #아재개그 #아재개그퀴즈 #줄임말퀴즈 #3초퀴즈 #두뇌퀴즈 #치매예방 #퀴즈쇼 #유머 #가족퀴즈 #아재박사 #알퐁",
+   "channel": "ALPHON (알퐁)",
+   "published": "2026-11-08",
+   "views": 273,
+   "seconds": 505,
+   "short": false
+  },
+  {
+   "video_id": "U6Pfdzl6Z9o",
+   "url": "https://www.youtube.com/watch?v=U6Pfdzl6Z9o",
+   "title": "언니크크의 진짜 밤티 날리는 신조어 퀴즈..😅 #채정안 #신조어 #영크크 #늙크크",
+   "description": "",
+   "channel": "채정안TV",
+   "published": "2026-11-12",
+   "views": 3768,
+   "seconds": 50,
+   "short": true
+  },
+  {
+   "video_id": "sbElB6SCXbE",
+   "url": "https://www.youtube.com/watch?v=sbElB6SCXbE",
+   "title": "[신조어 퀴즈 1탄] 요즘 아이들 유행어 20문제! 늙크크·밤티·야르, 몇 개나 알아들을까요? (3초 카운트다운 퀴즈)",
+   "description": "[쿠팡 파트너스] 오늘의 생활 아이템 · https://link.coupang.com/a/iDAT08SJEq\n이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n\n요즘 아이들 유행어·신조어 퀴즈 1탄! 늙크크, 밤티, 야르, 샤갈, 식스세븐, 빼난지원금, 럭키비키까지 — 2026년 초등학생과 10대가 실제로 쓰는 신조어·유행 밈 20문제를 3지선다로 모았습니다. 매 문제 3·2·1 초고속 카운트다운 후 바로 정답 공개! 16문제가 넘으면 진짜 영크크 인정!\n\n■ 챕터\n00:00 인트로\n00:12 Q1\n00:32 Q2\n00:48 Q3\n01:08 Q4\n01:27 Q5\n01:43 Q6\n02:02 Q7\n02:21 Q8\n02:41 Q9\n02:58 Q10\n03:14 Q11\n03:30 Q12\n03:50 Q13\n04:10 Q14\n04:27 Q15\n04:44 Q16\n05:01 Q17\n05:16 Q18\n05:35 Q19\n05:54 Q20\n06:11 아웃트로 · 점수 확인\n\n■ 요즘 신조어 퀴즈 시리즈\n1탄 유행어·밈 (이 영상)\n2탄도 곧 올라옵니다!\n\n■ 함께 보면 좋은 영상\n포켓몬 퀴즈 8탄 전설·챔피언편 ▶ https://youtu.be/HAgJdhZaqjY\n\n#신조어퀴즈 #유행어 #늙크크 #밤티 #야르 #샤갈 #식스세븐 #럭키비키 #초등학생신조어 #퀴즈 #3초퀴즈 #상식퀴즈",
+   "channel": "Shorts Picnic",
+   "published": "2026-12-01",
+   "views": 48,
+   "seconds": 379,
+   "short": false
+  },
+  {
+   "video_id": "MfznTAGlmZ8",
+   "url": "https://www.youtube.com/watch?v=MfznTAGlmZ8",
+   "title": "들어보긴 했는데 뜻은 모르는 [신조어],[줄임말] 퀴즈!",
+   "description": "재미로 봐주세요!",
+   "channel": "ChoQuiz",
+   "published": "2026-11-13",
+   "views": 1332,
+   "seconds": 47,
+   "short": true
+  },
+  {
+   "video_id": "UW6B7Ft9Yik",
+   "url": "https://www.youtube.com/watch?v=UW6B7Ft9Yik",
+   "title": "\"캘박? 추구미?\" MZ세대 신조어 5문제, 몇 개나 아시나요?",
+   "description": "요즘 자주 쓰이는 신조어 5문제를 준비했습니다! 다 맞히셨다면 당신은 완벽한 트렌드세터! ✨ 댓글로 몇 개나 맞혔는지 당당하게 자랑해 보세요! 👇\n#신조어 #인싸테스트 #상식퀴즈 #오늘의퀴즈 #숏츠퀴즈",
+   "channel": "오늘의퀴즈",
+   "published": "2026-11-21",
+   "views": 1077,
+   "seconds": 51,
+   "short": true
+  },
+  {
+   "video_id": "kL1qvSEMw4k",
+   "url": "https://www.youtube.com/watch?v=kL1qvSEMw4k",
+   "title": "\"이거 모르면 아재?\" 요즘 애들 필수 신조어 테스트 #쇼츠 #신조어",
+   "description": "요즘 자주 쓰이는 신조어 5문제를 준비했습니다! 다 맞히셨다면 당신은 완벽한 트렌드세터! ✨ 댓글로 몇 개나 맞혔는지 당당하게 자랑해 보세요! 👇\n#신조어 #인싸테스트 #상식퀴즈 #오늘의퀴즈 #숏츠퀴즈",
+   "channel": "오늘의퀴즈",
+   "published": "2026-11-17",
+   "views": 1449,
+   "seconds": 51,
+   "short": true
+  },
+  {
+   "video_id": "y17RmUcPUYk",
+   "url": "https://www.youtube.com/watch?v=y17RmUcPUYk",
+   "title": "신조어 자신 있다던 신민아, '아할점' 뜻 맞혀 보라니 내놓은 답ㅋㅋ (살롱드립)",
+   "description": "요즘 신조어도 꽤 안다는 신민아에게 신조어 퀴즈가 나왔습니다.\n'알잘딱깔센'까지는 술술 맞혔는데, 다음 문제 '아할점'에서 예상 못 한 답이 나오는데요.\n문제를 낸 사람마저 헷갈리는 반전까지 끝까지 보세요.\n여러분은 '아할점'이 뭔지 바로 아셨나요?\n\n#신민아 #살롱드립 #살롱드립2 #신조어 #아할점 #알잘딱깔센 #웹예능 #웃참실패 #예능 #쇼츠",
+   "channel": "웃참단지",
+   "published": "2026-11-20",
+   "views": 5663,
+   "seconds": 28,
+   "short": true
+  },
+  {
+   "video_id": "Hcbn_a1viJk",
+   "url": "https://www.youtube.com/watch?v=Hcbn_a1viJk",
+   "title": "효연에게 신조어 알려주다 현타 온 해원ㅋㅋ",
+   "description": "소녀시대 효연에게 요즘 신조어를 알려주기 시작한 엔믹스 해원!\n\n그런데 시작부터 심상치 않은 효연의 신조어 해석ㅋㅋ\n\n'밤티'라는 말을 듣자 효연이 내놓은 뜻밖의 대답!\n\n\"밤맛이라는 거구나?\"*🌰🤣\n\n여기에 '완내스'의 뜻을 묻자 이번에는 자신 있게 \"화이팅!\"이라고 대답하는 효연ㅋㅋ\n\n계속되는 엉뚱한 답변에 해원도 점점 난감해하는 듯한 모습을 보여주는데요.\n\n그런데 더 놀라운 사실은 따로 있었으니!\n\n1969년생 해원의 아버지도 '야르'와 '밤티'라는 신조어를 알고 계신다는 것! 😂\n\n예상치 못한 신조어 실력 차이에 더욱 재미있어진 두 사람의 대화!\n\n효연의 엉뚱하고 자신감 넘치는 답변과 해원의 유쾌한 리액션이 만들어낸 신조어 수업을 담았습니다. 💕\n\n※ 제목의 '현타'는 예상치 못한 상황에서 느끼는 당황스러움이나 난감함을 재미있게 표현한 일상적인 신조어로, 해원이 실제로 심각한 스트레스나 정신적 어려움을 겪었다는 의미가 아닙니다.\n\n※ 영상 속 신조어를 잘 모르거나 다르게 해석하는 상황은 출연자들 사이의 유쾌한 대화로, 특정 인물의 지능이나 이해력 등을 비하하려는 목적이 아닙니다.\n\n※ 해원 아버지의 출생 연도와 신조어에 관한 이야기는 원본 콘텐츠에서 언급된 에피소드를 바탕으로 하며, 특정 연령층이나 세대를 조롱하거나 비교해 우열을 가리려는 의미가 아닙니다.\n\n※ '밤티', '완내스', '야르' 등의 표현은 온라인에서 사용되는 신조어로, 사용되는 상황이나 맥락에 따라 의미가 달라질 수 있습니다.\n\n※ 효연과 해원의 대화는 선후배 사이의 친근한 예능적 상황으로, 실제 갈등이나 무례한 행동이 있었다고 단정하려는 목적이 아닙니다.\n\n※ 출연자의 발언이나 반응을 원래 맥락과 다르게 왜곡하거나 확인되지 않은 내용을 사실처럼 전달하려는 목적이 없습니다.\n\n※ 본 영상은 공개된 콘텐츠 속 출연자들의 유쾌한 신조어 대화를 바탕으로 재미와 엔터테인먼트를 목적으로 편집한 콘텐츠입니다.\n\n※ 본 영상은 유튜브 가이드라인에 준수하여 제작되었습니다.\n\n#효연 #김효연 #해원 #오해원 #소녀시대 #SNSD #엔믹스 #NMIXX #효연해원 #소녀시대효연 #엔믹스해원 #신조어 #요즘신조어 #신조어퀴즈 #신조어테스트 #밤티 #완내스 #야르 #현타 #세대차이 #아이돌세대차이 #아이돌선후배 #효연예능 #해원예능 #해원입담 #아이돌케미 #티키타카 #아이돌예능 #KPOP #케이팝 #shorts #쇼츠 #아이돌쇼츠",
+   "channel": "지금은소녀시대",
+   "published": "2026-11-09",
+   "views": 406366,
+   "seconds": 57,
+   "short": true
+  },
+  {
+   "video_id": "N9Zyl4aqXSk",
+   "url": "https://www.youtube.com/watch?v=N9Zyl4aqXSk",
+   "title": "[신조어 퀴즈 3탄] 요즘 아이들 유행어 20문제! 경도·막나귀·스시자로, 몇 개나 알아들을까요? (3초 카운트다운 퀴즈)",
+   "description": "[쿠팡 파트너스] 오늘의 생활 아이템 · https://link.coupang.com/a/iDARwc48tw\n이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n\n요즘 아이들 유행어·신조어 퀴즈 3탄! 경도, 감튀 모임, 포크 푸딩 모임, 기대컨, 윤정아 챌린지, 중지정, 막나귀, 기카노보, 엠비스찬, 느좋, 텍스트힙, 맥싱, 모깅, 스시자로, 주먹자로, 멘고멘고, 가슴에 국밥 쏟음, 진지스칸, 톤망진창, 테토남까지 — 2026년 초등학생과 10대가 실제로 쓰는 신조어·유행 밈 20문제를 3지선다로 모았습니다. 매 문제 3·2·1 초고속 카운트다운 후 바로 정답 공개! 16문제가 넘으면 신조어 고수 인정!\n\n■ 챕터\n00:00 인트로\n00:12 Q1\n00:37 Q2\n01:00 Q3\n01:25 Q4\n01:44 Q5\n02:07 Q6\n02:28 Q7\n02:47 Q8\n03:06 Q9\n03:28 Q10\n03:45 Q11\n04:08 Q12\n04:30 Q13\n04:53 Q14\n05:15 Q15\n05:41 Q16\n06:00 Q17\n06:20 Q18\n06:41 Q19\n07:02 Q20\n07:24 아웃트로 · 점수 확인\n\n■ 요즘 신조어 퀴즈 시리즈\n1탄 유행어·밈 ▶ https://youtu.be/sbElB6SCXbE\n2탄 유행어·밈 ▶ https://youtu.be/RG3uMu4B65E\n3탄 유행어·밈 (이 영상)\n\n■ 함께 보면 좋은 영상\n포켓몬 퀴즈 8탄 전설·챔피언편 ▶ https://youtu.be/HAgJdhZaqjY\n\n#신조어퀴즈 #유행어 #경도 #막나귀 #스시자로 #기대컨 #중지정 #윤정아챌린지 #톤망진창 #초등학생신조어 #퀴즈 #3초퀴즈 #상식퀴즈",
+   "channel": "Shorts Picnic",
+   "published": "2026-12-03",
+   "views": 7,
+   "seconds": 452,
+   "short": false
+  },
+  {
+   "video_id": "JplmcBSdiVk",
+   "url": "https://www.youtube.com/watch?v=JplmcBSdiVk",
+   "title": "요즘 인터넷에서 유행하는 말 20가지, 뜻을 알고 쓰세요!",
+   "description": "인터넷과 SNS에는 새로운 유행어가 끊임없이 등장합니다.\n\n댓글이나 영상에서 자주 보던 표현들, 정확히 어떤 뜻인지 알고 계셨나요?\n\n재미있는 유행어 20가지를 함께 알아보세요.\n\n#인터넷유행어 #신조어 #요즘말 #유행어 #세대공감 #생활상식 #쉬운세상이야기",
+   "channel": "쉬운 세상 이야기",
+   "published": "2026-11-14",
+   "views": 50,
+   "seconds": 6,
+   "short": true
+  },
+  {
+   "video_id": "Xn21b0JxekA",
+   "url": "https://www.youtube.com/watch?v=Xn21b0JxekA",
+   "title": "세무냥이부터 그린그린·맥싱·모깅까지! 요즘 뉴스와 SNS에서 자주 보이는 최신 신조어 10개의 뜻과 사용상황을 쉽게정리#최신신조어 #신조어뜻 #세무냥이 #그린그린 #요즘유행어",
+   "description": "",
+   "channel": "주사랑",
+   "published": "2026-11-19",
+   "views": 365,
+   "seconds": 31,
+   "short": true
+  },
+  {
+   "video_id": "a3PyDtG0Tgc",
+   "url": "https://www.youtube.com/watch?v=a3PyDtG0Tgc",
+   "title": "요즘 유행하는 신조어 20가지! 당신은 몇 개나 알고 있나요?",
+   "description": "알아두면 재미있고 대화할 때 유용한 요즘 신조어 20가지!\n\n처음 듣는 표현도 뜻을 알고 나면 고개가 끄덕여집니다. 여러분은 몇 개나 알고 계신가요?\n\n#신조어 #요즘유행어 #신조어모음 #줄임말 #유행어20가지 #재미있는상식 #세대공감 #쉬운세상이야기 #쇼츠",
+   "channel": "쉬운 세상 이야기",
+   "published": "2026-11-17",
+   "views": 22,
+   "seconds": 6,
+   "short": true
+  },
+  {
+   "video_id": "E6br27ubrZQ",
+   "url": "https://www.youtube.com/watch?v=E6br27ubrZQ",
+   "title": "후보만 30개, 12월 1일 발표! 일본 올해의 유행어 '도파가키'·'치이카와' 무슨 뜻? #올해의단어 #일본유행어 #유행어대상 #치이카와 #도파가키 #일본트렌드",
+   "description": "일본 올해의 유행어 후보 30개 공개! '도파가키'는 \"도파민 중독 꼬맹이\"라는 뜻이에요.\n치이카와·혹서일(40도 이상)도 후보에 올랐고, 대상은 12월 1일 오후 2시 발표됩니다.\n영어권은 이미 maxxing·mogging·human으로 결정!\n전체 정리는 프로필 링크 블로그에서 확인하세요.",
+   "channel": "세상의 모든 이슈",
+   "published": "2026-11-26",
+   "views": 143,
+   "seconds": 15,
+   "short": true
+  },
+  {
+   "video_id": "pBN8QFSObfE",
+   "url": "https://www.youtube.com/watch?v=pBN8QFSObfE",
+   "title": "밈 뜻, 유행어는 그대로 따라 하고 밈은 바꿔서 따라 해요 | AI 낱말풀이 46",
+   "description": "도킨스가 밈이라는 말을 처음 쓴 건 1976년 『이기적 유전자』의 마지막 장이었습니다. 그가 든 예는 노래 가락, 유행어, 옷차림 유행, 그릇 빚는 법, 아치 쌓는 법이었습니다. 인터넷이 생기기 한참 전 이야기입니다.\n\n줄이기 전 말은 그리스말에서 따온 'mimeme'였습니다. 도킨스는 이 말을 '기억(memory)'이나 '같은'을 뜻하는 프랑스말 '멤(même)'과 이어 생각해도 좋다고 덧붙였습니다.\n\n훗날 도킨스는 인터넷 밈을 두고 원래 생각을 '가로챈' 말이라고 했습니다. 유전자는 우연히 바뀌지만, 인터넷 밈은 사람이 일부러 바꾼다는 점이 다르다는 겁니다.\n\nAI 소식을 매일 쉬운 말로 정리하고 있습니다.\nhttps://blog.naver.com/miraesangsang2026\n\n#Shorts #밈 #밈뜻 #인터넷밈 #도킨스 #이기적유전자 #거제야호 #리센느 #유행어 #IT용어 #디지털용어 #낱말풀이 #AI낱말풀이 #쉽게보는AI #미래상상",
+   "channel": "미래상상",
+   "published": "2026-11-21",
+   "views": 461,
+   "seconds": 91,
+   "short": true
+  },
+  {
+   "video_id": "9DTHnZSY7X8",
+   "url": "https://www.youtube.com/watch?v=9DTHnZSY7X8",
+   "title": "현직 초4가 말아주는 요즘 유행어",
+   "description": "아이돌도 처음 듣는 단어.\n\n※ 근황 영상 · 원본 영상·소리 그대로, 위아래 자막만 추가\n\n영상 출처: @mywonh33",
+   "channel": "오늘하태",
+   "published": "2026-11-07",
+   "views": 11380,
+   "seconds": 26,
+   "short": true
+  },
+  {
+   "video_id": "cpxyZKKbpLE",
+   "url": "https://www.youtube.com/watch?v=cpxyZKKbpLE",
+   "title": "'L을 가져가' 무슨 뜻인지 알아?",
+   "description": "요즘 어딜 가도 들리는 'L을 가져가', 사실 게임 번역 실수에서 시작됐어.\n원래 뜻부터 챌린지로 터진 과정까지 40초로 정리!\n \n✔ 원래는 영어 'Take the L' — L은 Loss(패배), 뜻은 '졌으면 인정해라'\n✔ 게임 속 춤(감정표현) 이름이 그대로 직역되면서 'L을 가져가'가 됨\n✔ 시작은 로블록스 유튜버 권루트가 게임 속 춤을 현실에서 따라 한 영상\n✔ 인스타·틱톡에서 챌린지로 확산, 아이돌들도 참여\n✔ '크림치즈허니', '크리스 크로스' 같은 다른 동작도 줄줄이 밈으로\n \n👉 너는 뭐로 들려? 'L을 가져가' vs '애를 가져가' 댓글로 투표!\n \n출처: 인크로스 마인카세(2026.09), 캐릿, 트립소다(2026.11), 트렌드어워드(2026.10.08)\n※ 이 영상은 실제 인물 사진·게임 화면 없이 글자와 직접 만든 그래픽으로 제작했어요.",
+   "channel": "이슈쾅",
+   "published": "2026-11-13",
+   "views": 2667,
+   "seconds": 43,
+   "short": true
+  },
+  {
+   "video_id": "A9zhauNpXAI",
+   "url": "https://www.youtube.com/watch?v=A9zhauNpXAI",
+   "title": "요즘 애들 유행어 ‘빼난지원금’ 정체ㅋㅋ (정부 지원금 아님) | 1분 도파민 #Shorts",
+   "description": "요즘 초등학생 사이에서 도배 중인 '빼난지원금', 17초로 정리했습니다.\n\n빼빼로데이에 빼빼로를 하나도 못 받은 친구한테, 다른 친구들이 자기 빼빼로를 나눠 주는 걸 '빼난지원금'이라고 불러요. '빼빼로'와 '재난지원금'을 합친 말인데, 정부 지원금과는 아무 상관 없는 애들끼리의 장난입니다.\n\n유래는 2026년 11월 6일 공개된 유병재 유튜브 '웃으면 안 되는 아일릿 팬미팅' 19~20분경이에요. 현장에 온 초등학생이 요즘 유행어라며 '빼난지원금'을 소개했고, 함께 알려 준 짝꿍 밈 '오디세이'는 '오늘 디저트 세 개 이상 먹음'이라는 뜻이래요. 이 영상은 11월 25일 기준 조회 약 189만 회를 기록했습니다.공개 당일 엑스(X)의 '현직 초4가 알려주는 요즘 유행어' 클립이 조회 167만 회를 찍었고, 11월 18일 퍼진 '업뎃된 늙크크(늙KK) 판별법' 목록 7번에 '빼난지원금 뜻 모름'이 오르면서 세대 판별 밈으로 번졌어요.\n\n밈 포인트\n1. 빼빼로 0개 받은 친구한테 가는 애들끼리의 긴급 지원\n2. \"빼난지원금 지급 완료\", \"신청은 어디서 해?\", \"긴급 편성 부탁\"처럼 행정 용어를 붙여서 장난\n3. 뜻을 모르면 늙크크 판별 완료, 오디세이는 덤화면 속 인물과 배경은 모두 AI로 만든 일러스트이고, 실제 방송 화면이나 실존 인물 사진, 원곡 음원은 쓰지 않았습니다. BGM과 효과음도 직접 합성했습니다.\n\n이 뜻, 알고 계셨나요? 1번 알았음 vs 2번 처음 봄, 댓글로 알려주세요.\n\n#Shorts #1분도파민 #빼난지원금 #오디세이 #신조어 #유행어 #밈해설 #초등학생유행어 #빼빼로데이 #늙크크",
+   "channel": "1분 도파민",
+   "published": "2026-11-27",
+   "views": 10,
+   "seconds": 18,
+   "short": true
+  },
+  {
+   "video_id": "uhb-h49my_Q",
+   "url": "https://www.youtube.com/watch?v=uhb-h49my_Q",
+   "title": "늙크크 뜻, 30초 정리 📌 나는 늙크크 vs 영크크? #Shorts",
+   "description": "늙크크 뜻, 30초로 정리했어요 📌\n\n늙크크 = 유행 못 따라가는 나를 웃으며 부르는 말\n영크크 = 요즘 감각 (코르티스 곡 'YOUNGCREATORCREW' 줄임말)\n기준은 나이가 아니라 감각!\n\n사주로 보면 유행 감각·말투는 식상(식신·상관)의 기운이에요.\n2027 정미년엔 갑·을·병·정 일간에 식상이 들어와요.\n\n✨ 내 일간·십성은? 여덟 글자·십성 무료\n👉 @csajulab 누르고 → 채널 링크(csajulab.com) → 정통사주에서 무료로 확인\n\n💬 나는 늙크크 vs 영크크? 댓글로 남겨 주세요 😆\n🔔 구독하면 사주로 보는 요즘 이야기가 올라와요\n\n#늙크크 #영크크 #신조어 #요즘유행어 #사주",
+   "channel": "청담사주랩",
+   "published": "2026-11-22",
+   "views": 7,
+   "seconds": 26,
+   "short": true
+  },
+  {
+   "video_id": "aRjLhlL7N3g",
+   "url": "https://www.youtube.com/watch?v=aRjLhlL7N3g",
+   "title": "'대풀롱' 도대체 그게 뭔데? 폭락장 커뮤니티 은어 정리 #shorts",
+   "description": "폭락장마다 커뮤니티에 올라오는 '풀롱', '대풀롱'. 도대체 무슨 뜻인지 정리했습니다.\n\n※ 이 영상은 말의 뜻을 설명하는 영상이며, 투자 조언이 아닙니다. 가진 돈을 한쪽에 모두 거는 투자는 큰 손실로 이어질 수 있습니다.\n\n📌 출처\n- 롱·숏 포지션 뜻 (부산일보 선물 이야기): https://www.busan.com/view/busan/view.php?code=20031120000593\n- 롱 포지션 용어 설명 (XS): https://www.xs.com/ko/glossary/long-position\n- '대풀롱' 뜻 Q&A (a-ha): https://www.a-ha.io/questions/4c8a085e4293def38aa5e65abdaeb82b\n- 11/20·11/23 코스피 매도 사이드카 (재경일보): https://news.jkn.co.kr/post/1115835\n- 11/24 반등·11/25 재급락 (재경일보): https://news.jkn.co.kr/post/1120839\n- 11/25 매도 사이드카 (네이트 뉴스): https://m.news.nate.com/view/20261125n07927\n\n🖼 그림은 AI로 만든 재현 이미지입니다.\n\n🎵 음악\n- \"enigmatic adventure\" by X3nus (freesound.org/people/X3nus/sounds/450736), CC BY 4.0\n\n틀린 내용이 있으면 댓글로 알려주세요. 확인 후 고정 댓글로 정정합니다.\n\n#풀롱 #대풀롱 #주식 #신조어 #도대체그게뭔데",
+   "channel": "도대체 그게 뭔데?",
+   "published": "2026-11-28",
+   "views": 189,
+   "seconds": 46,
+   "short": true
+  },
+  {
+   "video_id": "fe-0sydEz7Q",
+   "url": "https://www.youtube.com/watch?v=fe-0sydEz7Q",
+   "title": "초딩들이 \"L을 가져가!\" 외치는 소름 돋는(?) 진짜 뜻 | Why Korean Kids Shout \"Take the L\" #Shorts",
+   "description": "초등학생들이 \"L을 가져가!\" 외치는 진짜 뜻, 30초 정리 🔥\n\n\"Take the L\" = 이기면 W(Win), 지면 L(Loss) → \"졌으면 인정해\"\n· 2018년 포트나이트 이모트와 월드컵 골 세리머니로 유명해진 동작\n· 2026년 로블록스·유튜브 숏폼을 타고 한국 초등학교 운동회까지 퍼진 놀이\n부모님은 \"애를 가져가?!\"로 듣고 놀라기도 하죠. 욕설은 아니지만, 친구를 약 올리는 용도로는 조심!\n\nWhy do Korean kids shout \"Take the L\"?\n\"Take the L\" means accept the loss (W = Win, L = Loss). It became famous through a 2018 Fortnite emote and World Cup goal celebrations, and in 2026 it spread via Roblox and short-form video into Korean school sports days.\n#L을가져가 #TaketheL #초딩유행어 #L챌린지 #밈 #shorts \nMore 1-minute trend explainers → youtube.com/@1min-hottrend · instagram.com/1min.hottrend\n이미지와 음악은 AI로 생성했습니다 / AI-generated images & music.",
+   "channel": "1Min Hot Trend",
+   "published": "2026-11-23",
+   "views": 147,
+   "seconds": 33,
+   "short": true
+  },
+  {
+   "video_id": "RbzUkI5Wr7w",
+   "url": "https://www.youtube.com/watch?v=RbzUkI5Wr7w",
+   "title": "빼빼로 못 받으면 신청한다는 '빼난지원금' 뜻 #Shorts",
+   "description": "빼빼로데이에 빼빼로를 못 받은 사람에게 주는 위로용 빼빼로, '빼난지원금'의 뜻과 유래를 정리했습니다. 11월 6일 유병재 채널 '웃으면 안되는 아일릿 팬미팅'에서 초등학생이 소개했고, 트렌드어워드·위키트리·아이뉴스24·이코노미스트 등이 다뤘습니다. 출처는 설명란의 기사와 뉴스레터입니다.\n\n\n📚 출처\n- [Trend A Word #653] 빼빼로 못 받았다고? 그럼 '빼난지원금' 신청: https://maily.so/trendaword/posts/xyowy388z28\n- '빼난지원금'을 아시나요?…11월11일 맞아 초등학교서 유행하는 신조어 (아이뉴스24): https://inews24.com/view/2024930\n- 오늘 빼빼로데이…11월 11일 등장한 '빼난지원금' 무슨 뜻? (위키트리): https://www.wikitree.co.kr/articles/1173571\n- '빼난지원금' 타령할 때…李 대통령 '가래떡 먹방' 선보여 (이코노미스트): https://economist.co.kr/article/view/ecn202611110038\n- 이모 삼촌들은 모르는 '빼난지원금'을 아시나요 (연합뉴스TV): https://www.youtube.com/shorts/OHNKmw0CV6A\n\n이 영상은 인터넷 밈의 유래와 쓰임을 해설하는 교육·비평 목적의 콘텐츠입니다. 출처 표기된 짤·클립의 저작권은 각 창작자에게 있으며, 인용 범위 안에서 사용했습니다. 잘못된 내용은 댓글로 알려주세요.\n나레이션은 제작자 본인의 목소리를 AI 로 복제해 만들었습니다.\n인용한 짤·클립 (저작권은 각 창작자에게 있습니다):\n- 뉴스1 (wikitree): https://cdnweb01.wikitree.co.kr/webdata/editor/202611/11/img_20261111072004_b11f3213.jpg\n- https://kaboompics.com/ / Pexels: https://www.pexels.com/photo/paper-money-and-bills-on-white-surface-7680337/\n- 트렌드어워드 (maily): https://cdn.maily.so/du/trendaword/202611/1794290933390545.jpeg\n- 아이뉴스24 기사 (11/11): https://inews24.com/view/2024930\n- 위키트리 기사 (11/11): https://www.wikitree.co.kr/articles/1173571\n- Sharon  Manuel joy / Pexels: https://www.pexels.com/photo/silhouetted-person-in-dimly-lit-interior-corridor-32482986/\n- 뉴스1 (wikitree): https://cdnweb01.wikitree.co.kr/webdata/editor/202611/11/img_20261111071750_d13a8f14.jpg\n- 트렌드어워드 (maily): https://cdn.maily.so/du/trendaword/202611/1794290011575398.png\n- Artem Podrez / Pexels: https://www.pexels.com/video/woman-playing-jenga-7505943/\n- Büşra İnce / Pexels: https://www.pexels.com/photo/close-up-shot-of-dollar-bills-13668628/\n- 이코노미스트 / 연합뉴스: https://ecn.edailystatic.com/data/ecn/image/2026/11/11/ecn20261111000057.1054x.0.jpg\n- Jovan Popović / Pexels: https://www.pexels.com/photo/architectural-beauty-of-national-assembly-in-belgrade-28451083/\n\n#밈 #빼난지원금 #빼빼로데이 #재난지원금 #신조어 #유병재 #아일릿 #빼빼로 #11월11일 #유행어 #밈해설 #밈잘알",
+   "channel": "밈잘알",
+   "published": "2026-11-19",
+   "views": 1064,
+   "seconds": 50,
+   "short": true
+  },
+  {
+   "video_id": "KDgEnDaqtx8",
+   "url": "https://www.youtube.com/watch?v=KDgEnDaqtx8",
+   "title": "카톡에서 웃길 때 쓰는 말? 신조어 '늙크크'의 진짜 의미와 어원 | 꼬꼬연 우리말 어원",
+   "description": "'늙크크', 카톡에서 웃길 때 쓰는 말일까요? 늙크크는 유행에 뒤처진 사람을 장난스럽게, 때로는 자조적으로 부르는 신조어입니다.\n보이그룹 코르티스(CORTIS)의 노래 가사 '영크크(영 크리에이터 크루)'가 밈으로 퍼지면서 '영'을 '늙'으로 바꾼 말이 생겼다고 알려져 있어요. '크크'가 웃음소리 'ㅋㅋ'와 어떻게 다른지, 영크크·올크크와의 차이, 그리고 신조어가 세대 사이에서 어떻게 쓰이는지 살펴봅니다.\n\n📚 참고 자료\n- 늙크크 뜻과 영크크 비교 정리, 나도 혹시 늙크크인가? - 이게 왜 뜨지?: https://luckyvicky7.tistory.com/entry/%EB%8A%99%ED%81%AC%ED%81%AC-%EB%9C%BB%EA%B3%BC-%EC%98%81%ED%81%AC%ED%81%AC-%EB%B9%84%EA%B5%90-%EC%A0%95%EB%A6%AC-%EB%82%98%EB%8F%84-%ED%98%B9%EC%8B%9C-%EB%8A%99%ED%81%AC%ED%81%AC%EC%9D%B8%EA%B0%80\n- 영크크,올크크,늙크크 어디서 온거야? 유래부터 예시까지 완벽정리 - 척척박사 아지트: https://like-like.tistory.com/entry/%EC%98%81%ED%81%AC%ED%81%AC%EC%98%AC%ED%81%AC%ED%81%AC%EB%8A%99%ED%81%AC%ED%81%AC-%EC%96%B4%EB%94%94%EC%84%9C-%EC%98%A8%EA%B1%B0%EC%95%BC-%EC%9C%A0%EB%9E%98%EB%B6%80%ED%84%B0-%EC%98%88%EC%8B%9C%EA%B9%8C%EC%A7%80-%EC%99%84%EB%B2%BD%EC%A0%95%EB%A6%AC\n- 영크크는 뭐고 늙크크는 뭘까? | Ep.07 워키토키 - YouTube: https://www.youtube.com/watch?v=0KNyBfxT_S0\n- 늙크크 뜻은? 영크크·올크크와 차이와 사용법 - beyond-the-story - 티스토리: https://beyond-the-story.tistory.com/entry/%EB%8A%99%ED%81%AC%ED%81%AC-%EB%9C%BB%EC%9D%80-%EC%98%81%ED%81%AC%ED%81%AC%C2%B7%EC%98%AC%ED%81%AC%ED%81%AC%EC%99%80-%EC%B0%A8%EC%9D%B4%EC%99%80-%EC%82%AC%EC%9A%A9%EB%B2%95\n- 늙크크 뜻과 세대 단절 신조어 확산 배경 - 판다랭크: https://pandarank.net/contents/6ac8599d4c7d4ed7f4282108\n- '영크크' 모르면 당신은 '늙크크'… 최신 유행어 된 코르티스 노래 - 조선일보: https://www.chosun.com/culture-life/culture_general/2026/06/05/VLZKAJLEJBAHRPN322ISXJPRVQ/\n- [세상을 보며] 나도 늙크크?- 이민영(사회1·2부장) - 경남신문: https://www.knnews.co.kr/news/articleView.php?idxno=1553650\n- [기고] '영크크'와 '늙크크' - 충청타임즈: https://www.cctimes.kr/news/articleView.html?idxno=926274\n- [한글날100돌] 밤티·늙크크…기성세대는 어려운 신조어 세계 - 연합뉴스: https://www.yna.co.kr/view/AKR20261005055300004\n- 영크크 - 나무위키:대문: https://namu.wiki/w/%EC%98%81%ED%81%AC%ED%81%AC\n\n🔔 다음 어원도 궁금하다면 꼬꼬연 구독하기 👉 https://www.youtube.com/channel/UCWgWAOMTloA9JWdam_2xgCQ?sub_confirmation=1\n▶ 이 단어 1분 쇼츠: https://youtube.com/shorts/EPtEZKpTZpM\n\n#늙크크 #영크크 #신조어 #우리말 #한국어 #어원 #꼬꼬연 #KoreanEtymology",
+   "channel": "꼬꼬연",
+   "published": "2026-11-11",
+   "views": 6,
+   "seconds": 541,
+   "short": false
+  },
+  {
+   "video_id": "B4bLYu8WvPI",
+   "url": "https://www.youtube.com/watch?v=B4bLYu8WvPI",
+   "title": "지수 \"라우럴.\" 한마디에 난리 난 이유ㅋㅋ 원조 장면 #shorts #라우럴 #지수 #밈 #요즘밈",
+   "description": "함성은 MAX, 말투는 무표정. 지수가 쏘아올린 유행어 \"라우럴.\" 원조 장면부터 뜻, 퍼진 과정까지 20초 정리.\n\n📺 원조 장면: SBS 인기가요 (2026.11.08) 지수 'ADDICTED' 무대 직전, 함성 속에서 담담하게 던진 \"Louder\"\n출처: SBS 인기가요 공식 영상 https://www.youtube.com/watch?v=CEeI4XUeUFo\n(SBS 공식 쇼츠 https://www.youtube.com/shorts/CarHqBLFWhg 중 약 3초 인용 및 같은 장면 1.2초 확대 반복, 저작권은 SBS에 있습니다.)\n\n라우럴 = Louder(더 크게)가 '라우럴'로 들려서 생긴 밈\n📌 넷플릭스 코리아 공식 X (2026.11.11): \"라을라의 시대가 가고 라우럴의 시대가 왔다\"\n📌 X '라우럴' 게시물 수: 11.18 2,395건 → 11.20 8,372건 (X 게시물 수 집계 기준)\n\n🔔 유행 밈을 제일 빨리, 짤방공방\n\n※ 원조 장면을 제외한 그래픽·자막·효과음·배경 비트는 모두 짤방공방이 직접 제작했어요.\n🔊 내레이션: AI 합성 음성 (Supertonic 3 by Supertone Inc., OpenRAIL-M 라이선스)\n\n#shorts #라우럴 #지수 #JISOO #인기가요 #밈 #요즘밈 #유행어 #짤방공방",
+   "channel": "짤방공방",
+   "published": "2026-11-20",
+   "views": 1747,
+   "seconds": 23,
+   "short": true
+  },
+  {
+   "video_id": "J8wy5sWpIwU",
+   "url": "https://www.youtube.com/watch?v=J8wy5sWpIwU",
+   "title": "엄마가 \"스키비디\" 했더니 일곱 살이 한숨 쉼 | skibidi, sigma, Ohio, cooked, crash out, rage bait 뜻",
+   "description": "키키예요. 요즘 아이들 영어 유행어 2탄이에요.\n지난번에 여섯 판을 다 진 서윤이네 엄마가 이번에도 일곱 살한테 배워 봤어요.\n놀이터에서 \"skibidi!\" 하고 인사했더니, 서윤이가 한숨부터 쉬었어요.\n유행어 여섯 개, 여섯 판. 이번에는 엄마가 드디어 한 판 이겼어요.\n판이 끝날 때마다 카드로 뜻을 한 번 더 정리해요.\n\n0:00 미리 보기 + 키키 인사\n0:26 1판 · skibidi\n1:00 2판 · sigma (덤: What the sigma)\n1:37 3판 · Ohio\n2:15 4판 · cooked (덤: Let him cook)\n2:55 5판 · crash out\n3:35 6판 · rage bait + 최종 점수\n\n오늘 나온 유행어\nskibidi(스키비디) = 딱 정해진 뜻이 없어요. 좋다, 나쁘다, 그냥 아무 말. 그때그때 달라요.\nsigma(시그마) = 혼자서도 당당하고 쿨한 사람. 덤으로 What the sigma?는 \"이게 뭐야?\" 하는 장난말이에요.\nOhio = 미국 오하이오주에서 시작된 밈이에요. 이상하고 어이없는 걸 보면 써요.\ncooked(쿡드) = 망했다, 끝났다. 덤으로 Let him cook은 \"잘하고 있으니 그냥 둬\".\ncrash out(크래시 아웃) = 참고 참다가 한꺼번에 폭발하는 거예요.\nrage bait(레이지 베이트) = 일부러 화나게 만드는 말이나 영상. 화내면 걸린 거예요.\n\n이제 아이가 한 말에 아는 척 고개를 끄덕일 수 있어요.\n재밌었다면 구독이랑 좋아요 눌러 주세요. 키키 말로는 그게 진짜 sigma래요.\n\n#북끼끼 #엄마표영어 #영어유행어 #스키비디 #유아영어",
+   "channel": "북끼끼",
+   "published": "2026-11-20",
+   "views": 7,
+   "seconds": 265,
+   "short": false
+  },
+  {
+   "video_id": "7BvRn4VzRrg",
+   "url": "https://www.youtube.com/watch?v=7BvRn4VzRrg",
+   "title": "손주 카톡 \"오운완·점메추·알잘딱깔센\" 무슨 뜻? 신조어 50개 한 번에 정리 | 손주 말 사전 특집",
+   "description": "손주가 단톡방에서 쓰는 말, 이제 바로 알아들으세요. 국립국어원 우리말샘 뜻풀이로 신조어 50개를 다섯 교시로 정리했습니다.\n\n0:00 오프닝: 손주가 보낸 이 카톡, 무슨 뜻?\n0:40 1교시 들으면 기분 좋은 칭찬 말 (영크크·갓생·알잘딱깔센·인싸)\n2:25 2교시 단톡방 하루 생활 말 (오운완·점메추·얼죽아·국룰·별다줄)\n3:41 3교시 기분을 나타내는 말 (꿀잼·웃프다·갑분싸·킹받다·스불재)\n4:55 4교시 돈 쓰는 말 (가성비·가심비·내돈내산·소확행·텅장·플렉스)\n5:58 5교시 카톡·인터넷에서 쓰는 말 (프사·상메·읽씹·생선·레알)\n7:44 손주 말 퀴즈\n8:43 오늘의 한마디\n\n모르는 말이 나오면 \"그게 무슨 뜻이니?\" 하고 물어봐 주세요. 그게 대화의 시작입니다.\n들어 본 말 중에 제일 알쏭달쏭했던 말, 댓글로 남겨 주세요. 다음 손주 말 사전에서 풀어 드릴게요.\n\n※ 뜻은 2026년 11월 2일 국립국어원 우리말샘 검색 기준입니다. 영크크·늙크크·올크크는 아직 사전에 없어 언론 보도(경향신문 2026.6.4, 조선일보 2026.6.5)를 따랐습니다.\n※ 단톡방 화면과 대화는 이해를 돕기 위한 예시이고, 사진은 이미지 사진입니다. 진행 목소리는 AI 음성입니다.\n\n자료\n국립국어원 우리말샘 https://opendict.korean.go.kr\n경향신문 (2026.6.4) https://www.khan.co.kr/article/202606042021005\n조선일보 (2026.6.5) https://v.daum.net/v/XD5dikOcGZ\n\n#신조어 #손주말사전 #디지털교양라디오",
+   "channel": "디지털 교양 라디오",
+   "published": "2026-11-18",
+   "views": 5,
+   "seconds": 570,
+   "short": false
+  },
+  {
+   "video_id": "9weINwMFQMU",
+   "url": "https://www.youtube.com/watch?v=9weINwMFQMU",
+   "title": "미쳤다 대신 폭룡적이다? 폭룡적이다 뜻과 유래 #Shorts",
+   "description": "미쳤다 대신 폭룡적이다? 2023년 7월 트렌드어워드가 소개하며 알려진 신조어 '폭룡적이다'의 뜻과 유래를 정리했습니다. 김성모 작가의 만화 마계대전에서 왔다는 설, 더쿠·에브리타임 확산, 쾌룡적·암룡적 파생어, 뭉쳐야 찬다2 클립 제목 사용까지 다룹니다. 출처: 트렌드어워드, 고구마팜, 오픈애즈, 나무위키.\n\n\n📚 출처\n- 트렌드어워드 #231 폭룡적이다 (2023.07.18): https://maily.so/trendaword/posts/5xrxel2yo2v\n- 고구마팜 9,10월 최신 밈 모음집 (2023.10.18): https://gogumafarm.kr/%EC%9A%94%EC%A6%98%EC%9D%80-%EB%AF%B8%EC%B3%A4%EB%8B%A4-%EB%8C%80%EC%8B%A0-%ED%8F%AD%EB%A3%A1%EC%A0%81%EC%9D%B4%EB%8B%A4-%EA%B0%80%EC%9D%84%EB%A7%9E%EC%9D%B4-%EC%B5%9C%EC%8B%A0-%EB%B0%88-%EC%97%85/\n- 오픈애즈 재게시 (2023.10.26): https://www.openads.co.kr/content/contentDetail?contsId=11882\n- 나무위키 폭룡적이다: https://namu.wiki/w/%ED%8F%AD%EB%A3%A1%EC%A0%81%EC%9D%B4%EB%8B%A4\n\n이 영상은 인터넷 밈의 유래와 쓰임을 해설하는 교육·비평 목적의 콘텐츠입니다. 출처 표기된 짤·클립의 저작권은 각 창작자에게 있으며, 인용 범위 안에서 사용했습니다. 잘못된 내용은 댓글로 알려주세요.\n나레이션은 제작자 본인의 목소리를 AI 로 복제해 만들었습니다.\n인용한 짤·클립 (저작권은 각 창작자에게 있습니다):\n- @듀아나 (youtube): https://www.youtube.com/shorts/KCB0-JfGXPo\n- 트렌드어워드 (maily.so): https://cdn.maily.so/202307/trendaword/1689577824392967.jpeg\n- @알파카 (youtube): https://www.youtube.com/shorts/YV0hlLpmGgw\n- Anna  Chip / Pexels: https://www.pexels.com/video/energetic-crowd-celebrating-at-soccer-stadium-35117249/\n- 나무위키 '폭룡의 시' 캡처 (트렌드어워드): https://cdn.maily.so/202307/trendaword/1689580285485981.png\n- Artem Podrez / Pexels: https://www.pexels.com/video/woman-playing-jenga-7505943/\n- 더쿠 캡처 (트렌드어워드): https://cdn.maily.so/202307/trendaword/1689579816183415.png\n- Pavel Danilyuk / Pexels: https://www.pexels.com/video/coffee-smartphone-laptop-lunch-4318554/\n- Charlotte May / Pexels: https://www.pexels.com/video/two-young-people-wearing-face-masks-and-walking-5965067/\n- 고구마팜 (에브리타임 캡처): https://gogumafarm.kr/wp-content/uploads/2023/10/%EC%97%90%EB%B8%8C%EB%A6%AC%ED%83%80%EC%9E%84-%ED%8F%AD%EB%A3%A1%EC%A0%81-%ED%99%9C%EC%9A%A9-700x170.jpeg\n- setengah lima sore / Pexels: https://www.pexels.com/video/vibrant-nighttime-cultural-music-event-35323943/\n- @Muuki (youtube): https://www.youtube.com/shorts/RCPWcXoyyNw\n- JTBC Entertainment (youtube): https://i.ytimg.com/vi/ZM_bU3BkpN4/hqdefault.jpg\n- 고구마팜 (유튜브 검색 캡처): https://gogumafarm.kr/wp-content/uploads/2023/10/%EC%9C%A0%ED%8A%9C%EB%B8%8C-%ED%8F%AD%EB%A3%A1%EC%A0%81-%EA%B2%80%EC%83%89-%EA%B2%B0%EA%B3%BC-700x348.png\n- ready made / Pexels: https://www.pexels.com/photo/crop-unrecognizable-person-with-smartphone-using-social-media-application-3850266/\n- @오대리의 비범한 일상 (youtube): https://www.youtube.com/shorts/jyWeGy-6rDs\n\n#밈 #폭룡적이다 #폭룡적 #신조어 #쾌룡적 #암룡적 #마계대전 #김성모 #트위터 #더쿠 #에브리타임 #유행어",
+   "channel": "밈잘알",
+   "published": "2026-11-15",
+   "views": 1012,
+   "seconds": 51,
+   "short": true
+  },
+  {
+   "video_id": "DbZ1k0HB5AU",
+   "url": "https://www.youtube.com/watch?v=DbZ1k0HB5AU",
+   "title": "세무냥이? 리트냥이? ㅇㅇ냥이 뭘까?",
+   "description": "AI 부정행위 논란 속 탄생한 신조어 'ㅇㅇ냥이'. 그 어원을 살펴봤습니다.",
+   "channel": "경남신문",
+   "published": "2026-11-17",
+   "views": 137183,
+   "seconds": 36,
+   "short": true
+  },
+  {
+   "video_id": "0w4yUc3q0M0",
+   "url": "https://www.youtube.com/watch?v=0w4yUc3q0M0",
+   "title": "32살에 남친한테 차인 이유 ㅋㅋ '줴줴이야' 남발 #shorts #줴줴이야 #더쿠 #연애 #밈",
+   "description": "만난 지 일주일도 안 돼서 차였다는 32살… 이유는 '줴줴이야' 밈 남발 ㅋㅋㅋ\n남친 왈 \"엘리트인 줄 알았는데 충격\" → 본인 \"스카이 전문직이라 기대가 컸나 봐\" → 'ㅈ' 없는 \"멋있다\"까지 \"멋재이야\"로 뇌절 → 댓글 \"연애 줴줴이야\" → 본인 결론 \"남자들 줴줴이야\" ㅋㅋ\n※ 줴줴이야 = 게임 끝 인사 GG를 찰지게 늘여 외친 말 ('망했다'는 뜻으로 쓰는 요즘 유행어)\n\n📌 출처\n- 더쿠 HOT 「나이32에 남친한테 줴줴이야 이런 밈 남발한다고 차임」 (2026.11.29 23:32 게시) https://theqoo.net/hot/4421735677\n- 게시물 속 캡처 원출처: 여성시대 게시글·댓글 (워터마크 @nowyeosi, 작성자·댓글 닉네임은 원본에서 익명 '여시'로 표기)\n\n📝 캡처 사용 안내\n게시물 캡처 일부를 짧게 인용하고, 내용은 짤방공방 자체 자막으로 다시 정리했습니다. 원문 전체를 옮기지 않았으며 작성자를 알아볼 수 있는 정보는 포함하지 않았습니다. 문제가 되는 경우 댓글로 알려 주시면 바로 조치하겠습니다.\n\n🎵 BGM: B THE HOOD (비더후드) - CHOP!\n\n#shorts #줴줴이야 #더쿠 #연애 #밈 #짤방공방",
+   "channel": "짤방공방",
+   "published": "2026-11-30",
+   "views": 1044,
+   "seconds": 22,
+   "short": true
+  },
+  {
+   "video_id": "rmu4ErXVRro",
+   "url": "https://www.youtube.com/watch?v=rmu4ErXVRro",
+   "title": "채재희야!! 대체 채재희가 누구길래? | 출처가 머냥?",
+   "description": "요즘 방송 채팅창마다 쏟아지는 \"채재희야!!\". 대체 채재희가 누구길래 다들 이렇게 부를까요?\n머냥 탐정이 단서를 하나씩 따라가 보니, 끝에는 아주 익숙한 인사 한마디가 있었습니다.\n「출처가 머냥?」 사건 파일 1호.\n\n단서 1. 스트리머 채현찌가 GTA 역할극 서버 '봉누도 2'에서 맡은 택시 기사, 채재희\n단서 2. 스트리머 저라뎃이 외쳐 퍼진 유행어 '줴줴이야'\n단서 3. 그리고 그 말의 뿌리\n\n※ 유래는 방송 커뮤니티 문서와 기사에 정리된 내용을 따랐고, 원본 방송 장면은 직접 확인하지 못했습니다. 다른 기록을 알고 계시면 댓글로 알려 주세요.\n\n출처가 궁금한 밈이 있다면 댓글로 제보해 주세요. 다음 사건 파일로 수사해 볼게요.\n\n참고 자료\n- 나무위키 — 채현찌: https://namu.wiki/w/채현찌\n- 나무위키 — 봉누도 2/집단 및 세력/교통정비공사: https://namu.wiki/w/봉누도%202/집단%20및%20세력/교통정비공사\n- 트립소다 — 줴줴이야 뜻과 유래: GG가 밈이 되기까지 (2026-09-30): https://tripsoda.com/article/5150\n\n제작\n- 나레이션: Google Gemini TTS (AI 음성)\n- 수사 보드 배경·썸네일 그림: Google Flow로 생성한 AI 삽화\n- 영상·고양이·새 캐릭터: 직접 제작 (코드로 만든 키네틱 타이포그래피)\n\n#출처가머냥 #채재희야 #shorts #밈 #의미가머냥",
+   "channel": "의미가 머냥?",
+   "published": "2026-11-24",
+   "views": 157,
+   "seconds": 75,
+   "short": true
+  },
+  {
+   "video_id": "MGDIdN4G5yQ",
+   "url": "https://www.youtube.com/watch?v=MGDIdN4G5yQ",
+   "title": "내 애를 가져가라고?! M친 요즘 유행어 수준 | 우리끼리 EP.26",
+   "description": "이걸 모른다고? 진짜로?! 🤯\n\n유행어 앞에서 무너진 자신감!\n아는 사람만 웃는 대환장 유행어 퀴즈 😂\n\n#우리끼리 #유행어 #신조어 #웹예능 #토크예능\n\n===================================\n\n📢 오늘도 우리끼리 😆\n\n✔️ 요즘 유행어, 얼마나 알고 있을까?\n✔️ 들어는 봤는데 뜻은 모르겠다고?!\n✔️ 자신만만한 대답! 과연 정답일까?\n✔️ 유행어 하나로 드러나는 세대 차이!\n✔️ 알쏭달쏭한 신조어에 멘붕 온 멤버들 😂\n\n여러분은 요즘 유행어를 얼마나 알고 계신가요?\n내가 아는 유행어와 처음 들어본 유행어를 댓글로 남겨주세요! 👀\n\n===================================\n💌 썰 모집 중 📮\n\n연애, 친구, 직장, 학교, 흑역사, 인간관계까지!\n우리끼리 같이 떠들고 싶은 이야기를 보내주세요🙂\n\n► https://forms.gle/k8uxrcnQEz6SgvF36\n\n📸 우리끼리 공식 인스타그램\n► https://www.instagram.com/woorikkiri.zip/\n\n💛 출연진 인스타그램\n► 가온 : https://www.instagram.com/director_gaon/\n► 소이 : https://www.instagram.com/soy._.beauty/\n► 용현 : https://www.instagram.com/aac_yong/\n► 서진 : https://www.instagram.com/real.f2_/",
+   "channel": "우리끼리",
+   "published": "2026-11-20",
+   "views": 1554,
+   "seconds": 820,
+   "short": false
+  }
+ ]
+}
