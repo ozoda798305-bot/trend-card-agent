@@ -1,131 +1,73 @@
-"""카드 문구(04_카드문구.json)로 카드 PNG 7장을 만든다. 디자인은 매번 AI가 새로 짜고, 선생님 시그니처는 코드가 고정으로 넣는다.
+"""카드 문구(04_카드문구.json)와 사진으로 포스터 PNG 7장을 만든다.
 
 사용법
-  python3 render_cards.py 04_자료/run_<시각>            # 04_카드문구.json → cards/card-1~7.png
-  python3 render_cards.py 04_자료/run_<시각> --default  # AI 디자인 없이 기본 디자인으로
+  python3 render_cards.py 04_자료/run_<시각>              # 사진 후보 1번으로
+  python3 render_cards.py 04_자료/run_<시각> --photo 2    # 사진 후보 2번으로(0 이면 사진 없이)
+  python3 render_cards.py 04_자료/run_<시각> --file 내사진.jpg
 
-시그니처(코드가 고정, AI가 바꾸지 못함)
-  ② 위쪽 왼쪽 계정 배지 @ozoda_korean   ③ 위쪽 오른쪽 「Today's Korean #번호」
-  ④ 한글 표현은 굵은 Pretendard 로 크게, 로마자는 둥근 알약   ⑤ 시그니처 노란색(#FFD43B) 밑줄
-  ⑥ 마지막 장(7장)은 항상 같은 「Save & Follow」 디자인
-AI가 바꾸는 것: 1~6장의 배치·배경·색·장식(SVG·도형·이모지). 글자는 AI가 쓰지 않고 자리표시({{TEXT}} 등)만 두며,
-실제 문구는 코드가 넣는다(카드 문구가 확정본과 한 글자도 다르지 않게).
+디자인 방향(2026-12, 교수님 피드백): 귀여운 파스텔이 아니라 20~30대가 멈춰 보는 직설적인 포스터.
+  1 밈 문구 + 실제 사진 + 아주 큰 표현  2 뜻  3 채팅  4 느낌  5 예문  6 한마디 경고·팁  7 태그·저장 권유
+틀은 코드가 고정하고(품질이 매번 같게), 강조색은 번호마다 돌아가며 바뀐다. AI 는 문구와 사진 후보만 맡는다.
+고정 표시: 계정 배지, 「Today's Korean #번호」, 노란색(#FFD43B).
 
-검사(코드): 7장인지, 바탕이 통째로 검은색 계열인지(어두운 픽셀이 면적 50% 초과면 실패, 일부·흐린 어두움은 허용), 글자가 칸이나 카드 밖으로 넘치는지, 글자·배경 대비(4.5:1, 단색 배경일 때),
-시그니처가 보이고 가려지지 않았는지, 한글 폰트가 로드됐는지. 걸리면 AI에게 다시 디자인하게 하고(최대 2번),
-그래도 안 되면 기본 디자인으로 만든다.
+검사(코드): 7장인지, 글자가 칸·카드 밖으로 넘치는지, 너무 작아졌는지(34px 미만), 배지가 가려졌는지, 한글 폰트가 로드됐는지, 사진이 너무 어두운지.
 """
 from __future__ import annotations
-import argparse, html, json, re, sys
+import argparse, html, json, sys
 from pathlib import Path
 
 ACCOUNT = "@ozoda_korean"
-SERIES = "Today's Korean"
+SERIES = "Today’s Korean"
 YELLOW = "#FFD43B"
 W, H = 1080, 1350
 BASE = Path(__file__).parent
-COUNTER = BASE / "04_자료" / "series_counter.json"
-FONT_CSS = "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+FONTS = ("https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Archivo:wdth,wght@75..100,600..900&display=block",
+         "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css")
+# (이름, 2장 바탕, 채팅 바탕). 노란색과 확실히 다르고 검은 글자·흰 글자가 모두 읽히는 선명한 색
+PALETTES = [("빨강", "#FF3D1F", "#B9CBD6"), ("파랑", "#3D7BFF", "#CFE0C8"), ("초록", "#12A150", "#E3CFDC"), ("분홍", "#FF4F93", "#C9D3E8")]
 
-SIGNATURE_CSS = f"""
-* {{ box-sizing: border-box; }}
-body {{ margin: 0; background: #222; font-family: Pretendard, 'Apple SD Gothic Neo', sans-serif; }}
-.card {{ position: relative; width: {W}px; height: {H}px; overflow: hidden; margin: 0 0 20px 0; }}
-.design {{ position: absolute; inset: 0; }}
-.sig-badge {{ position: absolute !important; top: 44px !important; left: 48px !important; z-index: 50 !important;
-  font: 700 30px/1 Pretendard, sans-serif !important; color: #111 !important; background: #fff !important;
-  padding: 14px 24px !important; border-radius: 999px !important; border: 4px solid {YELLOW} !important; }}
-.sig-series {{ position: absolute !important; top: 44px !important; right: 48px !important; z-index: 50 !important;
-  font: 800 30px/1 Pretendard, sans-serif !important; color: #111 !important; background: {YELLOW} !important;
-  padding: 14px 24px !important; border-radius: 12px !important; }}
-.sig-expr {{ font-family: Pretendard, sans-serif !important; font-weight: 900 !important; display: inline-block;
-  text-decoration: underline !important; text-decoration-color: {YELLOW} !important; text-decoration-thickness: 14px !important;
-  text-underline-offset: 10px !important; }}
-.sig-roman {{ display: inline-block !important; font: 700 34px/1 Pretendard, sans-serif !important; color: #111 !important;
-  background: {YELLOW} !important; padding: 12px 28px !important; border-radius: 999px !important; margin-top: 20px !important; }}
-.last {{ background: #FFFDF5; color: #111; display: flex; flex-direction: column; justify-content: center; align-items: center;
-  text-align: center; padding: 160px 100px; gap: 44px; }}
-.last .cta {{ font: 900 96px/1.1 Pretendard, sans-serif; color: #111; background: linear-gradient(transparent 62%, {YELLOW} 62%); padding: 0 12px; }}
-.last .txt {{ font: 600 44px/1.45 Pretendard, sans-serif; color: #222; }}
-.last .acc {{ font: 800 52px/1 Pretendard, sans-serif; color: #111; background: {YELLOW}; padding: 22px 44px; border-radius: 999px; }}
+CSS = f"""
+*{{box-sizing:border-box;margin:0}}
+body{{background:#777;--y:{YELLOW};--k:#111}}
+.card{{position:relative;width:{W}px;height:{H}px;overflow:hidden;margin-bottom:20px;background:#fff;color:var(--k);font-family:Archivo,Pretendard,'Noto Sans CJK KR',sans-serif}}
+.ko{{font-family:'Black Han Sans',Pretendard,'Noto Sans CJK KR',sans-serif;font-weight:400;letter-spacing:-.02em;word-break:keep-all}}
+.en{{font-family:Archivo,'Black Han Sans',Pretendard,sans-serif;font-stretch:80%;font-weight:900;letter-spacing:-.015em;word-spacing:.1em;line-height:1.04;word-break:keep-all}}
+.p{{font:700 50px/1.32 Archivo,Pretendard,sans-serif}}
+.sig{{position:absolute;top:48px;left:56px;right:56px;display:flex;justify-content:space-between;z-index:9;font:800 30px/1 Archivo,Pretendard,sans-serif}}
+.sig span{{background:#111;color:#fff;padding:13px 18px}} .sig span+span{{background:var(--y);color:#111}} .ony .sig span+span{{background:#fff}}
+.abs{{position:absolute;left:56px;right:56px}}
+.hl{{background:var(--y);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:.02em .16em}}
+.shade{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 34%,rgba(0,0,0,0) 68%,rgba(0,0,0,.45) 100%)}}
+.expr{{text-align:center;color:var(--y);-webkit-text-stroke:.066em #111;paint-order:stroke fill;line-height:.94}}
+.msg{{display:flex;gap:20px;align-items:flex-end;margin-bottom:36px}} .msg.me{{justify-content:flex-end}}
+.bub{{background:#fff;padding:26px 34px;border-radius:8px 30px 30px 30px;max-width:800px;font:700 56px/1.3 Pretendard,sans-serif;word-break:keep-all}}
+.bub small{{display:block;font:600 40px/1.3 Archivo,sans-serif;letter-spacing:0;color:#333;margin-top:6px}}
+.me .bub{{background:var(--y);border-radius:30px 8px 30px 30px}}
 """
 
-DEFAULT_DESIGN = {
-    "theme": "기본",
-    "css": """.d { position:absolute; inset:0; padding:180px 96px 120px; display:flex; flex-direction:column; justify-content:center; gap:40px; }
-.d1 { background: linear-gradient(160deg,#1d2b64,#3a4fa0); color:#fff; }
-.d2 { background:#f5f3ee; color:#111; }
-.d .big { font-size:110px; line-height:1.15; }
-.d .t { font: 800 70px/1.25 Pretendard, sans-serif; }
-.d .b { font: 600 52px/1.45 Pretendard, sans-serif; }
-.d .no { font: 900 140px/1 Pretendard, sans-serif; color:#FFD43B; }""",
-    "cards": [
-        '<div class="d d1"><div class="big">{{EXPR}}</div><div>{{ROMAN}}</div><div class="t">{{TEXT}}</div></div>',
-        '<div class="d d2"><div class="no">01</div><div class="b">{{TEXT}}</div></div>',
-        '<div class="d d2"><div class="no">02</div><div class="b">{{TEXT}}</div></div>',
-        '<div class="d d2"><div class="no">03</div><div class="b">{{TEXT}}</div></div>',
-        '<div class="d d2"><div class="no">04</div><div class="b">{{TEXT}}</div></div>',
-        '<div class="d d2"><div class="no">05</div><div class="b">{{TEXT}}</div></div>',
-    ],
-}
+# 글자를 칸에 맞춰 줄인다: data-fit="최대px", data-h="칸 높이px"
+FIT_JS = """() => document.querySelectorAll('[data-fit]').forEach(el => {
+  let s = +el.dataset.fit; const h = +(el.dataset.h || 1e6); el.style.fontSize = s + 'px';
+  while (s > 30 && (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > h)) { s -= 2; el.style.fontSize = s + 'px'; } })"""
 
-DESIGN_PROMPT = """역할: 당신은 인스타그램 카드뉴스 디자이너입니다. 외국인에게 한국어 유행 표현을 가르치는 계정의 카드 6장을 디자인합니다.
-
-들어오는 것 1(표현과 뜻): {expr} ({roman}) – {meaning}
-들어오는 것 2(장별 글의 길이): {lengths}
-들어오는 것 3(지난번 테마, 겹치지 않게): {last_theme}
-
-하는 일: 이 표현의 분위기에 맞는 새 디자인(HTML 조각 6개 + CSS)을 만들어 주세요. 매번 다른 배치·배경·색·장식을 씁니다.
-
-지킬 규칙:
-- 각 카드는 1080×1350 px 상자(class="design") 안에 들어간다. 조각의 맨 바깥 요소는 position:absolute; inset:0 으로 상자를 채운다.
-- 글자는 직접 쓰지 않는다. 자리표시만 둔다: 1장은 {{{{EXPR}}}}, {{{{ROMAN}}}}, {{{{TEXT}}}}를 모두 넣고, 2~6장은 {{{{TEXT}}}}만 한 번 넣는다. 장식용 글자·숫자·영어 단어도 쓰지 않는다(이모지는 장식으로 1~3개 가능).
-- 자리표시는 각각 다른 블록 요소(div) 안에 단독으로 넣는다. 그 div 에 글자 크기를 준다: 1장 {{{{EXPR}}}} 120~160px, {{{{TEXT}}}} 60~72px / 2~6장 {{{{TEXT}}}} 48~60px. 글자색과 바로 뒤 배경색은 대비가 충분해야 한다(어두운 배경엔 밝은 글자). 글자를 담은 div 에는 단색 배경색(background-color)을 직접 주거나, 카드 바탕을 단색으로 둔다.
-- 위쪽 170px 와 아래쪽 90px 는 비운다(시그니처 배지 자리). 좌우 여백은 80px 이상.
-- 노란색(#FFD43B)과 비슷한 노랑은 쓰지 않는다(계정 시그니처 색).
-- 카드 바탕 전체를 검은색·짙은 남색·짙은 보라처럼 어두운 색으로 채우지 않는다. 바탕은 밝거나 선명한 색으로 하고, 어두운 색은 일부 도형·띠·흐린 그림자·반투명 겹침으로만 쓴다(코드가 카드 면적의 절반 이상이 어두우면 실패로 본다).
-- 외부 이미지·폰트·스크립트는 쓰지 않는다. CSS 그라디언트, 도형, 인라인 SVG, 이모지만 쓴다. font-family 는 지정하지 않는다.
-- CSS 클래스 이름은 모두 "x-" 로 시작한다. position:fixed, transform 으로 상자 밖에 놓기, overflow 숨기기 꼼수는 쓰지 않는다.
-- 6장은 하나의 세트로 어울리되 장마다 배치를 조금씩 바꾼다.
-
-나가는 것의 형식: JSON 객체 {{"theme": "테마 이름 한 줄", "css": "CSS 문자열", "cards": ["1장 HTML", "2장 HTML", "3장 HTML", "4장 HTML", "5장 HTML", "6장 HTML"]}}"""
-
-CHECK_JS = r"""
-() => {
-  const out = [];
-  const lum = c => { const m = c.match(/\d+(\.\d+)?/g); if (!m) return null; const [r,g,b,a] = m.map(Number);
-    if (a !== undefined && a < 0.95) return null;
-    const f = v => { v/=255; return v<=0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); };
-    return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b); };
-  const bgOf = el => { for (let e = el; e; e = e.parentElement) { const s = getComputedStyle(e);
-      if (s.backgroundImage && s.backgroundImage !== 'none') return null;
-      const L = lum(s.backgroundColor); if (L !== null) return L; } return null; };
-  document.querySelectorAll('.card').forEach((card, i) => {
-    card.scrollIntoView({block: 'start'});  // 화면 안에 있어야 elementFromPoint 로 가려짐을 볼 수 있다
-    const n = i + 1, cr = card.getBoundingClientRect();
-    card.querySelectorAll('[data-slot]').forEach(el => {
-      const r = el.getBoundingClientRect();
-      if (r.width < 5 || r.height < 5) out.push(`${n}장 ${el.dataset.slot} 글자가 보이지 않음`);
-      if (r.left < cr.left-1 || r.right > cr.right+1 || r.top < cr.top-1 || r.bottom > cr.bottom+1) out.push(`${n}장 ${el.dataset.slot} 글자가 카드 밖으로 넘침`);
-      if (el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2) out.push(`${n}장 ${el.dataset.slot} 글자가 칸에서 잘림`);
-      const fs = parseFloat(getComputedStyle(el).fontSize); if (fs < 40) out.push(`${n}장 ${el.dataset.slot} 글자 ${fs}px(40px 미만)`);
-      const fg = lum(getComputedStyle(el).color), bg = bgOf(el);
-      if (fg !== null && bg !== null) { const c = (Math.max(fg,bg)+0.05)/(Math.min(fg,bg)+0.05);
-        if (c < 4.5) out.push(`${n}장 ${el.dataset.slot} 대비 ${c.toFixed(1)}:1(4.5 미만)`); }
-    });
-    ['.sig-badge','.sig-series'].forEach(sel => { const s = card.querySelector(sel); if (!s) { out.push(`${n}장 시그니처 ${sel} 없음`); return; }
-      const r = s.getBoundingClientRect(); const top = document.elementFromPoint(r.left + r.width/2, r.top + r.height/2);
-      if (!s.contains(top)) out.push(`${n}장 시그니처 ${sel} 가려짐`); });
-  });
-  if (document.querySelectorAll('.card').length !== 7) out.push(`카드 ${document.querySelectorAll('.card').length}장(7장 아님)`);
-  if (![...document.fonts].some(f => f.family.replace(/["']/g,'') === 'Pretendard' && f.status === 'loaded')) out.push('한글 폰트(Pretendard) 로드 실패');
-  return out;
-}
-"""
+CHECK_JS = r"""() => {
+  const out = [], cards = document.querySelectorAll('.card');
+  if (cards.length !== 7) out.push(`카드 ${cards.length}장(7장 아님)`);
+  cards.forEach((c, i) => { const n = i + 1; c.scrollIntoView({block: 'start'}); const cr = c.getBoundingClientRect();
+    c.querySelectorAll('[data-slot]').forEach(el => { const r = el.getBoundingClientRect(), k = el.dataset.slot, fs = parseFloat(getComputedStyle(el).fontSize);
+      if (r.width < 5 || r.height < 5) out.push(`${n}장 ${k} 글자가 보이지 않음`);
+      if (r.left < cr.left - 1 || r.right > cr.right + 1 || r.top < cr.top - 1 || r.bottom > cr.bottom + 1 || el.scrollWidth > el.clientWidth + 2) out.push(`${n}장 ${k} 글자가 밖으로 넘침`);
+      if (el.dataset.h && el.scrollHeight > +el.dataset.h + 2) out.push(`${n}장 ${k} 글자가 칸보다 김`);
+      if (fs < 34) out.push(`${n}장 ${k} 글자 ${fs}px(34px 미만)`); });
+    const flow = c.querySelector('[data-flow]'); if (flow && flow.getBoundingClientRect().bottom > cr.bottom - 40) out.push(`${n}장 내용이 아래로 넘침`);
+    c.querySelectorAll('.sig span').forEach(s => { const r = s.getBoundingClientRect(), t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); if (!s.contains(t)) out.push(`${n}장 배지 가려짐`); }); });
+  const ok = f => [...document.fonts].some(x => x.family.replace(/["']/g, '') === f && x.status === 'loaded');
+  if (!ok('Black Han Sans')) out.push('한글 제목 폰트 로드 실패'); if (!ok('Archivo')) out.push('영어 폰트 로드 실패');
+  return out; }"""
 
 
-def esc(s: str) -> str:
-    return html.escape(s or "")
+def esc(s) -> str:
+    return html.escape(str(s or ""))
 
 
 def next_series_no(uid: str = "owner") -> int:
@@ -134,30 +76,94 @@ def next_series_no(uid: str = "owner") -> int:
     return used_store.next_series_no(uid)
 
 
-def build_html(card: dict, expr: str, design: dict, no: int, account: str = ACCOUNT) -> str:
-    roman = card.get("romanization", "")
-    texts = [card.get("title", "")] + card.get("quotes", [])[:6]
-    slots = {"EXPR": f'<span class="sig-expr">{esc(expr)}</span>', "ROMAN": f'<span class="sig-roman">{esc(roman)}</span>'}
-    pages = []
-    for i in range(6):
-        frag = design["cards"][i]
-        frag = frag.replace("{{EXPR}}", f'<span data-slot="표현">{slots["EXPR"]}</span>')
-        frag = frag.replace("{{ROMAN}}", slots["ROMAN"])
-        frag = frag.replace("{{TEXT}}", f'<span data-slot="본문" style="display:block">{esc(texts[i])}</span>')
-        pages.append(frag)
-    sig = f'<div class="sig-badge">{esc(account)}</div><div class="sig-series">{esc(SERIES)} #{no}</div>'
-    body = "".join(f'<section class="card"><div class="design">{p}</div>{sig}</section>' for p in pages)
-    body += (f'<section class="card"><div class="design last"><div class="cta">Save &amp; Follow</div>'
-             f'<div class="txt" data-slot="본문">{esc(texts[6] if len(texts) > 6 else "")}</div>'
-             f'<div class="acc">{esc(account)}</div></div>{sig}</section>')
-    return (f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="{FONT_CSS}">'
-            f'<style>{design["css"]}\n{SIGNATURE_CSS}</style></head><body>{body}</body></html>')
+def photo_tag(src: Path, focus, bw: int, bh: int, at_y: float, zoom: float = 1.0) -> str:
+    """얼굴(focus)이 칸의 가운데, 높이 at_y 자리에 오도록 사진을 놓는다. 사진 밖 빈 곳이 보이지 않게 끝에서 멈춘다."""
+    from PIL import Image
+    iw, ih = Image.open(src).size
+    s = max(bw / iw, bh / ih) * zoom
+    w, h = iw * s, ih * s
+    left = min(0, max(bw - w, bw * 0.5 - focus[0] * w)); top = min(0, max(bh - h, bh * at_y - focus[1] * h))
+    return (f'<div style="position:absolute;left:0;top:0;width:{bw}px;height:{bh}px;overflow:hidden"><img src="{src.resolve().as_uri()}" '
+            f'style="position:absolute;left:{left:.0f}px;top:{top:.0f}px;width:{w:.0f}px;height:{h:.0f}px;filter:contrast(1.06) saturate(1.12)"></div>')
+
+
+def build_html(card: dict, expr: str, no: int, account: str, pal: tuple, p1: tuple | None, p2: tuple | None) -> str:
+    """p1(첫 장·마지막 장), p2(4장): (사진 경로, focus). 없으면 색 바탕으로 만든다."""
+    P = card["poster"]; _, main, chat_bg = pal; roman = esc(card.get("romanization"))
+    def t(text, cls, size, h, slot, style=""):
+        return f'<div class="{cls}" data-slot="{slot}" data-fit="{size}" data-h="{h}" style="{style}">{text}</div>'
+    br = "<br>".join
+    out = []
+    # 1 밈 문구 + 사진 + 표현
+    bg = photo_tag(*p1, W, H, 0.45, 1.06) + '<div class="shade"></div>' if p1 else ""
+    out.append(("", "#111" if p1 else main, bg
+        + '<div class="abs" style="top:142px">' + t(br(map(esc, P["hook"])), "en", 100, 224, "밈 문구", "color:#fff") + "</div>"
+        + f'<div class="abs" style="left:40px;right:40px;bottom:{104 if p1 else 300}px">' + t(esc(expr), "ko expr", 330, 400 if p1 else 640, "표현") + "</div>"
+        + f'<div class="abs" style="bottom:42px;text-align:center;color:#fff;font:800 44px/1 Archivo,sans-serif" data-slot="로마자">{roman}</div>'))
+    # 2 뜻
+    parts = [x for x in P["meaning"].get("parts", []) if x][:2]
+    top = (t(esc(parts[0]), "ko", 330, 340, "말뜻 1", "color:#fff;line-height:1") + t(f'<span class="en" style="font-size:.6em;vertical-align:.08em;margin-right:.14em">+</span>{esc(parts[1])}', "ko", 270, 300, "말뜻 2", "line-height:1.1;white-space:nowrap")
+           if len(parts) == 2 else t(esc(expr), "ko", 360, 520, "표현", "color:#fff;line-height:1.02"))
+    out.append(("", main, f'<div class="abs" data-flow style="top:168px">{top}<div style="height:12px;background:#111;margin:36px 0 42px"></div>'
+        + t(f'{esc(P["meaning"]["line"][0])}<br><span style="color:#fff">{esc(P["meaning"]["line"][1])}</span>', "en", 112, 250, "뜻") + "</div>"
+        + '<div class="abs" style="bottom:60px">' + t(esc(P["meaning"]["note"]), "p", 42, 170, "뜻 설명") + "</div>"))
+    # 3 채팅
+    msgs = ""
+    for i, m in enumerate(P["chat"]):
+        me = i == len(P["chat"]) - 1
+        msgs += (f'<div class="msg me"><div class="bub ko" data-slot="채팅" data-fit="140" data-h="330" style="font-family:\'Black Han Sans\',Pretendard,sans-serif;font-weight:400;line-height:1.08;max-width:900px">{esc(m["ko"])}'
+                 f'<small>{esc(m["en"])}</small></div></div>' if me else
+                 f'<div class="msg"><div class="bub" data-slot="채팅">{esc(m["ko"])}<small>{esc(m["en"])}</small></div></div>')
+    out.append(("", chat_bg, '<div class="abs" style="top:170px">' + t("When do<br>Koreans say it?", "en", 112, 250, "제목") + f'</div><div class="abs" data-flow style="top:456px">{msgs}</div>'))
+    # 4 느낌(사진 2)
+    v = P["vibe"]
+    out.append(("", "#111" if p2 else chat_bg, (photo_tag(*p2, W, H, 0.42) if p2 else f'<div class="ko abs" style="top:330px;font-size:380px;line-height:1;color:#fff;text-align:center" aria-hidden="true">ㅋㅋㅋ</div>')
+        + '<div class="abs" style="bottom:70px">' + t(f'<span class="hl">{esc(v[0])}</span><br><span class="hl" style="background:#fff">{esc(v[1])}</span>', "en", 128, 300, "느낌", "line-height:1.12") + "</div>"))
+    # 5 예문
+    ex = "".join((f'<div style="height:8px;background:#111;margin:48px 0 44px"></div>' if i else "") + t(mark(e["ko"], expr), "ko", 148, 340, "예문", "line-height:1.14")
+                 + f'<div class="p" data-slot="예문 뜻" style="margin-top:22px">{esc(e["en"])}</div>' for i, e in enumerate(P["examples"]))
+    out.append(("", "#fff", f'<div class="abs" data-flow style="top:186px"><div class="en" style="font-size:72px;color:{main};margin-bottom:30px">Say it like this</div>{ex}</div>'))
+    # 6 한마디
+    out.append(("ony", YELLOW, '<div class="abs" style="top:150px;left:44px;right:44px">' + t(esc(P["tip"]["big"]), "en", 540, 560, "한마디", "font-stretch:100%;letter-spacing:-.07em;line-height:.95;white-space:nowrap") + "</div>"
+        + '<div class="abs" style="bottom:68px">' + t(esc(P["tip"]["line"]), "en", 116, 370, "팁") + '<div style="height:30px"></div>' + t(esc(P["tip"]["sub"]), "p", 48, 200, "팁 설명") + "</div>"))
+    # 7 태그·저장
+    last = (photo_tag(*p1, W, 820, 0.5) if p1 else f'<div class="ko abs" style="top:190px">{t(esc(expr), "ko", 330, 560, "표현", "color:#fff;line-height:1")}</div>')
+    out.append(("", main, last + f'<div style="position:absolute;left:0;right:0;bottom:0;height:540px;background:{YELLOW};padding:54px 56px">'
+        + t(esc(P["cta"]), "en", 104, 225, "마무리") + '<div class="p" style="margin:22px 0 30px" data-slot="저장 권유">Tag them. Save this for later.</div>'
+        f'<span style="font:800 50px/1 Archivo,Pretendard,sans-serif;background:#111;color:#fff;display:inline-block;padding:18px 24px">{esc(account)}</span></div>'))
+    sig = f'<div class="sig"><span>{esc(account)}</span><span>{esc(SERIES)} #{no}</span></div>'
+    body = "".join(f'<section class="card {c}" style="background:{b}">{x}{sig}</section>' for c, b, x in out)
+    links = "".join(f'<link rel="stylesheet" href="{html.escape(f)}">' for f in FONTS)
+    return f'<!doctype html><html lang="ko"><head><meta charset="utf-8">{links}<style>{CSS}</style></head><body>{body}</body></html>'
+
+
+def mark(ko: str, expr: str) -> str:
+    """예문에서 표현(활용형이면 같은 앞부분)을 노란 칸으로 강조한다."""
+    i = ko.find(expr); n = len(expr)
+    while i < 0 and n > 2:
+        n -= 1; i = ko.find(expr[:n])
+    if i < 0:
+        return esc(ko)
+    j = i + n
+    while j < len(ko) and ("가" <= ko[j] <= "힣"):  # 활용 어미까지 같이 칠한다
+        j += 1
+    return f'{esc(ko[:i])}<span class="hl">{esc(ko[i:j])}</span>{esc(ko[j:])}'
+
+
+DARK_MAX = 0.62   # 사진 장에서 어두운 픽셀이 이 비율을 넘으면 눈에 잘 안 띄므로 다른 사진을 고르게 한다
+DARK_LEVEL = 60
+
+
+def dark_ratio(png: Path) -> float:
+    from PIL import Image
+    px = Image.open(png).convert("RGB").resize((108, 135)).tobytes()
+    return sum(1 for i in range(0, len(px), 3) if max(px[i:i + 3]) < DARK_LEVEL) / (len(px) // 3)
 
 
 def render(page_html: str, out_dir: Path) -> list[str]:
     from playwright.sync_api import sync_playwright
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "cards.html").write_text(page_html, encoding="utf-8")
+    page = out_dir / "cards.html"; page.write_text(page_html, encoding="utf-8")
     with sync_playwright() as p:
         try:
             b = p.chromium.launch(channel="chrome")  # 내 컴퓨터: 설치된 Chrome
@@ -166,95 +172,56 @@ def render(page_html: str, out_dir: Path) -> list[str]:
             # 배포 서버(Streamlit Cloud): packages.txt 로 설치한 시스템 Chromium, 없으면 playwright 기본 Chromium
             b = p.chromium.launch(executable_path=sys_chromium, args=["--no-sandbox"]) if sys_chromium else p.chromium.launch()
         pg = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
-        pg.set_content(page_html, wait_until="networkidle")
-        pg.evaluate("document.fonts.ready")
-        pg.wait_for_timeout(800)
+        pg.goto(page.resolve().as_uri(), wait_until="networkidle")
+        pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(800)
+        pg.evaluate(FIT_JS)
         problems = pg.evaluate(CHECK_JS)
         for i, el in enumerate(pg.query_selector_all(".card"), 1):
             el.screenshot(path=str(out_dir / f"card-{i}.png"))
         b.close()
-    for i in range(1, 8):  # 바탕이 통째로 검은색 계열인지(부분·흐린 어두움은 허용)
-        r = dark_ratio(out_dir / f"card-{i}.png")
-        if r > DARK_MAX:
-            problems.append(f"{i}장 배경이 통째로 어두움(어두운 면적 {r*100:.0f}%, 기준 {DARK_MAX*100:.0f}% 이하)")
     return problems
 
 
-DARK_MAX = 0.50   # 카드 면적에서 어두운 픽셀이 이 비율을 넘으면 「통째로 검은 배경」으로 본다
-DARK_LEVEL = 70   # RGB 중 가장 밝은 값이 이보다 작으면 어두운 픽셀(검정·짙은 남색·짙은 보라)
-
-
-def dark_ratio(png: Path) -> float:
-    from PIL import Image
-    im = Image.open(png).convert("RGB").resize((216, 270))  # 1/5로 줄여 센다
-    px = list(im.get_flattened_data()) if hasattr(im, "get_flattened_data") else list(im.getdata())
-    return sum(1 for p in px if max(p) < DARK_LEVEL) / len(px)
-
-
-def ai_design(card: dict, expr: str, last_theme: str, key: str) -> dict:
-    from run_pipeline import gemini
-    texts = [card.get("title", "")] + card.get("quotes", [])[:5]
-    d, _ = gemini(DESIGN_PROMPT.format(expr=expr, roman=card.get("romanization", ""), meaning=card.get("meaning_en", ""),
-                                       lengths=", ".join(f"{i+1}장 {len(t)}자" for i, t in enumerate(texts)), last_theme=last_theme), key)
-    if not (isinstance(d, dict) and isinstance(d.get("cards"), list) and len(d["cards"]) == 6 and isinstance(d.get("css"), str)):
-        raise RuntimeError("AI 디자인 형식이 맞지 않음")
-    if any("{{TEXT}}" not in c for c in d["cards"]) or "{{EXPR}}" not in d["cards"][0]:
-        raise RuntimeError("AI 디자인에 자리표시가 빠짐")
-    d["css"] = re.sub(r"@import[^;]*;", "", d["css"])  # 외부 자원 차단
-    return d
-
-
-def make_cards(run_dir: Path, use_ai: bool = True, key: str = "", uid: str = "owner") -> dict:
-    """uid: 사용자 id. 배지 계정 이름과 #번호를 그 사람 것으로 쓴다."""
-    import used_store
+def make_cards(run_dir: Path, uid: str = "owner", photo: dict | None = None, photo2: dict | None = None) -> dict:
+    """photo·photo2: {"path" 또는 "url", "focus", ...}. 없으면 사진 없는 포스터를 만든다."""
+    import photos, used_store
     data = json.loads((run_dir / "04_카드문구.json").read_text(encoding="utf-8"))
     card, expr = data["card"], data["expression"]
-    no = next_series_no(uid)
-    account = used_store.handle(uid) or ACCOUNT
-    last_theme = ""
-    try:
-        last_theme = json.loads(COUNTER.read_text(encoding="utf-8")).get("last_theme", "")
-    except Exception:
-        pass
-    attempts = []
-    design = None
-    if use_ai:
-        for i in range(3):  # 첫 디자인 + 다시 디자인 최대 2번
-            try:
-                design = ai_design(card, expr, last_theme, key)
-            except Exception as e:
-                attempts.append({"try": i, "theme": "", "problems": [f"디자인 생성 실패: {e}"]}); design = None; continue
-            probs = render(build_html(card, expr, design, no, account), run_dir / "cards")
-            attempts.append({"try": i, "theme": design.get("theme", ""), "problems": probs})
-            if not probs:
-                break
-            design = None
-    if design is None:
-        design = DEFAULT_DESIGN
-        probs = render(build_html(card, expr, design, no, account), run_dir / "cards")
-        attempts.append({"try": "기본 디자인", "theme": "기본", "problems": probs})
-    result = {"series_no": no, "account": account, "theme": design.get("theme", ""), "design": design, "attempts": attempts,
-              "status": "검사 통과" if not attempts[-1]["problems"] else "확인 필요", "files": [f"cards/card-{i}.png" for i in range(1, 8)]}
+    if "poster" not in card:
+        raise RuntimeError("예전 형식의 카드 문구입니다. 「카드 문구 만들기」부터 다시 해 주세요.")
+    no = next_series_no(uid); account = used_store.handle(uid) or ACCOUNT
+    pal = PALETTES[(no - 1) % len(PALETTES)]
+    problems, placed, used = [], [None, None], []
+    for k, ph in enumerate((photo, photo2)):
+        if not ph:
+            continue
+        try:
+            path = Path(ph["path"]) if ph.get("path") else run_dir / f"photo-{k + 1}.jpg"
+            if not ph.get("path"):
+                photos.download(ph, path)
+            placed[k] = (path, ph.get("focus") or [0.5, 0.4]); used.append({k2: v for k2, v in ph.items() if k2 != "thumb"})
+        except Exception as e:
+            problems.append(f"사진 {k + 1} 받기 실패({type(e).__name__}) → 사진 없이 만듦")
+    problems += render(build_html(card, expr, no, account, pal, *placed), run_dir / "cards")
+    for n, ph in ((1, placed[0]), (4, placed[1])):
+        if ph and (r := dark_ratio(run_dir / "cards" / f"card-{n}.png")) > DARK_MAX:
+            problems.append(f"{n}장 사진이 너무 어두움({r * 100:.0f}%) → 다른 사진 추천")
+    result = {"series_no": no, "account": account, "theme": f"{pal[0]} 포스터" + ("" if placed[0] else " · 사진 없음"), "photos": used, "problems": problems,
+              "status": "검사 통과" if not problems else "확인 필요", "files": [f"cards/card-{i}.png" for i in range(1, 8)]}
     (run_dir / "05_카드디자인.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
-    COUNTER.parent.mkdir(parents=True, exist_ok=True)
-    COUNTER.write_text(json.dumps({"last_theme": result["theme"]}, ensure_ascii=False), encoding="utf-8")
     return result
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("run_dir"); ap.add_argument("--default", action="store_true")
+    ap.add_argument("run_dir"); ap.add_argument("--photo", type=int, default=1); ap.add_argument("--file"); ap.add_argument("--user", default="owner")
     a = ap.parse_args()
     run_dir = Path(a.run_dir) if Path(a.run_dir).is_absolute() else BASE / a.run_dir
-    key = ""
-    if not a.default:
-        from run_pipeline import keys
-        key = keys()["GEMINI_API_KEY"]
-    r = make_cards(run_dir, use_ai=not a.default, key=key)
-    print(f"[{r['status']}] {SERIES} #{r['series_no']} – 테마: {r['theme']}")
-    for t in r["attempts"]:
-        print(f"  시도 {t['try']} ({t['theme']}): {t['problems'] or '통과'}")
-    print("저장:", run_dir / "cards")
+    f = run_dir / "05_사진후보.json"
+    c = json.loads(f.read_text(encoding="utf-8"))["photos"] if f.exists() else []
+    first = {"path": a.file, "focus": [0.5, 0.4], "source": "내 사진"} if a.file else (c[a.photo - 1] if 0 < a.photo <= len(c) else None)
+    r = make_cards(run_dir, a.user, first, next((x for x in c if x is not first), None))
+    print(f"[{r['status']}] {SERIES} #{r['series_no']} – {r['theme']}: {r['problems'] or '문제 없음'}"); print("저장:", run_dir / "cards")
     return 0
 
 

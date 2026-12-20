@@ -4,7 +4,7 @@
 여러 사람이 쓴다: Secrets 에 [auth](구글 로그인)가 있으면 로그인한 사람마다 이미 쓴 표현·#번호·배지 계정·하루 횟수를 따로 둔다.
 후보 표(아침 자동 실행)는 모두가 함께 보고, 카드는 사람마다 users/<id>/ 폴더에 따로 만든다.
   ① 오늘의 후보 찾기(매주 월요일 아침 8시 GitHub Actions 가 자동으로 daily/ 에 만들어 둔다)
-  ② 표현 골라 카드 만들기  ③ 승인 → 내려받기 / 디자인 다시 만들기
+  ② 표현 골라 카드 만들기  사진 고르기(사람) → 포스터 7장  ③ 승인 → 내려받기
   ④ Blotato 예약(키가 없으면 FAKE: 요청만 저장, 실제 게시는 사람이 직접)
 실행: streamlit run app.py
 """
@@ -26,13 +26,13 @@ DATA = BASE / "04_자료"
 DEMO = BASE / "samples" / "run_demo"
 DAILY = BASE / "daily"  # 매주 월요일 아침 자동 실행 결과(GitHub Actions)
 USAGE = DATA / "usage.json"
-DAILY_LIMIT = 5  # 한 사람의 하루 실행 횟수(후보 찾기 + 카드 만들기 + 디자인 다시). 우리 키의 무료 한도를 지킨다
+DAILY_LIMIT = 5  # 한 사람의 하루 실행 횟수(후보 찾기 + 포스터 문구 만들기). 우리 키의 무료 한도를 지킨다
 GLOBAL_LIMIT = 30  # 모든 사람을 합친 하루 실행 횟수(Gemini 무료 한도 보호)
 ADMIN_UIDS_DEFAULT = "owner,a1882ab572b0"  # 운영자(Ozoda). 후보 찾기 버튼은 운영자만 누른다(유튜브 한도 보호)
 
 # 배포 서버의 Secrets 를 환경변수로 옮긴다(화면에는 절대 보이지 않음)
 try:
-    for k in ("YOUTUBE_API_KEY", "GEMINI_API_KEY", "DEMO_PASSWORD", "BLOTATO_API_KEY", "BLOTATO_ACCOUNT_ID", "GITHUB_TOKEN", "NOTIFY_KEY", "ADMIN_UIDS"):
+    for k in ("YOUTUBE_API_KEY", "GEMINI_API_KEY", "DEMO_PASSWORD", "PIXABAY_API_KEY", "BLOTATO_API_KEY", "BLOTATO_ACCOUNT_ID", "GITHUB_TOKEN", "NOTIFY_KEY", "ADMIN_UIDS"):
         if os.environ.get(k):
             continue
         if k in st.secrets:
@@ -223,28 +223,66 @@ if run_dir and (run_dir / "03_AI검수.json").exists():
     meaning, source = "", ""
     need_meaning = bool(picked) and not picked.get("top_videos")
     if need_meaning:  # 유튜브 풀이 영상이 없으면 AI가 뜻을 확인할 수 없으므로 사람이 확인한 뜻을 근거로 받는다
-        st.warning(f"「{choice}」는 후보 표에 유튜브 근거 영상이 없습니다. 카드 만들기를 누르면 지난 1년 영상의 제목·설명란까지 다시 찾고, "
+        st.warning(f"「{choice}」는 후보 표에 유튜브 근거 영상이 없습니다. 「포스터 문구·사진 찾기」를 누르면 지난 1년 영상의 제목·설명란까지 다시 찾고, "
                    "거기서도 없으면 아래에 적은 뜻을 근거로 씁니다.")
         meaning = st.text_area("내가 확인한 뜻과 쓰임 (유튜브에서 못 찾을 때 씀. 예: 어떤 상황에서 쓰는 말인지, 예문)")
         source = st.text_input("출처 주소 (기사·블로그 등, 선택)")
+    elif picked:
+        with st.expander("뜻을 알고 있으면 적기 (선택 · 유튜브 근거가 약한 표현에 도움)"):
+            meaning = st.text_area("내가 확인한 뜻과 쓰임")
+            source = st.text_input("출처 주소 (선택)")
     if not my_handle:
         st.warning("왼쪽에 내 인스타 계정을 먼저 넣으세요(카드 배지에 들어갑니다).")
     card_dir = run_dir if demo else DATA / "users" / uid / run_dir.name  # 카드는 사람마다 따로
-    if st.button("🎨 카드 만들기", disabled=demo or left <= 0 or not choice or not my_handle):
+    if st.button("✍️ 포스터 문구·사진 찾기", disabled=demo or left <= 0 or not choice or not my_handle):
         import run_pipeline as rp
-        with st.spinner("Gemini 가 문구와 디자인을 만들고, 코드가 검사하는 중… (2~5분)"):
+        with st.spinner("Gemini 가 문구를 쓰고, 코드가 검사하고, 어울리는 사진을 찾는 중… (1~4분)"):
             try:
                 card_dir = user_copy(run_dir, uid)
-                for f in ("04_카드문구.json", "05_카드디자인.json", "06_예약.json"):
+                for f in ("04_카드문구.json", "05_사진후보.json", "05_카드디자인.json", "06_예약.json"):
                     (card_dir / f).unlink(missing_ok=True)
-                rp.run_make(SimpleNamespace(choose=choice, run=str(card_dir.relative_to(BASE)), days=30, no_render=False, user=uid,
+                shutil.rmtree(card_dir / "cards", ignore_errors=True)
+                rp.run_make(SimpleNamespace(choose=choice, run=str(card_dir.relative_to(BASE)), days=30, no_render=True, user=uid,
                                             meaning=meaning, source=source))
                 add_use(uid)
-                st.success("카드를 만들었습니다.")
+                st.success("문구를 만들었습니다. 아래에서 첫 장 사진을 고르세요.")
             except SystemExit as e:
                 st.error(str(e))
             except Exception as e:
                 st.error(f"실패: {e}")
+
+    # 사진 고르기(사람) → 포스터 7장
+    if not demo and (card_dir / "05_사진후보.json").exists() and "poster" in load(card_dir / "04_카드문구.json")["card"]:
+        text, ph = load(card_dir / "04_카드문구.json"), load(card_dir / "05_사진후보.json")
+        st.markdown(f"#### 「{text['expression']}」 첫 장 사진 고르기")
+        st.markdown("첫 장 문구: **" + " / ".join(text["card"]["poster"]["hook"]) + "**")
+        st.caption("무섭거나 부담스러운 사진 말고, 웃기거나 공감되는 사진을 고르세요. " + ph["log"])
+        if text["card"].get("meaning_confidence") != "근거 일치":
+            st.error("AI가 뜻을 확실히 확인하지 못했습니다. 위에 확인한 뜻을 적고 문구를 다시 만드세요.")
+        names = [f"사진 {i}" for i in range(1, len(ph["photos"]) + 1)]
+        if names:
+            for col, n, c in zip(st.columns(3), names, ph["photos"]):
+                col.image(c["thumb"], caption=f"{n} · {c.get('reason', '')}", use_container_width=True)
+                col.markdown(f"[{c['source']} · {c['credit'] or '원본'}]({c['page']})")
+            if any(c["source"] == "Pixabay" for c in ph["photos"]):
+                st.markdown("[사진 제공: Pixabay](https://pixabay.com)")
+        way = st.radio("첫 장 사진", names + ["내 사진 올리기", "사진 없이"], horizontal=True)
+        up = st.file_uploader("내 사진 (직접 찍었거나 사용 허락을 받은 사진만)", type=["jpg", "jpeg", "png"]) if way == "내 사진 올리기" else None
+        if st.button("🎨 이 사진으로 포스터 7장 만들기", disabled=not my_handle or (way == "내 사진 올리기" and up is None)):
+            import photos
+            from render_cards import make_cards
+            with st.spinner("포스터를 그리는 중… (30초쯤)"):
+                try:
+                    first = ph["photos"][names.index(way)] if way in names else None
+                    if up is not None:
+                        photos.save_photo(up.getvalue(), card_dir / "photo-mine.jpg")
+                        first = {"path": str(card_dir / "photo-mine.jpg"), "focus": [0.5, 0.4], "source": "내 사진"}
+                    r = make_cards(card_dir, uid, first, next((c for c in ph["photos"] if c is not first), None) if way != "사진 없이" else None)
+                    (card_dir / "06_예약.json").unlink(missing_ok=True)
+                    if r["problems"]:
+                        st.warning("확인할 점: " + " · ".join(r["problems"]))
+                except Exception as e:
+                    st.error(f"실패: {e}")
 
     if (card_dir / "04_카드문구.json").exists() and (card_dir / "cards" / "card-7.png").exists():
         data = load(card_dir / "04_카드문구.json")
@@ -265,22 +303,11 @@ if run_dir and (run_dir / "03_AI검수.json").exists():
         # ③ 승인
         st.subheader("③ 사람 확인 후 승인")
         ok1 = st.checkbox("뜻을 사전(우리말샘 등)과 대조했다")
-        ok2 = st.checkbox("정치·혐오·성적 표현, 다른 사람 사진·로고가 없다")
+        ok2 = st.checkbox("정치·혐오·성적 표현이 없고, 사진은 사용 허락이 있는 것이며 무섭거나 불쾌하지 않다")
         ok3 = st.checkbox("7장 모두 글자가 잘리거나 깨지지 않았다")
-        c1, c2 = st.columns(2)
-        c1.download_button("✅ 승인 – 카드 PNG 7장 + 캡션 내려받기", zip_cards(card_dir, card),
+        st.download_button("✅ 승인 – 카드 PNG 7장 + 캡션 내려받기", zip_cards(card_dir, card),
                            file_name=f"todays_korean_{dsg.get('series_no', '')}_{data['expression']}.zip", disabled=not (ok1 and ok2 and ok3))
-        if c2.button("🔁 디자인만 다시 만들기", disabled=demo or left <= 0):
-            from run_pipeline import keys
-            from render_cards import make_cards
-            with st.spinner("새 디자인을 만드는 중…"):
-                try:
-                    r = make_cards(card_dir, use_ai=True, key=keys()["GEMINI_API_KEY"], uid=uid)
-                    add_use(uid)
-                    st.success(f"새 디자인: {r['theme']} ({r['status']})")
-                    st.rerun()
-                except Exception as e:
-                    st.error(f"실패: {e}")
+        st.caption("사진이 마음에 안 들면 위에서 다른 사진을 고르고 포스터를 다시 만드세요(문구는 그대로, 하루 횟수에 들어가지 않음).")
 
         # ④ 예약(Blotato). 키가 없으면 FAKE: 보낼 요청만 만들어 저장하고 실제 게시는 하지 않는다
         st.subheader("④ 인스타그램 예약 (Blotato)")

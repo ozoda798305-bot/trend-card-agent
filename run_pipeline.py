@@ -4,17 +4,17 @@
   구글 트렌드 「뜻」 급상승 + 유튜브 풀이 영상 → 후보 표현 → 유튜브 「표현 뜻」 검증 → Gemini 금지 주제 검수
   → 04_자료/run_<시각>/결과요약.md 에 후보 표를 쓰고 멈춘다(사람이 표현 1개를 고른다).
 2부(카드)   python3 run_pipeline.py make --choose 줴줴이야 [--run 04_자료/run_<시각>]
-  고른 표현의 유튜브 풀이 영상(제목·설명)을 근거로 Gemini 가 뜻·예문 초안과 카드 7장 문구·캡션·해시태그를 쓴다
-  → 코드가 글자 수·개수를 검사하고, 넘으면 Gemini 에게 그 장만 다시 쓰게 한다(최대 2번)
+  고른 표현의 유튜브 풀이 영상(제목·설명)을 근거로 Gemini 가 밈 형식의 직설적인 포스터 7장 문구·캡션·해시태그를 쓴다
+  → 코드가 글자 수·개수를 검사하고, 넘으면 Gemini 에게 그 부분만 다시 쓰게 한다(최대 2번)
   → 04_카드문구.json 저장. 뜻은 AI 초안이므로 게시 전 사람이 사전(우리말샘 등)과 대조해 승인한다.
-  → render_cards.py 로 카드 PNG 7장(AI가 매번 새 디자인 + 선생님 시그니처 고정, 코드 검사) → cards/ 폴더
+  → photos.py 가 무료 사진 후보 3장을 찾고(Gemini 가 보고 고름) → render_cards.py 가 정해진 포스터 틀로 PNG 7장 → cards/ 폴더
 
-키(.env): YOUTUBE_API_KEY, GEMINI_API_KEY. 구글 트렌드는 키 없이 비공식 라이브러리(pytrends)를 쓴다.
+키(.env): YOUTUBE_API_KEY, GEMINI_API_KEY, (선택) PIXABAY_API_KEY(사진). 구글 트렌드는 키 없이 비공식 라이브러리(pytrends)를 쓴다.
 막히면 가장 최근 04_자료/후보_구글트렌드.csv 로 대신하고 결과요약에 그 사실을 적는다.
 숫자(글자 수, 영상 수, 조회수)는 코드가 세고, 판단·문장은 Gemini 가 쓴다. 게시(Blotato)는 사람 승인 뒤 따로 한다.
 """
 from __future__ import annotations
-import argparse, csv, datetime as dt, json, re, sys, time
+import argparse, csv, datetime as dt, json, os, re, sys, time
 from pathlib import Path
 
 import find_candidates as fc
@@ -27,7 +27,7 @@ BASE = Path(__file__).parent
 DATA = BASE / "04_자료"
 FORBIDDEN = "정치, 사건사고, 욕설·비하·혐오 표현, 성적 표현, 연예인 사생활"
 GEMINI_MODELS = ("gemini-3.5-flash", "gemini-flash-latest", "gemini-3-flash-preview", "gemini-3.8-flash")
-LIMITS = {"title": 40, "quote_min": 20, "quote_max": 100, "quotes": 6, "caption": 300, "hashtags": 5}
+LIMITS = {"caption": 300, "hashtags": 5}  # 포스터 장마다의 글자 수 기준은 check() 에 있다
 
 
 # ---------- 공통 ----------
@@ -37,6 +37,8 @@ def keys() -> dict:
     for k in ("YOUTUBE_API_KEY", "GEMINI_API_KEY"):  # 배포 서버에서는 .env 대신 환경변수(Secrets)로 받는다
         if not env.get(k) and os.environ.get(k):
             env[k] = os.environ[k]
+    if env.get("PIXABAY_API_KEY"):  # 사진 검색(없어도 돈다)
+        os.environ.setdefault("PIXABAY_API_KEY", env["PIXABAY_API_KEY"])
     miss = [k for k in ("YOUTUBE_API_KEY", "GEMINI_API_KEY") if not env.get(k)]
     if miss:
         sys.exit(f".env 에 {', '.join(miss)} 가 없다. 키를 넣고 다시 실행한다.")
@@ -318,49 +320,94 @@ def run_find(a) -> int:
 
 # ---------- 2부: 카드 ----------
 STRUCTURE = {
-    "유행어": "1 오늘의 표현 소개, 2 뜻, 3 어떻게 생겨났나(근거 없으면 쓰임), 4 예문(한글+영어), 5 비슷한 상황 하나, 6 저장·공유 권유",
-    "시기 단어": "1 오늘의 단어 소개, 2 뜻, 3 언제·왜 이 시기에 한국에서 화제인가, 4 한국 문화 설명(이 시기에 사람들이 하는 일), 5 예문(한글+영어), 6 저장·공유 권유",
+    "유행어": "vibe 는 이 말의 느낌(예: \"Half angry.\" \"Half joking.\"), tip 은 누구에게·언제 쓰면 안 되는지 또는 써야 하는지(big 예: \"NO.\", line 예: \"Never say it to your boss.\")",
+    "시기 단어": "meaning.note 에 언제·왜 이 시기에 한국에서 화제인지, vibe 는 이 시기 한국의 분위기, tip 은 이 시기에 한국 사람들이 하는 일을 따라 해 보라는 말(big 예: \"EAT.\", line 예: \"Try red bean porridge.\")",
 }
 
-CARD_PROMPT = """역할: 당신은 외국인에게 한국어 유행 표현을 가르치는 인스타그램 카드뉴스 작가입니다.
+CARD_PROMPT = """역할: 당신은 20~30대 외국인이 피드에서 멈춰 보게 만드는 인스타그램 포스터 카피라이터입니다. 한국어 유행 표현을 가르칩니다.
 
 들어오는 것 1(고른 표현): {expr}
 들어오는 것 2(근거: 유튜브 풀이 영상 제목·설명·주소, 또는 사람이 사전·기사에서 확인해 넣은 뜻 자료): {evidence}
 들어오는 것 3(관련 시기·행사, 없으면 빈칸): {season}
 
-하는 일: 근거에서 뜻을 정리하고, 영어 카드 7장 문구와 캡션·해시태그를 써 주세요.
+하는 일: 근거에서 뜻을 정리하고, 포스터 7장 문구(poster)와 캡션·해시태그·사진 검색어를 써 주세요.
+
+말투: 짧고 직설적이고 웃기게. 친구가 밈 보내듯이 쓴다. 교과서 말투("Learn Korean slang", "Today's expression is")와 귀여운 말투, 이모지는 쓰지 않는다.
 
 지킬 규칙:
-- 뜻·쓰임은 근거(영상 제목·설명 또는 사람이 넣은 뜻 자료)에 있는 내용으로만 쓴다. 근거가 서로 다르거나 부족하면 meaning_confidence 를 "확인 필요"로 둔다.
-- facts 의 각 항목에는 그 내용을 뒷받침하는 영상 주소를 그대로 붙인다.
-- 카드 문구는 영어로 쓰되, 표현 자체는 한글 그대로 쓰고 괄호에 로마자를 붙인다. 예: 줴줴이야 (jwe-jwe-iya)
-- title 은 40자 이내. quotes 는 정확히 6개, 각 20~100자(띄어쓰기 포함): {structure}.
-- 근거에 없는 숫자·날짜·인물은 쓰지 않는다. 금지 주제({forbidden})는 쓰지 않는다.
-- caption 은 300자 이내이고 해시태그(#)를 넣지 않는다. hashtags 는 정확히 5개(# 포함). 인스타그램은 게시물 전체 해시태그가 5개까지다.
+- 뜻·쓰임은 근거(영상 제목·설명 또는 사람이 넣은 뜻 자료)에 있는 내용으로만 쓴다. 근거가 서로 다르거나 부족하면 meaning_confidence 를 "확인 필요"로 둔다. facts 의 각 항목에는 뒷받침하는 주소를 그대로 붙인다.
+- 1장 hook: 이 표현이 딱 나오는 상황을 밈 형식 두 줄로 쓴다. 각 줄 24자 이내. 형식 예: ["Friend: \"5 more min!\"", "Me, 40 min later:"] / ["Me: \"I'm fine.\"", "Also me:"] / ["Nobody:", "Koreans in December:"]. 바로 아래에 표현이 크게 나오므로 표현과 뜻을 hook 에 쓰지 않는다. 누구나 겪어 본 구체적인 일상 상황이어야 한다. 위 예시 문장을 그대로 쓰지 말고 형식만 따라 이 표현에 맞게 새로 쓴다.
+- 언어: 읽는 사람은 외국인이다. chat·examples 의 ko, meaning.parts, meaning_ko, facts 만 한국어이고 hook·line·note·en·vibe·tip·cta·caption 은 모두 영어로 쓴다(표현 자체만 한글로 넣을 수 있다).
+- 어원보다 지금 한국 사람들이 실제로 쓰는 뜻을 먼저 말한다. note 에 "유행하는 밈이다"처럼 뜻이 없는 설명을 쓰지 않는다. 근거로 뜻을 알 수 없으면 meaning_confidence 를 "확인 필요"로 둔다.
+- 2장 meaning: parts 는 두 말이 합쳐진 표현이고 근거에 그 풀이가 있을 때만 [앞말, 뒷말](각 5자 이내), 아니면 []. line 은 뜻을 한 방에 말하는 두 줄(각 24자 이내, 예: ["Mad.", "But on a king level."]). note 는 정확한 뜻 설명 한 문장(90자 이내).
+- 3장 chat: 친구끼리 하는 채팅 3개. 앞의 2개는 친구, 마지막은 내가 이 표현으로 답한다. ko 는 14자 이내(마지막은 표현 + 최대 4자), en 은 34자 이내.
+- 4장 vibe: 두 줄, 각 14자 이내. 5장 examples: 이 표현이 들어간 자연스러운 한국어 예문 2개. ko 18자 이내, en 46자 이내.
+- 6장 tip: big 은 영어 한 단어(6자 이내, 마침표 포함), line 34자 이내, sub 80자 이내. {structure}
+- 7장 cta: 친구를 태그하고 싶어지는 질문 한 줄(34자 이내, 예: "Who makes you 킹받네?").
+- romanization 은 실제 발음대로, 음절을 -로 나눈 소문자 로마자. 받침 소리 변화를 반영한다(받네 → ban-ne, 있네 → in-ne, 합니다 → ham-ni-da). 예: king-ban-ne.
+- photo_queries: hook 의 "Me" 자리에 놓을 사진을 찾는 영어 검색어 3개(각 2~4단어). 첫 번째는 반드시 표정이 웃긴 동물, 나머지는 일상 속 사람. 표정이 분명한 동물이나 일상 속 사람으로, 무표정하게 짜증 난 얼굴처럼 웃기고 공감되는 장면. 무섭거나 공격적인 장면, 유명인, 상표는 쓰지 않는다. 예: "grumpy chicken", "annoyed cat face", "man waiting phone".
+- 근거에 없는 숫자·날짜·실존 인물은 쓰지 않는다(채팅·hook 속 지어낸 일상 상황은 괜찮다). 금지 주제({forbidden})는 쓰지 않는다.
+- caption 은 300자 이내이고 첫 문장은 hook 처럼 직설적으로, 해시태그(#)를 넣지 않는다. hashtags 는 정확히 5개(# 포함).
 
 나가는 것의 형식: JSON 객체 {{"romanization": 문자열, "meaning_en": 문자열, "meaning_ko": 문자열, "meaning_confidence": "근거 일치" 또는 "확인 필요",
-"facts": [{{"fact": 문자열, "source_url": 문자열}}], "title": 문자열, "quotes": [문자열 6개], "caption": 문자열, "hashtags": [문자열 5개]}}"""
+"facts": [{{"fact": 문자열, "source_url": 문자열}}],
+"poster": {{"hook": [문자열 2개], "meaning": {{"parts": [], "line": [문자열 2개], "note": 문자열}}, "chat": [{{"ko": 문자열, "en": 문자열}} 3개], "vibe": [문자열 2개],
+"examples": [{{"ko": 문자열, "en": 문자열}} 2개], "tip": {{"big": 문자열, "line": 문자열, "sub": 문자열}}, "cta": 문자열}},
+"photo_queries": [문자열 3개], "caption": 문자열, "hashtags": [문자열 5개]}}"""
 
-FIX_PROMPT = """역할: 당신은 캐러셀 문구 편집자입니다.
+FIX_PROMPT = """역할: 당신은 포스터 문구 편집자입니다.
 들어오는 것 1(현재 문구 JSON): {card}
 들어오는 것 2(코드 검사 결과): {problems}
 하는 일: 검사에서 걸린 부분만 고쳐 주세요.
-지킬 규칙: 걸린 항목만 고치고 나머지는 한 글자도 바꾸지 않는다. title 40자 이내, quotes 6개·각 20~100자, caption 300자 이내, hashtags 정확히 5개. 새 사실을 더하지 않는다.
+지킬 규칙: 걸린 항목만 고치고 나머지는 한 글자도 바꾸지 않는다. 괄호 안에 적힌 글자 수·개수 기준을 지킨다. 새 사실을 더하지 않는다. 짧고 직설적인 말투를 지킨다.
 나가는 것의 형식: 들어온 JSON 과 같은 구조의 JSON 객체."""
 
 
-def check(card: dict) -> list[str]:
+HOOK_EXAMPLES = [["friend5moremin", "me40minlater"], ["meimfine", "alsome"], ["nobody", "koreansindecember"]]
+
+
+def check(card: dict, expr: str = "") -> list[str]:
     p = []
-    t = card.get("title", "")
-    if len(t) > LIMITS["title"]: p.append(f"title {len(t)}자(40자 초과)")
-    q = card.get("quotes", [])
-    if len(q) != LIMITS["quotes"]: p.append(f"quotes {len(q)}개(6개 아님)")
-    for i, s in enumerate(q, 2):
-        if not LIMITS["quote_min"] <= len(s) <= LIMITS["quote_max"]: p.append(f"{i}장 {len(s)}자(20~100자 밖)")
-    if len(card.get("caption", "")) > LIMITS["caption"]: p.append(f"caption {len(card['caption'])}자(300자 초과)")
-    if "#" in card.get("caption", ""): p.append("caption 안에 해시태그가 있음(인스타그램은 게시물 전체 해시태그 5개까지라 caption 에는 넣지 않는다)")
-    h = card.get("hashtags", [])
-    if len(h) != LIMITS["hashtags"]: p.append(f"hashtags {len(h)}개(5개 아님)")
+    def text(name, v, limit):
+        if not isinstance(v, str) or not v.strip(): p.append(f"{name} 비어 있음({limit}자 이내로 채우기)")
+        elif len(v) > limit: p.append(f"{name} {len(v)}자({limit}자 이내)")
+    def items(name, v, n):
+        if isinstance(v, list) and len(v) == n: return v
+        p.append(f"{name} 개수가 다름({n}개)"); return []
+    P = card.get("poster")
+    if not isinstance(P, dict):
+        return ["poster 가 없음(7장 문구 객체)"]
+    for i, t in enumerate(items("hook", P.get("hook"), 2), 1): text(f"hook {i}째 줄", t, 24)
+    if expr and expr.replace(" ", "") in "".join(map(str, P.get("hook") or [])).replace(" ", ""): p.append("hook 에 표현이 들어 있음(표현은 바로 아래에 크게 나오므로 빼기)")
+    m = P.get("meaning") if isinstance(P.get("meaning"), dict) else {}
+    parts = m.get("parts") or []
+    if len(parts) not in (0, 2): p.append("meaning.parts 개수가 다름(0개 또는 2개)")
+    for t in parts: text("meaning.parts", t, 5)
+    for i, t in enumerate(items("meaning.line", m.get("line"), 2), 1): text(f"meaning.line {i}째 줄", t, 24)
+    text("meaning.note", m.get("note"), 90)
+    chat = items("chat", P.get("chat"), 3)
+    for i, c in enumerate(chat, 1):
+        text(f"chat {i} ko", c.get("ko"), 14 if i < 3 else max(14, len(expr) + 5)); text(f"chat {i} en", c.get("en"), 34)
+    if chat and expr and expr.replace(" ", "") not in (chat[-1].get("ko") or "").replace(" ", ""): p.append(f"chat 마지막에 표현이 없음(「{expr}」로 답하기)")
+    for i, t in enumerate(items("vibe", P.get("vibe"), 2), 1): text(f"vibe {i}째 줄", t, 14)
+    for i, e in enumerate(items("examples", P.get("examples"), 2), 1):
+        text(f"examples {i} ko", e.get("ko"), max(18, len(expr) + 10)); text(f"examples {i} en", e.get("en"), 46)
+    tip = P.get("tip") if isinstance(P.get("tip"), dict) else {}
+    text("tip.big", tip.get("big"), 6); text("tip.line", tip.get("line"), 34); text("tip.sub", tip.get("sub"), 80)
+    text("cta", P.get("cta"), 34)
+    items("photo_queries", card.get("photo_queries"), 3)
+    english = {"hook": P.get("hook"), "meaning.line": m.get("line"), "meaning.note": m.get("note"), "vibe": P.get("vibe"), "tip": list(tip.values()), "cta": P.get("cta"),
+               "chat en": [c.get("en") for c in chat], "examples en": [e.get("en") for e in P.get("examples") or []], "caption": card.get("caption")}
+    for name, v in english.items():  # 외국인이 읽는 칸: 표현과 2장 말뜻 풀이를 빼고 한글이 있으면 다시 쓴다
+        t = " ".join(map(str, v)) if isinstance(v, list) else str(v or "")
+        for w in [expr, *map(str, parts)]:
+            t = t.replace(w, "") if w else t
+        if re.search("[가-힣]", t): p.append(f"{name} 에 한국어가 있음(영어로 쓰기, 표현 「{expr}」만 한글 가능)")
+    if [re.sub(r"\W", "", str(x)).lower() for x in P.get("hook") or []] in HOOK_EXAMPLES: p.append("hook 이 지시문의 예시와 같음(이 표현에 맞는 구체적인 상황으로 새로 쓰기)")
+    if len(card.get("caption") or "") > LIMITS["caption"]: p.append(f"caption {len(card['caption'])}자(300자 이내)")
+    if "#" in (card.get("caption") or ""): p.append("caption 안에 해시태그가 있음(빼기)")
+    h = card.get("hashtags") or []
+    if len(h) != LIMITS["hashtags"]: p.append(f"hashtags {len(h)}개(정확히 5개)")
     return p
 
 
@@ -397,27 +444,37 @@ def run_make(a) -> int:
     season_ctx = season_words.seed_of(pick.get("source", "")) or (a.choose if kind == "시기 단어" else "")
     card, model = gemini(CARD_PROMPT.format(expr=a.choose, evidence=json.dumps(evidence, ensure_ascii=False), forbidden=FORBIDDEN,
                                             structure=STRUCTURE[kind], season=season_ctx), env["GEMINI_API_KEY"])
-    history = [{"try": 0, "model": model, "problems": check(card)}]
+    history = [{"try": 0, "model": model, "problems": check(card, a.choose)}]
     for i in range(1, 3):  # 넘은 부분만 최대 2번 다시 쓰기
         if not history[-1]["problems"]:
             break
         card, model = gemini(FIX_PROMPT.format(card=json.dumps(card, ensure_ascii=False), problems="; ".join(history[-1]["problems"])), env["GEMINI_API_KEY"])
-        history.append({"try": i, "model": model, "problems": check(card)})
+        history.append({"try": i, "model": model, "problems": check(card, a.choose)})
     status = "검사 통과" if not history[-1]["problems"] else "확인 필요(2번 고쳐도 기준 밖)"
     out = {"expression": a.choose, "status": status, "checks": history, "evidence": evidence, "evidence_source": evidence_source, "kind": kind, "card": card,
            "human_todo": ["뜻을 우리말샘·사전과 대조", "금지 주제 다시 확인", "승인 후 카드 PNG 만들고 Blotato 예약"]}
     save(run_dir / "04_카드문구.json", out)
     print(f"[{status}] {a.choose} ({card.get('romanization','')}) – 뜻 신뢰: {card.get('meaning_confidence','')}")
-    print("Title:", card.get("title")); [print(f" {i}. {s}") for i, s in enumerate(card.get("quotes", []), 2)]
+    for k, v in card.get("poster", {}).items():
+        print(f" {k}: {json.dumps(v, ensure_ascii=False)}")
     print("캡션:", card.get("caption")); print("해시태그:", " ".join(card.get("hashtags", [])))
     print("검사 기록:", [h["problems"] or "통과" for h in history]); print("저장:", run_dir / "04_카드문구.json")
-    if a.no_render:
+    if not card.get("poster"):
+        raise RuntimeError("AI 가 포스터 문구 형식을 지키지 못했다. 다시 만들어 본다.")
+    import photos
+    P = card["poster"]
+    cands, log = photos.candidates(card.get("photo_queries") or [], a.choose, card.get("meaning_en", ""), " / ".join(P.get("hook", [])), env["GEMINI_API_KEY"])
+    save(run_dir / "05_사진후보.json", {"log": log, "photos": cands})
+    print("사진:", log)
+    for n, c in enumerate(cands, 1):
+        print(f"  {n}. {c['alt'][:50]} ({c['source']}) {c['page']} – {c.get('reason', '')}")
+    if a.no_render:  # 화면에서는 사진을 사람이 고른 뒤 포스터를 만든다
         return 0
-    from render_cards import make_cards  # 디자인은 AI가 새로, 시그니처는 코드가 고정
-    r = make_cards(run_dir, use_ai=True, key=env["GEMINI_API_KEY"], uid=uid)
-    print(f"[카드 {r['status']}] Today's Korean #{r['series_no']} – 테마: {r['theme']}")
-    for t in r["attempts"]:
-        print(f"  디자인 시도 {t['try']}: {t['problems'] or '통과'}")
+    from render_cards import make_cards
+    n = getattr(a, "photo", 1) or 0
+    first = cands[n - 1] if 0 < n <= len(cands) else None
+    r = make_cards(run_dir, uid, first, next((c for c in cands if c is not first), None))
+    print(f"[포스터 {r['status']}] Today's Korean #{r['series_no']} – {r['theme']}: {r['problems'] or '문제 없음'}")
     print("카드 PNG:", run_dir / "cards")
     return 0
 
@@ -426,7 +483,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="mode", required=True)
     f = sub.add_parser("find"); f.add_argument("--max", type=int, default=12); f.add_argument("--days", type=int, default=30); f.add_argument("--user")
-    m = sub.add_parser("make"); m.add_argument("--choose", required=True); m.add_argument("--run"); m.add_argument("--days", type=int, default=30); m.add_argument("--no-render", action="store_true"); m.add_argument("--user", help="사용자 id(기본 owner)")
+    m = sub.add_parser("make"); m.add_argument("--choose", required=True); m.add_argument("--run"); m.add_argument("--days", type=int, default=30); m.add_argument("--no-render", action="store_true"); m.add_argument("--photo", type=int, default=1, help="사진 후보 번호(0 이면 사진 없이)"); m.add_argument("--user", help="사용자 id(기본 owner)")
     m.add_argument("--meaning", help="유튜브 근거가 없을 때 사람이 확인한 뜻"); m.add_argument("--source", help="그 뜻의 출처 주소")
     a = ap.parse_args()
     try:
