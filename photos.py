@@ -52,7 +52,7 @@ JUDGE = """역할: 당신은 20~30대가 보는 인스타그램 포스터의 사
 첫 장 문구: {hook}
 사진 {n}장을 순서대로(0번부터) 봅니다. 문구와 같이 봤을 때 웃기거나 공감되어 멈춰 보게 되는 순서로 최대 3장을 골라 주세요.
 지킬 규칙:
-- 무섭거나 위협적인 사진(드러낸 이빨, 공격하는 동물, 피·상처·무기), 우울하거나 고통스러워 보이는 사진, 선정적인 사진, 상표·글자가 크게 보이는 사진, 유명인은 고르지 않는다.
+- 무섭거나 위협적인 사진(드러낸 이빨, 공격하거나 정면으로 노려보는 맹수·맹금류, 검은 바탕의 빛나는 눈, 피·상처·무기), 우울하거나 고통스러워 보이는 사진, 선정적인 사진, 상표·글자가 크게 보이는 사진, 유명인은 고르지 않는다.
 - 사진 위쪽 1/4과 아래쪽 1/3에는 큰 글자가 올라간다. 얼굴이 화면을 꽉 채운 확대 사진은 글자가 눈·입을 가리므로 고르지 말고, 얼굴이 사진 높이의 절반 이하이고 주변에 여백이 있는 사진을 먼저 고른다.
 - 귀엽기만 한 사진보다 표정이나 상황이 분명한 사진을 고른다.
 - focus 는 얼굴(없으면 주인공)의 가운데 위치이고 왼쪽 위가 [0,0], 오른쪽 아래가 [1,1]이다.
@@ -66,7 +66,7 @@ def judge(cands: list[dict], expr: str, meaning: str, hook: str, key: str) -> li
     parts, used = [], []
     for c in cands[:8]:
         try:
-            b = requests.get(c["thumb"], headers=UA, timeout=20).content
+            b = fetch(c["thumb"], 2)
         except Exception:
             continue
         used.append(c); parts.append({"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(b).decode()}})
@@ -112,7 +112,21 @@ def save_photo(data: bytes, path: Path) -> None:
     im.thumbnail((2400, 2400)); im.save(path, quality=92)
 
 
+def fetch(url: str, tries: int = 4) -> bytes:
+    """한꺼번에 많이 받으면 잠깐 막히므로(429) 기다렸다가 다시 받는다."""
+    import requests, time
+    for i in range(tries):
+        r = requests.get(url, headers=UA, timeout=40)
+        if r.status_code != 429 or i == tries - 1:
+            break
+        time.sleep(4 * (i + 1))
+    r.raise_for_status()
+    return r.content
+
+
 def download(c: dict, path: Path) -> None:
-    import requests
-    r = requests.get(c["url"], headers=UA, timeout=40); r.raise_for_status()
-    save_photo(r.content, path)
+    try:
+        data = fetch(c["url"])
+    except Exception:  # 큰 사진이 끝내 안 되면 작은 사진으로라도 만든다
+        data = fetch(c["thumb"], 2)
+    save_photo(data, path)

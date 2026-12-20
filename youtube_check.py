@@ -65,6 +65,22 @@ def search(q: str, key: str, days: int, max_results: int = 25) -> list[dict]:
     return out
 
 
+ORIGIN = re.compile(r"유래|어원|원조|기원|시초|합성어|줄임말|줄인 말|비롯|에서 시작|처음 (?:말|쓴|쓰|사용|시작)|에서 나온|생겨")
+
+
+def origin_evidence(expr: str, key: str, days: int = 1500, n: int = 4) -> list[dict]:
+    """「<표현> 유래」로 찾은 영상 중 설명란에 유래를 적은 영상. 유래 부분의 앞뒤만 잘라 근거로 쓴다(영상 속 말은 읽지 못한다)."""
+    out = []
+    for v in search(f"{expr} 유래", key, days):
+        t, d = v["title"], v["description"]
+        m = ORIGIN.search(d)
+        if nospace(expr) not in nospace(t + d) or not m:
+            continue
+        i = max(0, m.start() - 250)
+        out.append({"title": t, "description": d[i:i + 800], "url": v["url"], "score": len(ORIGIN.findall(d)) + (nospace(expr) in nospace(t))})
+    return sorted(out, key=lambda v: -v["score"])[:n]
+
+
 def verify(exprs: list[str], key: str, days: int, out: Path) -> None:
     rows = []
     for e in exprs:

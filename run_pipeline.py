@@ -328,6 +328,7 @@ CARD_PROMPT = """역할: 당신은 20~30대 외국인이 피드에서 멈춰 보
 
 들어오는 것 1(고른 표현): {expr}
 들어오는 것 2(근거: 유튜브 풀이 영상 제목·설명·주소, 또는 사람이 사전·기사에서 확인해 넣은 뜻 자료): {evidence}
+들어오는 것 2-1(유래 근거: 「{expr} 유래」로 찾은 영상 제목·설명, 없으면 빈 목록): {origin}
 들어오는 것 3(관련 시기·행사, 없으면 빈칸): {season}
 
 하는 일: 근거에서 뜻을 정리하고, 포스터 7장 문구(poster)와 캡션·해시태그·사진 검색어를 써 주세요.
@@ -337,11 +338,13 @@ CARD_PROMPT = """역할: 당신은 20~30대 외국인이 피드에서 멈춰 보
 지킬 규칙:
 - 뜻·쓰임은 근거(영상 제목·설명 또는 사람이 넣은 뜻 자료)에 있는 내용으로만 쓴다. 근거가 서로 다르거나 부족하면 meaning_confidence 를 "확인 필요"로 둔다. facts 의 각 항목에는 뒷받침하는 주소를 그대로 붙인다.
 - 1장 hook: 이 표현이 딱 나오는 상황을 밈 형식 두 줄로 쓴다. 각 줄 24자 이내. 형식 예: ["Friend: \"5 more min!\"", "Me, 40 min later:"] / ["Me: \"I'm fine.\"", "Also me:"] / ["Nobody:", "Koreans in December:"]. 바로 아래에 표현이 크게 나오므로 표현과 뜻을 hook 에 쓰지 않는다. 누구나 겪어 본 구체적인 일상 상황이어야 한다. 위 예시 문장을 그대로 쓰지 말고 형식만 따라 이 표현에 맞게 새로 쓴다.
-- 언어: 읽는 사람은 외국인이다. chat·examples 의 ko, meaning.parts, meaning_ko, facts 만 한국어이고 hook·line·note·en·vibe·tip·cta·caption 은 모두 영어로 쓴다(표현 자체만 한글로 넣을 수 있다).
+- 언어: 읽는 사람은 외국인이다. chat·examples 의 ko, meaning.parts, meaning_ko, facts 만 한국어이고 hook·line·note·story·en·vibe·tip·cta·caption 은 모두 영어로 쓴다(표현 자체만 한글로 넣을 수 있다).
 - 어원보다 지금 한국 사람들이 실제로 쓰는 뜻을 먼저 말한다. note 에 "유행하는 밈이다"처럼 뜻이 없는 설명을 쓰지 않는다. 근거로 뜻을 알 수 없으면 meaning_confidence 를 "확인 필요"로 둔다.
 - 2장 meaning: parts 는 두 말이 합쳐진 표현이고 근거에 그 풀이가 있을 때만 [앞말, 뒷말](각 5자 이내), 아니면 []. line 은 뜻을 한 방에 말하는 두 줄(각 24자 이내, 예: ["Mad.", "But on a king level."]). note 는 정확한 뜻 설명 한 문장(90자 이내).
 - 3장 chat: 친구끼리 하는 채팅 3개. 앞의 2개는 친구, 마지막은 내가 이 표현으로 답한다. ko 는 14자 이내(마지막은 표현 + 최대 4자), en 은 34자 이내.
-- 4장 vibe: 두 줄, 각 14자 이내. 5장 examples: 이 표현이 들어간 자연스러운 한국어 예문 2개. ko 18자 이내, en 46자 이내.
+- 4장 origin: 이 말이 어디서 어떻게 생겨났는지(시기 단어면 왜 이 시기에 이 말이 화제인지). 누가·어디서·무슨 일로 시작됐는지 구체적으로 쓴다. line 은 유래를 한 방에 말하는 두 줄(각 22자 이내, 예: ["One gamer lost.", "He yelled this."]). "Became a meme", "went viral"처럼 어느 말에나 맞는 문장은 line 에 쓰지 않고 이 말에만 맞는 사실(누가, 무엇을, 어떤 말이 어떤 말로 바뀌었는지)을 쓴다, story 는 짧은 문장 2~3개(60~170자), source_url 은 근거 주소.
+  sure 는 서로 다른 근거 2개 이상이 같은 유래를 말하면 "근거 일치", 1개뿐이거나 "~로 알려져 있다"면 "추정"(이때 story 에 "reportedly" 나 "people say" 를 넣는다), 근거에 유래가 없으면 "근거 없음"(이때 line 은 [], story 는 ""). 유래는 절대 지어내지 않는다. 사람·프로그램 이름은 번역하지 말고 로마자로 쓴다(침착맨 → Chimchakman).
+- 4장 vibe(유래 근거가 없을 때만 대신 쓰인다): 두 줄, 각 14자 이내. 5장 examples: 이 표현이 들어간 자연스러운 한국어 예문 2개. ko 18자 이내, en 46자 이내.
 - 6장 tip: big 은 영어 한 단어(6자 이내, 마침표 포함), line 34자 이내, sub 80자 이내. {structure}
 - 7장 cta: 친구를 태그하고 싶어지는 질문 한 줄(34자 이내, 예: "Who makes you 킹받네?").
 - romanization 은 실제 발음대로, 음절을 -로 나눈 소문자 로마자. 받침 소리 변화를 반영한다(받네 → ban-ne, 있네 → in-ne, 합니다 → ham-ni-da). 예: king-ban-ne.
@@ -351,7 +354,7 @@ CARD_PROMPT = """역할: 당신은 20~30대 외국인이 피드에서 멈춰 보
 
 나가는 것의 형식: JSON 객체 {{"romanization": 문자열, "meaning_en": 문자열, "meaning_ko": 문자열, "meaning_confidence": "근거 일치" 또는 "확인 필요",
 "facts": [{{"fact": 문자열, "source_url": 문자열}}],
-"poster": {{"hook": [문자열 2개], "meaning": {{"parts": [], "line": [문자열 2개], "note": 문자열}}, "chat": [{{"ko": 문자열, "en": 문자열}} 3개], "vibe": [문자열 2개],
+"poster": {{"hook": [문자열 2개], "meaning": {{"parts": [], "line": [문자열 2개], "note": 문자열}}, "chat": [{{"ko": 문자열, "en": 문자열}} 3개], "origin": {{"line": [문자열 2개], "story": 문자열, "source_url": 문자열, "sure": "근거 일치" 또는 "추정" 또는 "근거 없음"}}, "vibe": [문자열 2개],
 "examples": [{{"ko": 문자열, "en": 문자열}} 2개], "tip": {{"big": 문자열, "line": 문자열, "sub": 문자열}}, "cta": 문자열}},
 "photo_queries": [문자열 3개], "caption": 문자열, "hashtags": [문자열 5개]}}"""
 
@@ -389,6 +392,13 @@ def check(card: dict, expr: str = "") -> list[str]:
     for i, c in enumerate(chat, 1):
         text(f"chat {i} ko", c.get("ko"), 14 if i < 3 else max(14, len(expr) + 5)); text(f"chat {i} en", c.get("en"), 34)
     if chat and expr and expr.replace(" ", "") not in (chat[-1].get("ko") or "").replace(" ", ""): p.append(f"chat 마지막에 표현이 없음(「{expr}」로 답하기)")
+    o = P.get("origin") if isinstance(P.get("origin"), dict) else None
+    if o is None or o.get("sure") not in ("근거 일치", "추정", "근거 없음"): p.append("origin 이 없거나 sure 값이 다름(근거 일치/추정/근거 없음)")
+    elif o["sure"] != "근거 없음":
+        for i, t in enumerate(items("origin.line", o.get("line"), 2), 1): text(f"origin.line {i}째 줄", t, 22)
+        text("origin.story", o.get("story"), 170)
+        if len(o.get("story") or "") < 60: p.append(f"origin.story {len(o.get('story') or '')}자(60자 이상으로 구체적으로)")
+        if not o.get("source_url"): p.append("origin.source_url 비어 있음(근거 주소)")
     for i, t in enumerate(items("vibe", P.get("vibe"), 2), 1): text(f"vibe {i}째 줄", t, 14)
     for i, e in enumerate(items("examples", P.get("examples"), 2), 1):
         text(f"examples {i} ko", e.get("ko"), max(18, len(expr) + 10)); text(f"examples {i} en", e.get("en"), 46)
@@ -396,7 +406,7 @@ def check(card: dict, expr: str = "") -> list[str]:
     text("tip.big", tip.get("big"), 6); text("tip.line", tip.get("line"), 34); text("tip.sub", tip.get("sub"), 80)
     text("cta", P.get("cta"), 34)
     items("photo_queries", card.get("photo_queries"), 3)
-    english = {"hook": P.get("hook"), "meaning.line": m.get("line"), "meaning.note": m.get("note"), "vibe": P.get("vibe"), "tip": list(tip.values()), "cta": P.get("cta"),
+    english = {"hook": P.get("hook"), "meaning.line": m.get("line"), "meaning.note": m.get("note"), "origin": [*((o or {}).get("line") or []), (o or {}).get("story") or ""], "vibe": P.get("vibe"), "tip": list(tip.values()), "cta": P.get("cta"),
                "chat en": [c.get("en") for c in chat], "examples en": [e.get("en") for e in P.get("examples") or []], "caption": card.get("caption")}
     for name, v in english.items():  # 외국인이 읽는 칸: 표현과 2장 말뜻 풀이를 빼고 한글이 있으면 다시 쓴다
         t = " ".join(map(str, v)) if isinstance(v, list) else str(v or "")
@@ -429,6 +439,11 @@ def run_make(a) -> int:
         pick = verify([{"expression": a.choose, "source": "카드 만들 때 다시 검색", "evidence": ""}], env["YOUTUBE_API_KEY"], 365, plain_query=True)[0]
     manual = (getattr(a, "meaning", None) or "").strip()
     human = [{"title": "사람이 확인한 뜻 자료", "description": manual, "url": (getattr(a, "source", None) or "").strip()}] if manual else []
+    try:
+        origin = yt.origin_evidence(a.choose, env["YOUTUBE_API_KEY"])
+    except RuntimeError as e:  # 유래를 못 찾아도 카드는 만든다(4장은 느낌 장으로)
+        print("유래 검색 실패:", str(e)[:80]); origin = []
+    origin += human  # 사람이 적은 뜻 자료에 유래가 있으면 그것도 근거로 쓴다
     if pick["top_videos"]:
         evidence = [{"title": v["title"], "description": v["description"], "url": v["url"]} for v in pick["top_videos"]] + human
         evidence_source = "유튜브 " + ("풀이 영상" if pick["top_videos"][0].get("match", "제목") == "제목" else "영상 설명란") + (" + 사람 확인" if human else "")
@@ -442,7 +457,7 @@ def run_make(a) -> int:
                     if yt.nospace(c.get("clean") or c["expression"]) == yt.nospace(a.choose)), "")
     kind = "시기 단어" if decided == "시기 단어" or season_words.is_season_source(pick.get("source")) or season_words.is_season(a.choose) else "유행어"
     season_ctx = season_words.seed_of(pick.get("source", "")) or (a.choose if kind == "시기 단어" else "")
-    card, model = gemini(CARD_PROMPT.format(expr=a.choose, evidence=json.dumps(evidence, ensure_ascii=False), forbidden=FORBIDDEN,
+    card, model = gemini(CARD_PROMPT.format(expr=a.choose, origin=json.dumps([{k: v for k, v in x.items() if k != "score"} for x in origin], ensure_ascii=False), evidence=json.dumps(evidence, ensure_ascii=False), forbidden=FORBIDDEN,
                                             structure=STRUCTURE[kind], season=season_ctx), env["GEMINI_API_KEY"])
     history = [{"try": 0, "model": model, "problems": check(card, a.choose)}]
     for i in range(1, 3):  # 넘은 부분만 최대 2번 다시 쓰기
@@ -451,7 +466,7 @@ def run_make(a) -> int:
         card, model = gemini(FIX_PROMPT.format(card=json.dumps(card, ensure_ascii=False), problems="; ".join(history[-1]["problems"])), env["GEMINI_API_KEY"])
         history.append({"try": i, "model": model, "problems": check(card, a.choose)})
     status = "검사 통과" if not history[-1]["problems"] else "확인 필요(2번 고쳐도 기준 밖)"
-    out = {"expression": a.choose, "status": status, "checks": history, "evidence": evidence, "evidence_source": evidence_source, "kind": kind, "card": card,
+    out = {"expression": a.choose, "status": status, "checks": history, "evidence": evidence, "origin_evidence": origin, "evidence_source": evidence_source, "kind": kind, "card": card,
            "human_todo": ["뜻을 우리말샘·사전과 대조", "금지 주제 다시 확인", "승인 후 카드 PNG 만들고 Blotato 예약"]}
     save(run_dir / "04_카드문구.json", out)
     print(f"[{status}] {a.choose} ({card.get('romanization','')}) – 뜻 신뢰: {card.get('meaning_confidence','')}")

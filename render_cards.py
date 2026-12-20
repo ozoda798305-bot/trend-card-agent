@@ -6,7 +6,7 @@
   python3 render_cards.py 04_자료/run_<시각> --file 내사진.jpg
 
 디자인 방향(2026-12, 교수님 피드백): 귀여운 파스텔이 아니라 20~30대가 멈춰 보는 직설적인 포스터.
-  1 밈 문구 + 실제 사진 + 아주 큰 표현  2 뜻  3 채팅  4 느낌  5 예문  6 한마디 경고·팁  7 태그·저장 권유
+  1 밈 문구 + 실제 사진 + 아주 큰 표현  2 뜻  3 채팅  4 유래(근거가 없으면 느낌)  5 예문  6 한마디 경고·팁  7 태그·저장 권유
 틀은 코드가 고정하고(품질이 매번 같게), 강조색은 번호마다 돌아가며 바뀐다. AI 는 문구와 사진 후보만 맡는다.
 고정 표시: 계정 배지, 「Today's Korean #번호」, 노란색(#FFD43B).
 
@@ -87,7 +87,7 @@ def photo_tag(src: Path, focus, bw: int, bh: int, at_y: float, zoom: float = 1.0
             f'style="position:absolute;left:{left:.0f}px;top:{top:.0f}px;width:{w:.0f}px;height:{h:.0f}px;filter:contrast(1.06) saturate(1.12)"></div>')
 
 
-def build_html(card: dict, expr: str, no: int, account: str, pal: tuple, p1: tuple | None, p2: tuple | None) -> str:
+def build_html(card: dict, expr: str, no: int, account: str, pal: tuple, p1: tuple | None, p2: tuple | None, kind: str = "유행어") -> str:
     """p1(첫 장·마지막 장), p2(4장): (사진 경로, focus). 없으면 색 바탕으로 만든다."""
     P = card["poster"]; _, main, chat_bg = pal; roman = esc(card.get("romanization"))
     def t(text, cls, size, h, slot, style=""):
@@ -115,9 +115,16 @@ def build_html(card: dict, expr: str, no: int, account: str, pal: tuple, p1: tup
                  f'<small>{esc(m["en"])}</small></div></div>' if me else
                  f'<div class="msg"><div class="bub" data-slot="채팅">{esc(m["ko"])}<small>{esc(m["en"])}</small></div></div>')
     out.append(("", chat_bg, '<div class="abs" style="top:170px">' + t("When do<br>Koreans say it?", "en", 112, 250, "제목") + f'</div><div class="abs" data-flow style="top:456px">{msgs}</div>'))
-    # 4 느낌(사진 2)
-    v = P["vibe"]
-    out.append(("", "#111" if p2 else chat_bg, (photo_tag(*p2, W, H, 0.42) if p2 else f'<div class="ko abs" style="top:330px;font-size:380px;line-height:1;color:#fff;text-align:center" aria-hidden="true">ㅋㅋㅋ</div>')
+    # 4 유래: 위는 사진 2, 아래는 어디서 왔는지. 유래 근거가 없으면 느낌 장
+    v, o = P["vibe"], P.get("origin") or {}
+    if o.get("line") and o.get("story"):
+        ph = 560 if p2 else 0
+        out.append(("", chat_bg, (photo_tag(*p2, W, ph, 0.5) if p2 else "") + f'<div class="abs" style="top:{ph + 50 if p2 else 190}px">'
+            f'<span class="p" data-slot="유래 표시" style="background:#111;color:#fff;padding:8px 18px;font-size:42px">{"Why now?" if kind == "시기 단어" else "Where did it come from?"}</span><div style="height:30px"></div>'
+            + t(f'{esc(o["line"][0])}<br><span class="hl">{esc(o["line"][1])}</span>', "en", 110 if p2 else 140, 270 if p2 else 420, "유래", "line-height:1.12")
+            + '<div style="height:30px"></div>' + t(esc(o["story"]), "p", 46 if p2 else 60, 290 if p2 else 420, "유래 설명") + "</div>"))
+    else:
+        out.append(("", "#111" if p2 else chat_bg, (photo_tag(*p2, W, H, 0.42) if p2 else f'<div class="ko abs" style="top:330px;font-size:380px;line-height:1;color:#fff;text-align:center" aria-hidden="true">ㅋㅋㅋ</div>')
         + '<div class="abs" style="bottom:70px">' + t(f'<span class="hl">{esc(v[0])}</span><br><span class="hl" style="background:#fff">{esc(v[1])}</span>', "en", 128, 300, "느낌", "line-height:1.12") + "</div>"))
     # 5 예문
     ex = "".join((f'<div style="height:8px;background:#111;margin:48px 0 44px"></div>' if i else "") + t(mark(e["ko"], expr), "ko", 148, 340, "예문", "line-height:1.14")
@@ -202,7 +209,7 @@ def make_cards(run_dir: Path, uid: str = "owner", photo: dict | None = None, pho
             placed[k] = (path, ph.get("focus") or [0.5, 0.4]); used.append({k2: v for k2, v in ph.items() if k2 != "thumb"})
         except Exception as e:
             problems.append(f"사진 {k + 1} 받기 실패({type(e).__name__}) → 사진 없이 만듦")
-    problems += render(build_html(card, expr, no, account, pal, *placed), run_dir / "cards")
+    problems += render(build_html(card, expr, no, account, pal, *placed, data.get("kind", "유행어")), run_dir / "cards")
     for n, ph in ((1, placed[0]), (4, placed[1])):
         if ph and (r := dark_ratio(run_dir / "cards" / f"card-{n}.png")) > DARK_MAX:
             problems.append(f"{n}장 사진이 너무 어두움({r * 100:.0f}%) → 다른 사진 추천")

@@ -229,7 +229,7 @@ if run_dir and (run_dir / "03_AI검수.json").exists():
         source = st.text_input("출처 주소 (기사·블로그 등, 선택)")
     elif picked:
         with st.expander("뜻을 알고 있으면 적기 (선택 · 유튜브 근거가 약한 표현에 도움)"):
-            meaning = st.text_area("내가 확인한 뜻과 쓰임")
+            meaning = st.text_area("내가 확인한 뜻·쓰임·유래")
             source = st.text_input("출처 주소 (선택)")
     if not my_handle:
         st.warning("왼쪽에 내 인스타 계정을 먼저 넣으세요(카드 배지에 들어갑니다).")
@@ -259,6 +259,13 @@ if run_dir and (run_dir / "03_AI검수.json").exists():
         st.caption("무섭거나 부담스러운 사진 말고, 웃기거나 공감되는 사진을 고르세요. " + ph["log"])
         if text["card"].get("meaning_confidence") != "근거 일치":
             st.error("AI가 뜻을 확실히 확인하지 못했습니다. 위에 확인한 뜻을 적고 문구를 다시 만드세요.")
+        o = text["card"]["poster"].get("origin") or {}
+        if not o.get("story"):
+            st.warning("유래 근거를 찾지 못해 4장은 「느낌」 장으로 만듭니다. 유래를 알면 위의 뜻 칸에 적고 문구를 다시 만드세요.")
+        else:
+            st.markdown(f"4장 유래({o.get('sure', '')}): {o['story']} ([근거 영상]({o.get('source_url', '')}))")
+            if o.get("sure") == "추정":
+                st.caption("근거가 하나뿐인 유래입니다. 근거 영상을 직접 보고 확인하세요.")
         names = [f"사진 {i}" for i in range(1, len(ph["photos"]) + 1)]
         if names:
             for col, n, c in zip(st.columns(3), names, ph["photos"]):
@@ -302,7 +309,7 @@ if run_dir and (run_dir / "03_AI검수.json").exists():
 
         # ③ 승인
         st.subheader("③ 사람 확인 후 승인")
-        ok1 = st.checkbox("뜻을 사전(우리말샘 등)과 대조했다")
+        ok1 = st.checkbox("뜻을 사전(우리말샘 등)과 대조하고, 유래는 근거 영상을 확인했다")
         ok2 = st.checkbox("정치·혐오·성적 표현이 없고, 사진은 사용 허락이 있는 것이며 무섭거나 불쾌하지 않다")
         ok3 = st.checkbox("7장 모두 글자가 잘리거나 깨지지 않았다")
         st.download_button("✅ 승인 – 카드 PNG 7장 + 캡션 내려받기", zip_cards(card_dir, card),
