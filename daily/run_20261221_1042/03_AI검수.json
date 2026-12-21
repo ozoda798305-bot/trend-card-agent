@@ -1,0 +1,731 @@
+{
+ "model": "gemini-3-flash-preview",
+ "items": [
+  {
+   "expression": "엄미새",
+   "source": "유튜브 풀이 영상 제목",
+   "evidence": "요즘 신조어 9개, 몇 개나 알아?#신조어 #MZ신조어 #요즘말 #신조어퀴즈 #유행어 #엄미새 #책없쾌 #꿀이슈존",
+   "explainer_videos": 3,
+   "desc_videos": 3,
+   "season_videos": 0,
+   "views_total": 7511,
+   "verdict": "약함",
+   "top_videos": [
+    {
+     "title": "요즘 신조어 9개, 몇 개나 알아?#신조어 #MZ신조어 #요즘말 #신조어퀴즈 #유행어 #엄미새 #책없쾌 #꿀이슈존",
+     "url": "https://www.youtube.com/watch?v=aIVCOUPGY2k",
+     "description": "제목: No.16 요즘 신조어 9개, 몇 개나 알아?\n\n\"요즘 신조어 9개, 몇 개나 알아요? 😆\"\n1️⃣ 아자스 2️⃣ 야르 3️⃣ 밤티 4️⃣ 샤갈 5️⃣ 엄미새 6️⃣ 책없쾌 7️⃣ 라을라 8️⃣ 엔믹스하다 9️⃣ 억텐\n💡 언론·트렌드 매체 설명을 요약한 것이고, 예시 문장은 이해를 돕는 예입니다. 뜻과 쓰임은 시기·상황에 따라 다를 수 있어요.\n몇 개 알았는지 친구에게 보내서 테스트해 보세요! 저장해 두면 대화할 때 꺼내 보기 좋아요.\n\n#신조어 #MZ신조어 #요즘말 #신조어퀴즈 #유행어 #엄미새 #책없쾌 #꿀이슈존",
+     "views": 5997,
+     "match": "제목"
+    },
+    {
+     "title": "엄미새, 무슨 뜻인지 아세요? 엠지말투 퀴즈 11편",
+     "url": "https://www.youtube.com/watch?v=qwV6bNM4ni4",
+     "description": "요즘 신조어 다섯 개, 햄찌가 퀴즈로 알려 드려요. 엄미새, 영크크, 젬민이, 줴줴이야, 회크닉! 몇 개 맞혔는지 댓글로 알려 주세요.\n\n#엄미새 #영크크 #젬민이 #줴줴이야 #회크닉 #엠지말투 #MZ말투 #신조어 #신조어퀴즈 #유행어 #알쓸햄찌 #쇼츠",
+     "views": 1239,
+     "match": "제목"
+    },
+    {
+     "title": "엄마한테 이러면 '엄미새'라는데, 무슨 뜻일까? #Shorts",
+     "url": "https://www.youtube.com/watch?v=pybiin_btM8",
+     "description": "엄마를 너무 좋아하고 같이 노는 게 제일 재밌는 자녀가 스스로 붙이는 신조어 '엄미새'를 정리했습니다. 2025년 하반기부터 쓰였고, 아일릿 원희가 유튜브 '아이돌 인간극장'에서 밝히며 퍼졌습니다. 출처는 캐릿, 서울신문, 세계일보, 코리아중앙데일리 보도입니다.\n\n\n📚 출처\n- 캐릿 - '엄미새', '언미새' 트렌드에 주목하세요: https://www.careet.net/1910\n- 서울신문 - MZ세대 '엄미새' 열풍: https://m.seoul.co.kr/news/2026/07/09/20260709500236\n- 세계일보 - 경제 불안에 Z세대 '엄미새' 확산: https://www.segye.com/newsView/20260714513234\n- 코리아중앙데일리 - 젊은 한국인들의 새 유행, 엄마와 데이트: https://www.koreajoongangdaily.com/bilingual-news/jeolmeun-hangugindeului-sae-yuhaeng-eommawa-deiteu/12739575\n- 캐릿 - 2027 프리뷰: https://www.careet.net/2037\n\n이 영상은 인터넷 밈의 유래와 쓰임을 해설하는 교육·비평 목적의 콘텐츠입",
+     "views": 275,
+     "match": "제목"
+    }
+   ],
+   "clean": "엄미새",
+   "decision": "통과",
+   "topic": "",
+   "reason": "유튜브에서 MZ 신조어 퀴즈의 주요 소재로 다뤄지며 실제 유행어로 소개되고 있음."
+  },
+  {
+   "expression": "책없쾌",
+   "source": "유튜브 풀이 영상 제목",
+   "evidence": "요즘 신조어 9개, 몇 개나 알아?#신조어 #MZ신조어 #요즘말 #신조어퀴즈 #유행어 #엄미새 #책없쾌 #꿀이슈존",
+   "explainer_videos": 6,
+   "desc_videos": 3,
+   "season_videos": 0,
+   "views_total": 6323,
+   "verdict": "사용 확인",
+   "top_videos": [
+    {
+     "title": "요즘 신조어 9개, 몇 개나 알아?#신조어 #MZ신조어 #요즘말 #신조어퀴즈 #유행어 #엄미새 #책없쾌 #꿀이슈존",
+     "url": "https://www.youtube.com/watch?v=aIVCOUPGY2k",
+     "description": "제목: No.16 요즘 신조어 9개, 몇 개나 알아?\n\n\"요즘 신조어 9개, 몇 개나 알아요? 😆\"\n1️⃣ 아자스 2️⃣ 야르 3️⃣ 밤티 4️⃣ 샤갈 5️⃣ 엄미새 6️⃣ 책없쾌 7️⃣ 라을라 8️⃣ 엔믹스하다 9️⃣ 억텐\n💡 언론·트렌드 매체 설명을 요약한 것이고, 예시 문장은 이해를 돕는 예입니다. 뜻과 쓰임은 시기·상황에 따라 다를 수 있어요.\n몇 개 알았는지 친구에게 보내서 테스트해 보세요! 저장해 두면 대화할 때 꺼내 보기 좋아요.\n\n#신조어 #MZ신조어 #요즘말 #신조어퀴즈 #유행어 #엄미새 #책없쾌 #꿀이슈존",
+     "views": 5997,
+     "match": "제목"
+    },
+    {
+     "title": "책없쾌 = 책임 없는 쾌락, 조카는 귀엽기만 하면 끝 #신조어 #mz용어 #신조어테스트 #책없쾌",
+     "url": "https://www.youtube.com/watch?v=ySR9PYcKudY",
+     "description": "매일 신조어 1개 | 구독하고 내일 단어도 받아 보세요.\n책없쾌: 책임 없는 쾌락. 조카를 씻기고 재우는 수고 없이 귀여워만 해 주는 즐거움이에요.\n요즘은 응원팀이 아닌 야구를 부담 없이 볼 때도 써요.\n※ 영상 속 장면은 AI로 만든 연출이며 실제 인물이 아닙니다.\n#신조어 #mz용어 #신조어테스트 #책없쾌",
+     "views": 218,
+     "match": "제목"
+    },
+    {
+     "title": "[25편] 책없쾌 뜻, 남의 강아지가 왜 제일 귀여울까? #shorts #25",
+     "url": "https://www.youtube.com/watch?v=YIbgQ6KLVLI",
+     "description": "조카는 귀여운데 왜 집에 가면 더 좋을까요?\n책없쾌는 책임 없는 쾌락의 줄임말이에요.\n부담 없이 즐거움만 누리는 상태를 말해요.\n여러분의 책없쾌는 뭐예요?\n※ AI 나레이션·일러스트를 사용했어요.\n#책없쾌 #요즘말 #신조어 #shorts #25\n매일 아침·점심 요즘말, 저녁 실화 올려요. 구독하면 내일 편 놓치지 않아요.\n책임 없는 달콤한 한 입 👉 살떡쿵 찹쌀떡 모찌 쫀득크림 6종 세트 · 12,100원\nhttps://link.coupang.com/a/jvctRNRoAe\n이 영상은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+     "views": 77,
+     "match": "제목"
+    }
+   ],
+   "clean": "책없쾌",
+   "decision": "통과",
+   "topic": "",
+   "reason": "책임 없는 쾌락의 줄임말로 조카를 돌보는 상황이나 야구 관람 시의 즐거움을 뜻하는 신조어로 확인됨."
+  },
+  {
+   "expression": "킹받네",
+   "source": "유튜브 풀이 영상 제목",
+   "evidence": "신조어 뜻 10가지, 손주가 \"킹받네\" 하면? 요즘 손주들 말 (국립국어원 우리말샘) #Shorts #신조어",
+   "explainer_videos": 7,
+   "desc_videos": 6,
+   "season_videos": 0,
+   "views_total": 10904,
+   "verdict": "사용 확인",
+   "top_videos": [
+    {
+     "title": "MZ 말투 배운 부장님 ㅋㅋㅋ \"킹받네\" 뜻을 몰랐다 #shorts #드리미나",
+     "url": "https://www.youtube.com/watch?v=YSSYJo13cYY",
+     "description": "MZ 말투 배운 부장님 😂 \"킹받네\" 뜻을 몰랐던 결과 ㅋㅋㅋ\n《부장님을 피할 수 없어》 EP.04 — 여러분 회사 부장님은 어떤 MZ 말 써요? 댓글로 알려주세요 👇\n\n드리미나 베이직 플랜 한 달 단돈 409원 🔥 지금 바로 프로필 링크를 클릭하세요.\n이 영상은 노트북으로 드리미나 웹사이트에서 제작된 영상이에요. 댓글에 '드리미나'라고 남겨주시면 DM으로 링크 보내드릴게요!\n\n#드리미나 #드리미나크리에이터 #dreaminacanvas #AI드라마 #MZ말투 #직장인 #MZ세대 #점심",
+     "views": 3111,
+     "match": "제목"
+    },
+    {
+     "title": "'킹받네' 무슨 뜻일까요? 손주가 쓰는 요즘 말 5개 #shorts",
+     "url": "https://www.youtube.com/watch?v=c4auts6ir7k",
+     "description": "1. 킹받네 = 엄청 약 오르네  예) \"숙제 또 있어? 킹받네\"\n2. 오운완 = 오늘 운동 완료  예) 운동 인증 사진에 붙여요\n3. 갓생 = 부지런하고 알찬 삶  예) \"새해엔 갓생 살자\"\n4. 스불재 = 스스로 불러온 재앙  예) 내가 자초한 일\n5. 내또출 = 내일 또 출근  예) 퇴근길 한숨 섞인 말\n\n저장해 두고 한 번 더 보세요.\n#신조어 #요즘말 #우리말 #shorts",
+     "views": 2309,
+     "match": "제목"
+    },
+    {
+     "title": "신조어 뜻 10가지, 손주가 \"킹받네\" 하면? 요즘 손주들 말 (국립국어원 우리말샘) #Shorts #신조어",
+     "url": "https://www.youtube.com/watch?v=HoTqzHbUon8",
+     "description": "킹받네, 갓생, 얼죽아, 알잘딱깔센… 손주들이 쓰는 말, 몇 개나 아세요? 국립국어원 우리말샘 뜻풀이로 정리했어요.\n출처: 국립국어원 우리말샘, 이투데이 브라보마이라이프 '요즘말 사전'(2026.8.17)\n#신조어 #손주 #요즘말 #줄임말 #복정답",
+     "views": 1853,
+     "match": "제목"
+    }
+   ],
+   "clean": "킹받네",
+   "decision": "통과",
+   "topic": "",
+   "reason": "엄청 약 오른다는 뜻의 MZ 말투로 국립국어원 우리말샘에도 언급될 만큼 널리 쓰이는 유행어임."
+  },
+  {
+   "expression": "영포티",
+   "source": "유튜브 풀이 영상 제목",
+   "evidence": "영포티 vs 늙ㅋㅋ, 요즘 2030이 쓰는 말 무슨 뜻일까? #Shorts",
+   "explainer_videos": 9,
+   "desc_videos": 5,
+   "season_videos": 0,
+   "views_total": 253805,
+   "verdict": "사용 확인",
+   "top_videos": [
+    {
+     "title": "\"어차피 그들도 늙어요. 하지만...\" 영포티 조롱하는 뜻밖의 이유 (Ft.긁히는 이유 포함😤) | 💡지식의발견",
+     "url": "https://www.youtube.com/watch?v=NwygwWB7RyE",
+     "description": "00:00 인트로\n00:50 여보세요 나 영포티인데📞\n01:30 우리가 왜 싫은 거니 왜⁉️\n02:44 지금 40대 특) 어중간함?\n03:20 지금 40대 특) 풍요로움?\n04:28 근데 왜 ‘아이폰’ 금지인 건지🤳🏻\n05:51 하여튼 “처음 있는 일”\n06:22 어려보이려고 산 옷 아니에요ㅠㅠ\n06:51 “실제로 20% 어려보이려고 합니다”\n08:17 낀 세대+완충지대=욕받이(?)\n09:04 그들도 10년 후엔 40대가 됩니다\n09:58 결국은 ‘세대 갈등’\n11:11 결국은 대화가 필요해🎶\n\n“2030이 생각했을 때는\n힘은 다 가지고 있고 유능하고\n그런데 따뜻한 척하고 2030에 친밀한 척합니다.\n소프트 꼰대라고 생각하는 겁니다.\n86세대와 2030사이에서\n40대가 완충지대라고 볼 수가 있는데\n이런 세대 간의 갈등도 사실은\n40대가 다 받아내고 있다고 볼 수가 있습니다”\n\n임명호 / 단국대 심리치료학과 교수\n\n#영포티 #40대 #2030 #세대갈등 #소프트꼰대 #임명호 #최재영 #지식의발견\n\n(진행 : 최재영, 작가 : 박정례 이세미, 편집 : 김복형 김민지, 촬영 : 김상윤, CG : 장지혜, 제작 : 디지털뉴스부)\n\n▶지식의 발견 인스타그램 https",
+     "views": 200512,
+     "match": "제목"
+    },
+    {
+     "title": "영포티 뜻을 몰랐던 수지 실장님",
+     "url": "https://www.youtube.com/watch?v=kJ0nmQz1dSs",
+     "description": "아름다움을 파는 강남의 한 피부과. 늘 웃고 있지만, 누구보다 치열하다. 웃는 얼굴 뒤 숨겨진 욕망과 기싸움. 여우들의 살벌한 스마일 전쟁이 펼쳐지는 메디컬 오피스 코미디.\n\n#김원훈 #이수지 #지예은 #김규원 #공민정 #쿠팡플레이 #스마일클리닉 #GxoC7",
+     "views": 24264,
+     "match": "제목"
+    },
+    {
+     "title": "40대는 성수동·후드티 금지… '영포티' 조롱밈 나왔다 [자막뉴스] / 채널A",
+     "url": "https://www.youtube.com/watch?v=HYLSZ1K89lI",
+     "description": "최근 40대 이상이 입지 말아야 할 옷과 가지 않아야 되는 장소, 또 쓰지 말아야할 물건 등을 정리한 이른바 '40대 이상 금지 목록'이 SNS상에서 퍼지고 있습니다. 이 내용, 자막뉴스로 확인해보시죠. \n\n#영포티 #더현대 #현백코어 #유니클로 #성수동 #성수코어 #살로몬\n　\nCopyright Ⓒ 채널A. All rights reserved. 무단 전재, 재배포 및 AI학습 이용 금지",
+     "views": 24117,
+     "match": "제목"
+    }
+   ],
+   "clean": "영포티",
+   "decision": "통과",
+   "topic": "",
+   "reason": "젊게 사는 40대를 뜻하는 말에서 최근에는 조롱 섞인 밈으로도 소비되는 화제의 유행어임."
+  },
+  {
+   "expression": "늙ㅋㅋ",
+   "source": "유튜브 풀이 영상 제목",
+   "evidence": "영포티 vs 늙ㅋㅋ, 요즘 2030이 쓰는 말 무슨 뜻일까? #Shorts",
+   "explainer_videos": 1,
+   "desc_videos": 0,
+   "season_videos": 0,
+   "views_total": 1310,
+   "verdict": "약함",
+   "top_videos": [
+    {
+     "title": "영포티 vs 늙ㅋㅋ, 요즘 2030이 쓰는 말 무슨 뜻일까? #Shorts",
+     "url": "https://www.youtube.com/watch?v=xM9jXhbIloQ",
+     "description": "영포티와 늙ㅋㅋ, 이름은 비슷한데 뜻은 정반대예요.\n\n영포티는 원래 '젊은 감각으로 사는 멋진 마흔 살'이라는 긍정적인 말이었어요. 그런데 요즘은 유행템 풀착장하고 \"나 아직 스무 살 같지?\" 하는 쪽으로도 쓰입니다. 센스 있으면 멋이고, 과하면 '스윗 영포티'라는 농담이 붙죠.\n\n늙ㅋㅋ(늙크크)는 아이돌 코르티스의 '영크크(영 크리에이터 크루)'에서 나온 반대말로, 올해 퍼진 신조어예요. 유행어를 몰라 \"그게 뭔데?\" 하다가 \"에이, 나 이제 늙ㅋㅋ인가 봐\" 하고 쿨하게 인정하는 태도입니다.\n\n억지로 따라가다 영포티 소리 듣느니, 모르면 쿨하게 웃어넘기는 쪽이 더 멋지지 않나요? 여러분은 어느 쪽인가요?\n#Shorts #영포티 #늙ㅋㅋ #늘크크 #신조어 #요즘유행어 #2030",
+     "views": 1310,
+     "match": "제목"
+    }
+   ],
+   "clean": "늙ㅋㅋ",
+   "decision": "통과",
+   "topic": "",
+   "reason": "영포티와 대비되어 2030 세대가 사용하는 신조어로 유튜브에서 그 의미가 풀이되고 있음."
+  },
+  {
+   "expression": "밤티",
+   "source": "유튜브 풀이 영상 제목",
+   "evidence": "밤티가 뭐야? 😳 요즘 10대 신조어 5가지",
+   "explainer_videos": 22,
+   "desc_videos": 1,
+   "season_videos": 0,
+   "views_total": 155772,
+   "verdict": "사용 확인",
+   "top_videos": [
+    {
+     "title": "'이서진 밤티~🌰' 뜻 모르는 이서진 놀리는 #한지민 #이서진 #그냥사람친구 #제작발표회 #shorts",
+     "url": "https://www.youtube.com/watch?v=y338aeBiokg",
+     "description": "'이서진 밤티~🌰' 뜻 모르는 이서진 놀리는 #한지민 #이서진 #그냥사람친구 #제작발표회 #shorts",
+     "views": 65017,
+     "match": "제목"
+    },
+    {
+     "title": "밤티가 무슨 뜻인지 몰랐던 진영ㅋㅋ",
+     "url": "https://www.youtube.com/watch?v=HeJjca-Ezl4",
+     "description": "#100일의거짓말 #히데오 #박진영 #갓세븐 #진영 #kpop #아이돌",
+     "views": 49523,
+     "match": "제목"
+    },
+    {
+     "title": "'그사친' 한지민, 이서진이 '밤티'인 이유? \"밤티 뜻을 모르는 것부터..\" [비하인드][4K] #그냥사람친구 #한지민 #이서진",
+     "url": "https://www.youtube.com/watch?v=RsL0B74yYR0",
+     "description": "[비하인드=김태석기자] 이서진, 한지민, 김용건, 박정수, 몬스타엑스 주헌, 트와이스 정연이 11월 26일 서울 구로구 더링크서울에서 열린 tvN '그냥사람친구' 제작발표회에 참석했다.\n\n'그사친'은 연예계 대표 남사친, 여사친인 이서진, 한지민, 김용건, 박정수, 몬스타엑스 주헌, 트와이스 정연이 도합 85년의 우정을 기념하기 위해 떠나는 여행에서 자유롭게 즐기며 다양한 주제로 토크를 나누는 프로그램으로, 오는 11월 27일 첫 방송된다.\n\n[영상=비하인드DB]\n\n#그냥사람친구 #이서진 #한지민 #김용건 #박정수 #몬스타엑스 #주헌 #트와이스 #정연 #유정연 #그사친 #남사친 #여사친 #KPOP #IDOL #아이돌 #패션 #스타일 #Fashion #Style #비하인드 #BEHIND\n\n비하인드(BEHIND)\n⧈ 홈페이지 : www.behindpress.com\n⧈ Youtube : https://www.youtube.com/@behindofficial\n⧈ Instagram : https://www.instagram.com/behindpress/\n⧈ Naver TV : https://tv.naver.com/behindpick\n⧈ 제보 : jebo.behind@",
+     "views": 19810,
+     "match": "제목"
+    }
+   ],
+   "clean": "밤티",
+   "decision": "통과",
+   "topic": "",
+   "reason": "10대들이 사용하는 신조어로 소개되며 연예인 관련 영상에서도 언급되는 유행어임."
+  },
+  {
+   "expression": "젬민이",
+   "source": "유튜브 풀이 영상 제목",
+   "evidence": "2026 신조어 테스트 | 요즘 애들 말 몇 개나 알아? (젬민이·밤티·동결건조)",
+   "explainer_videos": 4,
+   "desc_videos": 5,
+   "season_videos": 0,
+   "views_total": 2323,
+   "verdict": "약함",
+   "top_videos": [
+    {
+     "title": "2026 신조어 테스트 | 요즘 애들 말 몇 개나 알아? (젬민이·밤티·동결건조)",
+     "url": "https://www.youtube.com/watch?v=DxVJ25IDJjo",
+     "description": "요즘 애들 말, 뜻은 알고 써? 2026년 최신 신조어 3개 퀴즈.\n몇 개 맞혔는지 댓글로 알려줘! #신조어 #2026신조어 #요즘애들말 #퀴즈 #쇼츠\n#신조어 #신조어퀴즈 #MZ언어 #젬민이 #밤티 #동결건조 #퀴즈쇼츠 #Shorts",
+     "views": 1293,
+     "match": "제목"
+    },
+    {
+     "title": "구남매 신조어 풀이 11 #젬민이 #제미나이 #Gemini #AI중독 #남자친구 #여자친구 #연애공감 #커플티키타카 #신조어 #숏폼 #구나은 #구동은",
+     "url": "https://www.youtube.com/watch?v=n9-yd2UOuZ4",
+     "description": "잼민이를 단순히 어린아이를 뜻하는 말이 아니라, 장난스럽고 철없는 행동을 하는 사람을 놀리는 인터넷 표현으로 활용하는 코미디 구성입니다.",
+     "views": 1011,
+     "match": "제목"
+    },
+    {
+     "title": "감다뒤? 젬민이? 늙크크·오비·야르 — 요즘 신조어 6개, 어른용 정리",
+     "url": "https://www.youtube.com/watch?v=NbFWMDf6f-I",
+     "description": "회의가 끝나고 후배가 \"야르\"라고 했는데, 저만 못 알아들었습니다.\n요즘 가장 자주 들리는 말 여섯 개를 뜻과 어원, 실제 대화, 어른이 쓰는 법까지 3분에 정리했습니다.\n\n00:00 \"야르\"가 안 들리는 회의\n00:27 1장 · 카톡과 SNS에서 — 늙크크, 감다뒤\n01:22 2장 · 아이들 화면 속 — 로블록스 오비, 젬민이\n02:16 3장 · 매장과 감탄사 — 야르, 다이소 신상\n03:10 마무리 · 어른이 쓰는 법 세 가지\n\n· 늙크크: '영크크(Young Creator Crew)'의 반대말, 유행에 뒤처진 사람을 놀리듯 이르는 말\n· 감다뒤: '감이 다 뒤졌다' — 센스와 트렌드 감각이 떨어졌다는 뜻\n· 오비: 로블록스의 장애물 점프 맵(Obstacle course)\n· 젬민이: 초등학생을 낮잡아 이르던 '잼민이'에서, 구글 AI '제미나이'를 부르는 별명으로 확장\n· 야르: 기분이 최고일 때 내는 감탄사, 2000년대 초 유행어의 재유행\n· 다이소 신상: 가성비 좋은 새 물건, '레전드'는 가격 대비 성능이 뛰어난 물건\n\n※ 이 영상은 AI 생성 이미지와 음성으로 제작되었습니다. 투자·구매 권유가 아닙니다.\n\n구독과 알림 설정 → https://w",
+     "views": 12,
+     "match": "제목"
+    }
+   ],
+   "clean": "젬민이",
+   "decision": "통과",
+   "topic": "",
+   "reason": "잼민이에서 파생되어 철없는 행동을 하는 사람을 놀리는 인터넷 신조어로 활용됨."
+  },
+  {
+   "expression": "동결건조",
+   "source": "유튜브 풀이 영상 제목",
+   "evidence": "2026 신조어 테스트 | 요즘 애들 말 몇 개나 알아? (젬민이·밤티·동결건조)",
+   "explainer_videos": 2,
+   "desc_videos": 11,
+   "season_videos": 0,
+   "views_total": 1331,
+   "verdict": "약함",
+   "top_videos": [
+    {
+     "title": "2026 신조어 테스트 | 요즘 애들 말 몇 개나 알아? (젬민이·밤티·동결건조)",
+     "url": "https://www.youtube.com/watch?v=DxVJ25IDJjo",
+     "description": "요즘 애들 말, 뜻은 알고 써? 2026년 최신 신조어 3개 퀴즈.\n몇 개 맞혔는지 댓글로 알려줘! #신조어 #2026신조어 #요즘애들말 #퀴즈 #쇼츠\n#신조어 #신조어퀴즈 #MZ언어 #젬민이 #밤티 #동결건조 #퀴즈쇼츠 #Shorts",
+     "views": 1293,
+     "match": "제목"
+    },
+    {
+     "title": "손주가 '엄마를 동결건조하고 싶어' 하면? 사랑한다는 뜻이에요 | 손주랑 친해지기",
+     "url": "https://www.youtube.com/watch?v=Agg-FUYAXds",
+     "description": "안녕하세요, 친절한 손녀예요! 손주가 '엄마(할머니)를 동결건조하고 싶어'라고 하면 무슨 뜻일까요?\n\n· 동결건조 = 너무 아끼고 사랑해서 지금 모습 그대로 간직하고 싶다는 마음을 담은 표현\n· 언뜻 불효처럼 들리지만 사랑을 표현하는 요즘 말이에요\n(출처: 트렌드어워드 '2026 신조어 테스트')\n\n\"나도 우리 손주 동결건조하고 싶다~\" 하고 답해 주세요 😊\n\n친절한 손녀가 매주 쉬운 생활 꿀팁 알려드려요!\n배경음악: Holding Hands - Jeremy Korpas (YouTube 오디오 보관함)\n#동결건조 #손주랑친해지기 #요즘말 #신조어 #친절한손녀씨 #shorts",
+     "views": 38,
+     "match": "제목"
+    }
+   ],
+   "clean": "동결건조",
+   "decision": "통과",
+   "topic": "",
+   "reason": "너무 아끼고 사랑해서 지금 모습 그대로 간직하고 싶다는 의미를 담은 최신 신조어로 확인됨."
+  },
+  {
+   "expression": "손민수",
+   "source": "유튜브 풀이 영상 제목",
+   "evidence": "손민수, 무슨 뜻인지 아세요? 엠지말투 퀴즈 19편",
+   "explainer_videos": 2,
+   "desc_videos": 3,
+   "season_videos": 0,
+   "views_total": 1396,
+   "verdict": "약함",
+   "top_videos": [
+    {
+     "title": "손민수, 무슨 뜻인지 아세요? 엠지말투 퀴즈 19편",
+     "url": "https://www.youtube.com/watch?v=bmDtjnjH8VE",
+     "description": "요즘 신조어 다섯 개, 햄찌가 퀴즈로 알려 드려요. 손민수, 억텐, 알빠노, 오운완, 저속노화! 몇 개 맞혔는지 댓글로 알려 주세요.\n\n#손민수 #억텐 #알빠노 #오운완 #저속노화 #엠지말투 #MZ말투 #신조어 #신조어퀴즈 #유행어 #알쓸햄찌 #쇼츠",
+     "views": 1291,
+     "match": "제목"
+    },
+    {
+     "title": "손민수하다 뜻은?",
+     "url": "https://www.youtube.com/watch?v=h2kTbSp-Zx8",
+     "description": "#줄임말 #유행어 #손민수하다 #shorts",
+     "views": 105,
+     "match": "제목"
+    }
+   ],
+   "clean": "손민수",
+   "decision": "통과",
+   "topic": "",
+   "reason": "누군가의 행동이나 아이템을 따라 하는 것을 뜻하는 유행어로 퀴즈 영상 등에서 꾸준히 다뤄짐."
+  },
+  {
+   "expression": "이런 선택 을 해버 려",
+   "source": "구글 트렌드",
+   "evidence": "이런 선택 을 해버 려 밈",
+   "seed": "밈",
+   "explainer_videos": 2,
+   "desc_videos": 2,
+   "season_videos": 0,
+   "views_total": 1344,
+   "verdict": "약함",
+   "top_videos": [
+    {
+     "title": "난 여기서 이런 선택을 해버려 뜻, 어디서 나온 말?",
+     "url": "https://www.youtube.com/watch?v=WbR4VhSsSmw",
+     "description": "'난 여기서 이런 선택을 해버려' 뜻과 어디서 나온 말인지 짧게 풀어요.\n\n화면의 영상·글 화면의 권리는 각 권리자에게 있으며 해설을 위해 짧게 인용했습니다. 협찬을 받지 않았습니다. 권리자 요청이 있으면 바로 조치합니다.\n\n화면 출처\n- 710house 공식 '방송에서 편집으로 주작하는 법' https://www.youtube.com/shorts/EGBG1uEet-o\n- 710house 공식 '어차피 편집으로 살리면 돼 | 예능의 기원 EP.2' https://www.youtube.com/watch?v=8a3TCVRlGoM\n- 710house 공식 '주작 예능은 어떻게 시작되는가? | 예능의 기원 EP.1' https://www.youtube.com/watch?v=bTOcAsjeEDc\n- Trend A Word #662 2026-11-23 https://maily.so/trendaword/posts/x1zg6g29rqg\n\n화면의 만화 그림은 AI로 만들었고, 내레이션은 AI 합성 음성입니다.\n이 원고는 AI의 도움을 받아 작성하였습니다.\n\n#이런선택을해버려 #예능의기원 #페이크다큐 #Shorts",
+     "views": 870,
+     "match": "제목"
+    },
+    {
+     "title": "난 여기서 이런 선택을 해버려, 이 유행어의 정체 #Shorts",
+     "url": "https://www.youtube.com/watch?v=mLcjrg7cmzU",
+     "description": "방송 PD들이 직접 출연하는 가짜 다큐 웹예능 '예능의 기원'에서 나온 유행어 '난 여기서 이런 선택을 해버려'의 뜻과 유래, 퍼진 이유를 정리했습니다. 편집 쇼츠는 약 790만 회 조회됐고, 사실은 연출된 코미디라는 반전도 있습니다. 출처: 캐릿, 반론보도닷컴, 710house 유튜브.\n\n\n📚 출처\n- 캐릿 - 예능의 기원 밈 소개: https://www.careet.net/2057\n- 반론보도닷컴 - 예능의 기원 보도: https://www.banronbodo.com/news/articleView.html?idxno=33473\n- 방송에서 편집으로 주작하는 법 (710house 쇼츠): https://www.youtube.com/shorts/EGBG1uEet-o\n- 어차피 편집으로 살리면 돼 | 예능의 기원 EP.2: https://www.youtube.com/watch?v=8a3TCVRlGoM\n- 자막 때문에 나락간 예능 | 예능의 기원 EP.3: https://www.youtube.com/watch?v=YxLFwkLUJRA\n\n이 영상은 인터넷 밈의 유래와 쓰임을 해설하는 교육·비평 목적의 콘텐츠입니다. 출처 표기된 짤·클립의 저작권은 각 창작자에게 있",
+     "views": 474,
+     "match": "제목"
+    }
+   ],
+   "clean": "이런 선택을 해버려",
+   "decision": "통과",
+   "topic": "",
+   "reason": "웹예능에서 유래하여 높은 조회수를 기록하며 널리 퍼진 유행어 문구임."
+  },
+  {
+   "expression": "이장님",
+   "source": "구글 트렌드",
+   "evidence": "이장님 밈",
+   "seed": "밈",
+   "explainer_videos": 0,
+   "desc_videos": 2,
+   "season_videos": 0,
+   "views_total": 45038,
+   "verdict": "쓰임 없음",
+   "top_videos": [
+    {
+     "title": "[SUB] EP.82-1. CRAVITY | 이 마을에서는 이장님이 크래비티임 [크크 투어 : 크래비티 크리스마스 파티]🎄 1탄 [4K]",
+     "url": "https://www.youtube.com/watch?v=WRLEHqN8hgY",
+     "description": "#크래비티 #IDOL1N2D #돌박이일\n#돌박2일 #IDOL1N2D\n\n러비티가 기다려온 연말 선물🎁\n🎉돌박 + 크래비티 = 돌박비티🎉\n돌박이일 씹어 먹으러 온 #CRAVITY\n\n크래비티를 위해 준비된 스페셜 크리스마스 파티🥳\n하지만.. 원진 팀 VS 형준 팀 대결에서\n승리하는 팀만 파티를 즐길 수 있다?!\n\n팀을 나누는 방식도 크래비티 맞춤형!\n✨🕺댄.스.신.고.식🕺✨\n모든 멤버들은 각자만의 댄스신고식으로\n리더들에게 각자의 매력을 어필해야 한다!\n\n섹                                       도\n      난리났다! 크래비티 가문\n시                                       발\n\n(그런데.. 저희도 이런 일들이 생길 줄 몰랐거든요..)\n\n\n🎄'크크 투어' 첫 번째 미션 [당연하지]\n원진 팀 VS 형준 팀의 자존심이 걸린 대결!!\n뿐만 아니라 크래비티의 은밀한 사생활과(?)\n따뜻한 우정(?), 그리고 케미까지 확인하게 되었는데..\n\n\n#돌박이일 EP.82-1 #크래비티\n[크크 투어 : 크래비티 크리스마스 파티]🎄\n12월 20일 오후 8시 최초 공개!\n\n#CRAVITY #크래비티\n#돌박2일 #IDOL1N2D\n",
+     "views": 43862,
+     "match": "설명란"
+    },
+    {
+     "title": "이 마을에서는 꼬사가 이장님임 #shorts",
+     "url": "https://www.youtube.com/watch?v=nB23EK8jlmc",
+     "description": "#shorts 이장님이 울기 전에는 아무도 먼저 못 웁니다. 그런데 이장님이 늦잠을 잔다면?\n\n[판정 기록]\n1. 한 실험에서 수탉을 네 마리씩 지켜봤더니, 서열 1등이 거의 늘 먼저 울었어요\n2. 나머지는 서열 순서대로 따라 울었어요\n3. 1등을 빼자, 이번엔 2등이 거의 늘 먼저 울었어요\n→ 판정: 꼬사는 가짜 이장, 대기 번호 5번\n\n한 품종의 수탉으로 한 실험이라 모든 닭이 똑같다는 뜻은 아니에요.\n그림은 AI 이미지로 만든 만화예요.\n\n참고: Shimmura·Ohashi·Yoshimura(2015) Scientific Reports 5, 11683 'The highest-ranking rooster has priority to announce the break of dawn'.\n\n━━━━━━━━━━\n🧠 유진이의 머릿속 — 엉뚱한 질문을 숫자와 과학으로 풀어 보는 채널\n보고 싶은 대결이나 궁금한 질문은 댓글로 남겨 주세요!\n#유진이의머릿속 #누가이길까",
+     "views": 1176,
+     "match": "설명란"
+    }
+   ],
+   "clean": "이장님",
+   "decision": "빼기",
+   "topic": "",
+   "reason": "특정 아이돌 콘텐츠의 제목이나 일반적인 단어의 의미로 사용될 뿐 유행어나 시기 화제어로 보기 어려움."
+  },
+  {
+   "expression": "한준호",
+   "source": "구글 트렌드",
+   "evidence": "한준호 밈",
+   "seed": "밈",
+   "explainer_videos": 12,
+   "desc_videos": 6,
+   "season_videos": 0,
+   "views_total": 713990,
+   "verdict": "사용 확인",
+   "top_videos": [
+    {
+     "title": "\"한준호, 장관 자격 있다\"…이진숙 발언 무슨 뜻?",
+     "url": "https://www.youtube.com/watch?v=UhHiiitlsWw",
+     "description": "✔중앙일보 구독하기 https://www.youtube.com/c/JoongAngIlbo?sub_confirmation=1\n\n국민의힘 이진숙 의원이 12일 울산에서 열린 '조희대 대법원장 탄핵·이재명 재판취소 규탄대회'에 참석해 \"이재명 대통령 밑에서 장관하려면 사기, 거짓말 실력이 뛰어나야 한다\"며 이 대통령과 한준호 행안부 장관 후보자를 겨냥했다. \n\n#이진숙 #한준호 #이재명",
+     "views": 244717,
+     "match": "제목"
+    },
+    {
+     "title": "[🔴이슈를 켜라] [LIVE] 친명마저 외면? \"한준호 임명, 李 뜻 다 이해하진 못하겠다\"/ 채널A",
+     "url": "https://www.youtube.com/watch?v=x11ExiY2DGU",
+     "description": "범여권은 물론 더불어민주당 내에서 한준호 행정안전부 장관 임명에 대한 우려가 쏟아지고 있습니다.\n\n친명계로 꼽히는 임문영 민주당 의원은 \"아직은 비난과 실망을 감수하고 임명을 감행한 대통령의 뜻을 다 이해하지는 못하겠다\"며 의문을 표했습니다.\n\n신장식 조국혁신당 대표 역시 \"인사의 기준이 뭔지에 대한 신뢰가 굉장히 많이 훼손됐다고 본다\"며 한 장관 임명으로 불신을 자초했다고 지적했습니다.\n\n#한준호 #이재명 #민주당 #친명\n\nCopyright Ⓒ 채널A. All rights reserved. 무단 전재, 재배포 및 AI학습 이용 금지\n\n[채널A 뉴스·시사 프로그램｜유튜브 라이브 방송시간]\n\n〈평일〉\n08시 00분 라디오쇼 정치시그널 (유튜브 라이브)\n08시 50분 김진의 돌직구 쇼\n10시 30분 김진의 더라방 (유튜브 라이브)\n12시 00분 뉴스A 라이브\n17시 10분 뉴스TOP10\n19시 00분 뉴스A\n21시 00분 뉴스A CITY LIVE\n\n〈주말〉\n17시 10분 뉴스TOP10\n18시 25분 뉴스A\n\n#채널A뉴스 #이슈를켜라 #실시간 #다시보기\n\n▷ 공식 홈페이지 http://www.ichannela.com\n▷ 공식 페이스북 https://www.face",
+     "views": 134847,
+     "match": "제목"
+    },
+    {
+     "title": "'민심 수용'하라는 친명 한준호 사퇴하란 뜻?  #뉴스A라이브 #채널A",
+     "url": "https://www.youtube.com/watch?v=9J3rjfk9RDU",
+     "description": "[뉴스A라이브]\n'민심 수용'하라는 친명 한준호 사퇴하란 뜻? \n\n#한준호 #행안부장관 #임명 #이재명 #지지율 #하락 #더불어민주당 #여당 #김영진 #민심 #우려 #수용 #자세 #필요 #박성준 #역량 #충분 #정치력 #돌파력 ##채널A #뉴스A라이브 \n\nCopyright Ⓒ 채널A. All rights reserved. 무단 전재, 재배포 및 AI학습 이용 금지",
+     "views": 90437,
+     "match": "제목"
+    }
+   ],
+   "clean": "한준호",
+   "decision": "빼기",
+   "topic": "정치",
+   "reason": "정치인 및 정치적 상황과 관련된 인물 이름이므로 금지 주제에 해당함."
+  },
+  {
+   "expression": "크리스마스",
+   "source": "시기 단어(달력)",
+   "evidence": "12월 달력",
+   "explainer_videos": 13,
+   "desc_videos": 19,
+   "season_videos": 43,
+   "views_total": 19833,
+   "verdict": "화제 확인",
+   "top_videos": [
+    {
+     "title": "평생 인사하면서도 몰랐던 \"메리 크리스마스\"의 뜻 세 가지 | X는 예수님을 지운 글자가 아닙니다",
+     "url": "https://www.youtube.com/watch?v=2VYmRC2qqDc",
+     "description": "성탄절마다 건네는 인사, 메리 크리스마스. 이 짧은 말에 담긴 뜻 세 가지입니다.\n\n· 크리스마스라는 이름 속에 계신 예수님 (누가복음 2:11)\n· X는 예수님을 지운 글자가 아니라 그리스도의 첫 글자\n· 형편이 아니라 그분이 오셔서 기쁜 날 (누가복음 2:10, 2:20)\n\n이번 성탄에는 기쁜 일이 없다는 분께 먼저 인사해 보세요. 메리 크리스마스.\n화면의 말씀은 개역한글을 바탕으로 쉬운 말로 다듬은 것입니다.\n\n#메리크리스마스 #성탄절 #크리스마스 #성경 #말씀",
+     "views": 10140,
+     "match": "제목"
+    },
+    {
+     "title": "크리스마스와 성탄절 원래 뜻이 완전히 다르다고?",
+     "url": "https://www.youtube.com/watch?v=9vGBYarn9X8",
+     "description": "매년 12월이면 습관처럼 주고받는 크리스마스와 성탄절 인사가 사실 전혀 다른 어원에서 출발했다는 사실을 알고 계셨나요?\n거룩한 탄생을 뜻하는 한자어 성탄절과 그리스도께 드리는 예배라는 뜻의 영어 크리스마스 속에 담긴 진짜 의미를 40초 만에 짚어드립니다.\n화려한 불빛과 선물 속에서도 이 날의 주인공이신 예수님께 진정한 경배를 올려드리는 복된 계절이 되기를 소망합니다.\n\n#올리브유 #크리스마스어원 #성탄절뜻 #성경용어 #성탄절 #기독교쇼츠 #말씀묵상",
+     "views": 2195,
+     "match": "제목"
+    },
+    {
+     "title": "크리스마스, 원래 무슨 뜻일까? 🎄 알고 나면 달라지는 성탄절 #크리스마스 #성경",
+     "url": "https://www.youtube.com/watch?v=dczWOAc3OfU",
+     "description": "크리스마스(Christmas)는 '그리스도(Christ)'와 '예배(mass)'가 합쳐진 말로, 그리스도를 예배하는 날이라는 뜻입니다. 우리말로는 거룩한 분이 태어나신 날, 성탄절이라고 부르지요.\n\n성경에는 예수님이 태어나신 날짜가 나오지 않습니다. 교회는 4세기 무렵부터 12월 25일을 성탄절로 정해 함께 기념해 왔습니다. 날짜보다 중요한 것은, 그분이 정말로 우리에게 오셨다는 사실입니다.\n\n📖 누가복음 2장 11절\n「오늘날 다윗의 동네에 너희를 위하여 구주가 나셨으니 곧 그리스도 주시니라」\n천사가 목자들에게 전한 이 소식에서 가장 따뜻한 말은 \"너희를 위하여\"입니다. 성탄은 먼 옛날의 이야기가 아니라, 바로 오늘 이 말씀을 듣는 당신을 위해 오신 날입니다.\n\n여러분에게 크리스마스는 어떤 날인가요? 댓글로 나눠 주세요.\n▶ 크리스마스 밤에 듣는 2시간 말씀은 말씀베개 채널에서 들으실 수 있습니다.\n\n※ 「」 구절은 개역한글 성경입니다.\n배경음: 피아노 캐럴 편곡 / Salamander Grand Piano (CC BY 3.0) · 그림: AI로 그린 그림입니다.",
+     "views": 1383,
+     "match": "제목"
+    }
+   ],
+   "clean": "크리스마스",
+   "decision": "시기 단어",
+   "topic": "",
+   "reason": "12월을 대표하는 기념일로 그 유래와 의미에 대한 관심이 높은 시기 단어임."
+  },
+  {
+   "expression": "연말",
+   "source": "시기 단어(달력)",
+   "evidence": "12월 달력",
+   "explainer_videos": 12,
+   "desc_videos": 13,
+   "season_videos": 45,
+   "views_total": 8041,
+   "verdict": "화제 확인",
+   "top_videos": [
+    {
+     "title": "연말에는 친구랑 잼메(재밌는메이크업이란뜻)해보는거 어때?💄💋",
+     "url": "https://www.youtube.com/watch?v=wldA5JyV8o0",
+     "description": "@miu_min \n\n#내꿈은뷰티agent  #연말메이크업",
+     "views": 1926,
+     "match": "제목"
+    },
+    {
+     "title": "#KBS연말결선#뜻있는날#전국노래자랑#아주잘했어#KBS구경# #한복사랑 #한복소녀 #늦둥이 #전국노래자랑부채춤",
+     "url": "https://www.youtube.com/watch?v=-ZXmtI4GibE",
+     "description": "",
+     "views": 1814,
+     "match": "제목"
+    },
+    {
+     "title": "에벤에셀 뜻, 연말 감사예배에서 자주 듣는 이 말은 원래 돌 하나의 이름이었다",
+     "url": "https://www.youtube.com/watch?v=hwnQxbFwP8w",
+     "description": "#에벤에셀 #에벤에셀뜻 #에벤에셀의하나님 #사무엘상7장 #연말감사 #송년예배 #크리스천 #성경일독Q",
+     "views": 1327,
+     "match": "제목"
+    }
+   ],
+   "clean": "연말",
+   "decision": "시기 단어",
+   "topic": "",
+   "reason": "한 해를 마무리하는 시기로 메이크업, 예배 등 다양한 활동과 연관되어 화제인 단어임."
+  },
+  {
+   "expression": "송년회",
+   "source": "시기 단어(달력)",
+   "evidence": "12월 달력",
+   "explainer_videos": 5,
+   "desc_videos": 17,
+   "season_videos": 46,
+   "views_total": 2665,
+   "verdict": "화제 확인",
+   "top_videos": [
+    {
+     "title": "서울당구장 송년회의 뜻 깊은 의미를 다시 생각하며~~~ #유령치즈조개 #우리식당",
+     "url": "https://www.youtube.com/watch?v=bdagwkZKFm8",
+     "description": "",
+     "views": 1201,
+     "match": "제목"
+    },
+    {
+     "title": "송년회에서 좋은 뜻인데 손해 보는 말 3가지",
+     "url": "https://www.youtube.com/watch?v=1rsezvvohR8",
+     "description": "칭찬, 위로, 배려. 다 좋은 뜻인데 송년회에서는 거꾸로 들릴 때가 있어요.\n몇 개 해 보셨는지 댓글로 남겨 주세요.\n\n#송년회 #회식 #직장인",
+     "views": 847,
+     "match": "제목"
+    },
+    {
+     "title": "아무거나요의 진짜 뜻 #송년회 #직장인",
+     "url": "https://www.youtube.com/watch?v=4T6YC0-W7q0",
+     "description": "송년회 메뉴 정하기.\n다들 \"아무거나요\" 해 놓고 고르는 건 다 퇴짜.\n\n술 마시기 전, 챙겨 두는 리버스Q\n리버스Q | 산겨릅나무추출물 · 국내산 · 액상차 12g 스틱\n술자리 30분 전 1포, 술은 각자 마실 만큼만.\n쿠팡에서 「리버스큐」 검색\n\n#송년회 #직장인 #총무 #숙취해소 #연말 #리버스Q #AI",
+     "views": 458,
+     "match": "제목"
+    }
+   ],
+   "clean": "송년회",
+   "decision": "시기 단어",
+   "topic": "",
+   "reason": "연말 모임을 뜻하는 단어로 직장인 회식 및 예절과 관련하여 시기적으로 화제임."
+  },
+  {
+   "expression": "동지",
+   "source": "시기 단어(달력)",
+   "evidence": "12월 달력",
+   "explainer_videos": 7,
+   "desc_videos": 23,
+   "season_videos": 42,
+   "views_total": 9757,
+   "verdict": "화제 확인",
+   "top_videos": [
+    {
+     "title": "2026년 동지, 팥죽 먹어도 될까? | 한 그릇에 담긴 뜻 #Shorts#동지 #팥죽 #중동지 #세시풍속 #정도사",
+     "url": "https://www.youtube.com/watch?v=JF-gYgPRIWE",
+     "description": "2026년 동지는 12월 22일 화요일, 음력 11월 14일로 중동지입니다. 애동지·중동지·노동지와 팥죽·팥떡에 담긴 세시풍속을 소개합니다. 지역과 집안마다 풍습은 다릅니다. 붉은 팥이 나쁜 기운을 물리친다는 이야기는 옛 민간신앙의 소개입니다.\n\n기획·구성: 신농법 용한 정도사\n\n사주상담 · 예약 · 교육 · 강의\n문의 이메일: ilbaek6262@gmail.com\n\n© (辛)신농법 · 용한 (丁)정도사\n본 영상의 무단 복제·재배포·재업로드 및 음성·이미지의 무단 사용을 금지합니다.\n\n#동지 #팥죽 #중동지 #세시풍속 #정도사 #Shorts",
+     "views": 3827,
+     "match": "제목"
+    },
+    {
+     "title": "올해 동지, 팥죽 먹어도 될까? 2026 동지 날짜 + 애동지 뜻 #shorts",
+     "url": "https://www.youtube.com/watch?v=hg81IwvVPQg",
+     "description": "작년 동지엔 팥죽 대신 팥떡을 먹었다는데, 올해는 어떨까요? 🥣\n\n✔ 동지, 알고 드세요\n1. 동지가 음력 11월 10일 안에 들면 '애동지'\n   → 예부터 팥죽 대신 팥시루떡을 해 먹었어요\n2. 작년(2025년) 동지는 음력 11월 3일, 애동지였어요\n3. 올해(2026년)는 음력 11월 14일 '중동지'라 팥죽을 쑤는 해예요\n\n✔ 2026년 동지\n- 12월 22일(화), 1년 중 밤이 가장 긴 날\n- 옛날엔 '작은설'이라 부르며, 팥죽을 먹어야 한 살 더 먹는다고 했어요\n\n여러분 댁은 동지에 팥죽 드세요, 팥떡 드세요? 댓글로 알려 주세요 🙂\n\n📚 참고 자료\n- 한국천문연구원 2026년 달력자료 (음력·절기)\n- 국립민속박물관 · 한국민족문화대백과사전 (동지 풍속)\n\n#동지 #동지팥죽 #애동지",
+     "views": 3423,
+     "match": "제목"
+    },
+    {
+     "title": "12월 22일, 동지의 진짜 의미",
+     "url": "https://www.youtube.com/watch?v=gku1eBJqldg",
+     "description": "🧧 풍수 회사가 만든, 진짜 운을 담은 동명 액자 🧧\n✨ 풍수사의 친필 디자인에 좋은 뜻을 담았습니다.\n🖼️ 동명 액자 구경·구매하기 👉 https://luxuryfengshui.com/169\n\n동지라는 글자와 절기의 의미를 알아봅니다.\n\n#동지 #동지풍수 #동명풍수 #shorts\n\n▶ 원본 전체 영상\nhttps://youtu.be/0oWSexr9zho\n\n▶ 동명풍수 상담: 010-6777-9899\n▶ 홈페이지: https://luxuryfengshui.com\n\n※ 기존 영상에서 발췌·재편집한 쇼츠입니다. 원본의 연도 언급은 촬영 당시 기준입니다.",
+     "views": 2410,
+     "match": "제목"
+    }
+   ],
+   "clean": "동지",
+   "decision": "시기 단어",
+   "topic": "",
+   "reason": "12월 22일 절기로 팥죽을 먹는 세시풍속과 관련하여 시기적으로 화제인 단어임."
+  },
+  {
+   "expression": "팥죽",
+   "source": "시기 단어(달력)",
+   "evidence": "12월 달력",
+   "explainer_videos": 5,
+   "desc_videos": 21,
+   "season_videos": 48,
+   "views_total": 5486,
+   "verdict": "화제 확인",
+   "top_videos": [
+    {
+     "title": "2026년 동지, 팥죽 먹어도 될까? | 한 그릇에 담긴 뜻 #Shorts#동지 #팥죽 #중동지 #세시풍속 #정도사",
+     "url": "https://www.youtube.com/watch?v=JF-gYgPRIWE",
+     "description": "2026년 동지는 12월 22일 화요일, 음력 11월 14일로 중동지입니다. 애동지·중동지·노동지와 팥죽·팥떡에 담긴 세시풍속을 소개합니다. 지역과 집안마다 풍습은 다릅니다. 붉은 팥이 나쁜 기운을 물리친다는 이야기는 옛 민간신앙의 소개입니다.\n\n기획·구성: 신농법 용한 정도사\n\n사주상담 · 예약 · 교육 · 강의\n문의 이메일: ilbaek6262@gmail.com\n\n© (辛)신농법 · 용한 (丁)정도사\n본 영상의 무단 복제·재배포·재업로드 및 음성·이미지의 무단 사용을 금지합니다.\n\n#동지 #팥죽 #중동지 #세시풍속 #정도사 #Shorts",
+     "views": 3819,
+     "match": "제목"
+    },
+    {
+     "title": "동지에는 왜 팥죽을 먹을까? 숨겨진 전통의 의미",
+     "url": "https://www.youtube.com/watch?v=AZa0fTKFZaI",
+     "description": "#동지 #동짓날 #동지팥죽 #팥죽 #동지의미 #동지풍습 #24절기 #겨울절기 #세시풍속 #우리전통문화 #한국전통문화 #조상들의지혜 #겨울이야기 #인생의지혜 #전통문화",
+     "views": 1617,
+     "match": "제목"
+    },
+    {
+     "title": "동지 팥죽, 액운을 막아준다고? 🥣 붉은 팥에 담긴 뜻",
+     "url": "https://www.youtube.com/watch?v=S2IcVqEDUHs",
+     "description": "🥣 동지에는 왜 붉은 팥죽을 먹을까요?\n팥죽으로 액운을 막으려 했던 전통 풍습과 그 안에 담긴 바람을 알아봅니다.\n\n옛날에는 붉은 팥이 나쁜 기운을 물리친다고 믿어, 팥죽을 대문이나 장독대에 뿌리기도 했습니다.\n\n동그란 새알심을 자기 나이만큼 먹어야 한 살을 더 먹는다고 여기던 풍습도 있었죠.\n\n팥죽 한 그릇에 담긴 가족의 평안과 새해를 향한 마음을 짧고 쉽게 소개합니다.\n\n💬 여러분 집에서도 동지에 팥죽을 드시나요? 댓글로 알려주세요!\n\n※ 전통 세시풍속과 민간신앙을 소개하는 콘텐츠이며, 팥죽이 실제 액운을 없애거나 미래의 운을 바꾼다는 의미는 아닙니다.\n\n자료: 국립민속박물관 「동지팥죽」, 한국민족문화대백과사전 「동지 팥죽」\n\n#동지 #동지팥죽 #팥죽 #새알심 #세시풍속 #전통문화 #LunaTree",
+     "views": 26,
+     "match": "제목"
+    }
+   ],
+   "clean": "팥죽",
+   "decision": "시기 단어",
+   "topic": "",
+   "reason": "동지 절기에 액운을 막기 위해 먹는 전통 음식으로 시기적으로 화제인 문화 단어임."
+  },
+  {
+   "expression": "크리스마스 편지지",
+   "source": "시기 단어(트렌드: 크리스마스)",
+   "evidence": "크리스마스 편지지",
+   "explainer_videos": 0,
+   "desc_videos": 0,
+   "season_videos": 0,
+   "views_total": 0,
+   "verdict": "쓰임 없음",
+   "top_videos": [],
+   "clean": "크리스마스 편지지",
+   "decision": "사람 확인",
+   "topic": "",
+   "reason": "시기 단어와 관련이 있으나 구체적인 화제성을 입증할 근거 영상 정보가 부족함."
+  },
+  {
+   "expression": "크리스마스 트리 그림",
+   "source": "시기 단어(트렌드: 크리스마스)",
+   "evidence": "크리스마스 트리 그림",
+   "explainer_videos": 0,
+   "desc_videos": 1,
+   "season_videos": 1,
+   "views_total": 1238,
+   "verdict": "약함",
+   "top_videos": [
+    {
+     "title": "크리스마스 트리, 고향은 한라산이다!",
+     "url": "https://www.youtube.com/watch?v=3p2vClgEY7U",
+     "description": "크리스마스 트리 중엔, 고향이 한국 산꼭대기인 나무가 있어.\n\n· 전나무는 한겨울에도 혼자 초록, 그래서 '겨울에도 죽지 않는 생명'\n· 트리의 빨간 공은 원래 사과: 중세 유럽 12월 24일 아담과 하와 연극 속 '에덴동산의 나무'\n· 16세기 독일에서 집 안으로, 사과는 나중에 반짝이는 장식으로\n· 반전: 서양에서 트리로 사랑받는 구상나무는 한라산·지리산에서만 자라는 한국 고유종, 1920년 붙은 이름 뜻이 '한국 전나무'\n· 그런데 고향 한라산에선 겨울 눈이 줄어 말라 죽는 중, 지금은 멸종위기종\n\n너희 집 트리는 진짜 나무야, 가짜 나무야? 댓글로 알려 줘.\n\n사진 출처 (Wikimedia Commons)\n- 눈 덮인 전나무: Dan Paul, CC0\n  https://commons.wikimedia.org/wiki/File:Fir_trees_in_the_cold_snow_(Unsplash).jpg\n- 1858년 크리스마스 트리 그림: The Illustrated London News, 퍼블릭 도메인\n  https://commons.wikimedia.org/wiki/File:Christmas_tree_1858.jpg\n- 유리 트리 장식: Andy Ma",
+     "views": 1238,
+     "match": "설명란"
+    }
+   ],
+   "clean": "크리스마스 트리 그림",
+   "decision": "시기 단어",
+   "topic": "",
+   "reason": "크리스마스 트리의 유래와 상징에 대한 정보가 시기적으로 화제가 되고 있음."
+  },
+  {
+   "expression": "연말 꽃다발",
+   "source": "시기 단어(트렌드: 연말)",
+   "evidence": "연말 꽃다발",
+   "explainer_videos": 0,
+   "desc_videos": 1,
+   "season_videos": 4,
+   "views_total": 30,
+   "verdict": "약함",
+   "top_videos": [
+    {
+     "title": "실패 없는 연말 선물, 클래식한 크리스마스 느낌 레드꽃다발 제작모음 영상 [Florist Vlog] #도레아 #연말선물 #크리스마스꽃다발 #레드꽃다발 #꽃집일상",
+     "url": "https://www.youtube.com/watch?v=sNfyH21RkK0",
+     "description": "안녕하세요 , 도레아 입니다.\n\n영상으로는 처음 인사 드려요,\n12월에 레드 꽃다발 주문이 많아 영상으로 준비해보았어요 :)\n올겨울 소중한 분의 연말을 채워줄 한 다발을 고르는 데 작은 영감이 되길 바랍니다.\n\n\nWinter Red .\n\n올겨울 가장 짙은 색으로 묶어낸 12월의 꽃다발들.\n크리스마스 및 연말 꽃다발은 사전 예약으로 정성스럽게 준비해 드리고 있어요.\n\n문의는 프로필 링크를 통해 편하게 남겨주세요:) \n\n감사합니다. 모두 따뜻한 연말 되세요 !\n\n도레아 \n\n▫️ Kakao : http://pf.kakao.com/_RrAFX/chat\n\n▫️ Insta : https://www.instagram.com/dorea_flower?xtok=MWJyNWMwbjh0MDRiNw%3D%3D&utm_source=qr\\\n▫️ Naver : https://map.naver.com/p/entry/place/2040432010\n\n\n#연말선물  #크리스마스꽃다발 #크리스마스브이로그 #레드꽃다발 #플로리스트vlog #플로리스트 #꽃시장 #꽃다발 #꽃다발포장법 #꽃다발만들기 #꽃다발포장 #flowers #flower #flowershop #꽃바구니 #일상 #일상브이로그 #일상",
+     "views": 30,
+     "match": "설명란"
+    }
+   ],
+   "clean": "연말 꽃다발",
+   "decision": "시기 단어",
+   "topic": "",
+   "reason": "연말 선물로 인기 있는 품목으로 시기적인 수요와 제작 영상이 확인됨."
+  },
+  {
+   "expression": "롤 연말 정산",
+   "source": "시기 단어(트렌드: 연말)",
+   "evidence": "롤 연말 정산",
+   "explainer_videos": 0,
+   "desc_videos": 0,
+   "season_videos": 1,
+   "views_total": 91,
+   "verdict": "약함",
+   "top_videos": [
+    {
+     "title": "롤 연말정산",
+     "url": "https://www.youtube.com/watch?v=fE16nDPFdiY",
+     "description": "모두 즐거운 연말되세요😊😊\n\n사용 음악\n\n1.Haddaway - What Is Love\n\n2.Teenage Mutant Ninja Turtles IV: Turtles in Time - Big Apple, 3 AM (SNES OST)\n\n3.Teenage Mutant Ninja Turtles IV: Turtles in Time - Alleycat Blues (SNES OST)\n\n4.Super Bell Hill Theme\n\n5.캐치마인드(CatchMind) - [추억의 게임 브금 BGM OST]\n\n6.Main Title \"Somewhere in My Memory\" (From \"Home Alone\" Soundtrack)\n\n7.School Days (Instrumental) (아웃트로)",
+     "views": 91,
+     "match": "제목(화제)"
+    }
+   ],
+   "clean": "롤 연말정산",
+   "decision": "빼기",
+   "topic": "",
+   "reason": "특정 게임 내의 활동 기록을 확인하는 서비스 명칭으로 일반적인 유행어로 보기 어려움."
+  },
+  {
+   "expression": "송년회 인사말",
+   "source": "시기 단어(트렌드: 송년회)",
+   "evidence": "송년회 인사말",
+   "explainer_videos": 0,
+   "desc_videos": 4,
+   "season_videos": 3,
+   "views_total": 471545,
+   "verdict": "약함",
+   "top_videos": [
+    {
+     "title": "송년회 인사말, 이렇게 하세요! 12년 차 아나운서의 즉흥 스피치 공식",
+     "url": "https://www.youtube.com/watch?v=ObQr8ePGmUw",
+     "description": "송년회에서 갑자기 인사말을 요청받았다면?\n\n12년 차 아나운서가 알려드리는 \n즉흥 스피치 공식, 딱 세 가지만 기억하세요.\n\n1. 과거 : 함께한 시간에 대한 감사\n2. 현재 : 지금 이 자리의 의미\n3. 미래 : 앞으로의 기대\n\n과거, 현재, 미래의 구조를 활용하면 \n갑작스러운 상황에서도 논리적이고 \n센스 있게 말할 수 있습니다.\n\n신뢰와 성과를 만드는 비즈니스 스피치\n슈퍼인스피치 커뮤니케이션 대표 박세인\n\n신뢰와 성과를 만드는 비즈니스 스피치\n\n슈퍼인스피치 커뮤니케이션은 \nCEO, 사업가, 전문직, 리더를 위한 \n비즈니스 스피치·커뮤니케이션 전문 교육 기업입니다.\n\n▪ CEO·전문직 스피치\n▪ 리더 커뮤니케이션\n▪ 목소리·발표·프레젠테이션 교육\n▪ IR피칭 교육·컨설팅\n▪ 미디어·브랜드 스피치\n▪ 기업·공공기관·대학교 맞춤형 교육\n\n대표 박세인\n12년 차 아나운서\n10년 차 기업교육 전문 강사\n7년 차 IR피칭 컨설턴트\n\n#송년회인사말 #송년회스피치 #즉흥스피치 #스피치잘하는법 #슈퍼인스피치 #전문직스피치 #스피치컨설팅 #스피치학원 #스피치강사 #ir피칭",
+     "views": 449011,
+     "match": "설명란"
+    },
+    {
+     "title": "연말 송년회 인사말, 3가지만 기억하세요 (저장 필수) #리더의스피치",
+     "url": "https://www.youtube.com/watch?v=LUBKB-0MSO0",
+     "description": "연말 송년회, 이취임식, 각종 모임의 축사까지!\n공식 석상에서 마이크를 잡을 일이 많은 리더분들을 위해 가장 세련되고 여운이 남는 인사말 공식 3가지를 정리했습니다. 🎙️\n\n구구절절 긴 1년 치 업적 나열보다, 사람들의 마음을 움직이는 건 결국 '진심 어린 한 장면'과 '깔끔한 마무리'입니다.\n필요할 때 바로 꺼내 보실 수 있도록 저장해 두시고, 소중한 지인이나 동료 리더분들께도 공유해 주세요!\n\n📌 리더의 연말 인사말 3가지 핵심\n1️⃣ 첫 문장: 자기소개 대신 참석자들의 노고로 시작하기\n2️⃣ 본론: 1년 치 업적 대신 가장 기억에 남는 '단 하나의 장면' 묘사하기\n3️⃣ 끝인사: 긴 당부 대신 짧고 따뜻한 축복으로 깔끔하게 멈추기\n\n#연말인사말 #송년회인사말 #리더의스피치 #말잘하는법 #이취임식 #인사말잘하는법",
+     "views": 14760,
+     "match": "설명란"
+    },
+    {
+     "title": "송년회·신년회 모임 인사말, 갑자기 시켜도 당황하지 않는 법! 회식 건배사·한마디 예시 모음",
+     "url": "https://www.youtube.com/watch?v=MbRfg9AOJY0",
+     "description": "송년회·신년회, 직장 회식나 모임 자리에서\n갑자기 “한마디 해보세요!”라는 요청을 받으면 \n무슨 말을 해야 할지 막막하셨나요? 😅\n갑작스러운 인사말도 당황하지 않고\n센스 있게 말할 수 있는 '쉬운 공식'이 있습니다.\n\n바로, '인감과미' 4단계 공식!\n① 인사 – 간단하게 자신을 소개하고 인사하기\n② 의미 – 오늘 모임의 '의미' 또는 '감사' 표현하기\n③ 과거 – 올 한 해를 돌아보며 함께한 시간과 노고 이야기하기\n④ 미래 – 내년의 기대와 덕담으로 마무리하기\n이 순서만 기억하면 갑자기 한마디를 부탁받아도 \n자연스럽고 자신감 있게 말할 수 있습니다.\n\n🎤 영상에서 확인할 수 있는 내용\n- 송년회·신년회 인사말, 건배사 쉽게 구성하는 법\n- 직장 송년회에서 활용하기 좋은 건배사 한마디 예시\n- 친구·동창회 모임에서 센스 있는 한마디 (바로 사용 가능 건배사 예시)\n- 상황별 인사말, 건배사, 한말씀 예시 정리 자료 공유\n\n이번 연말 모임에서 갑자기 한마디를 부탁받는다면\n오늘 배운 '인의과미' 공식을 꼭 활용해 보세요!\n\n#송년회인사말#신년회인사말#건배사#회식한말씀 #말잘하는법#회식건배사",
+     "views": 7774,
+     "match": "설명란"
+    }
+   ],
+   "clean": "송년회 인사말",
+   "decision": "시기 단어",
+   "topic": "",
+   "reason": "연말 모임 시즌에 필요한 실용적인 스피치 공식으로 시기적으로 화제인 주제임."
+  },
+  {
+   "expression": "송년회 문구",
+   "source": "시기 단어(트렌드: 송년회)",
+   "evidence": "송년회 문구",
+   "explainer_videos": 0,
+   "desc_videos": 0,
+   "season_videos": 0,
+   "views_total": 0,
+   "verdict": "쓰임 없음",
+   "top_videos": [],
+   "clean": "송년회 문구",
+   "decision": "사람 확인",
+   "topic": "",
+   "reason": "시기 단어와 관련이 있으나 구체적인 화제성을 입증할 근거 영상 정보가 부족함."
+  }
+ ]
+}
